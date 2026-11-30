@@ -8,6 +8,7 @@ Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Short = Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)]
 Attr = Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)]
 PhotoUrl = Annotated[str, StringConstraints(pattern=r"^(/uploads/products/[0-9a-f]{32}\.jpg)?$")]
+HomeText = Annotated[str, StringConstraints(strip_whitespace=True, max_length=400)]
 
 
 class AdminOrderRow(OrderSummary):
@@ -89,19 +90,28 @@ class ProductOrder(BaseModel):
 
 
 class HomePicks(BaseModel):
-    just_in: list[int] = Field(default_factory=list, max_length=5)
-    edit: list[int] = Field(default_factory=list, max_length=5)
+    """Admin → Home page. Empty slots, photos and text fall back to the built-in home page."""
+
+    # Five slots each; None lets the shop order fill that slot.
+    just_in: list[int | None] = Field(default_factory=list, max_length=5)
+    edit: list[int | None] = Field(default_factory=list, max_length=5)
+    band: list[int | None] = Field(default_factory=list, max_length=5)
+    band_category: Annotated[str, StringConstraints(max_length=40)] = ""
     moods: dict[Literal["dawn", "festive", "dusk", "bridal", "night", "monsoon"], int] = Field(default_factory=dict)
-    # Photos uploaded in Admin → Home page; empty keeps the built-in banner photo.
     hero_image: PhotoUrl = ""
     hero_inset_image: PhotoUrl = ""
     hero_piece: int | None = None
     feature_image: PhotoUrl = ""
     feature_piece: int | None = None
-    feature_eyebrow: Short = ""
-    feature_title: Short = ""
-    feature_accent: Short = ""
-    feature_body: Annotated[str, StringConstraints(strip_whitespace=True, max_length=400)] = ""
+    # Headings and paragraphs by key, e.g. {"hero_eyebrow": "Pongal edit"}; see TEXT in pages/store/Home.tsx.
+    text: dict[Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,40}$")], HomeText] = Field(
+        default_factory=dict, max_length=80
+    )
+
+    def piece_ids(self) -> set[int]:
+        return {i for i in (*self.just_in, *self.edit, *self.band, *self.moods.values()) if i} | {
+            i for i in (self.hero_piece, self.feature_piece) if i
+        }
 
 
 class CategoryIn(BaseModel):

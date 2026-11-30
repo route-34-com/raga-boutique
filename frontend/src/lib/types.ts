@@ -111,9 +111,9 @@ export type ContactDetails = {
 export type StoreSettings = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at?: number; couriers?: Courier[]; brand_theme?: "plum" | "cocoa"; upi_id?: string; upi_name?: string; online_payments?: "" | "razorpay" | "demo"; home_picks?: Partial<HomePicks> }
 
 export type HomePicks = {
-  just_in: number[]; edit: number[]; moods: Record<string, number>
-  hero_image: string; hero_inset_image: string; hero_piece: number | null
-  feature_image: string; feature_piece: number | null; feature_eyebrow: string; feature_title: string; feature_accent: string; feature_body: string
+  just_in: (number | null)[]; edit: (number | null)[]; band: (number | null)[]; band_category: string; moods: Record<string, number>
+  hero_image: string; hero_inset_image: string; hero_piece: number | null; feature_image: string; feature_piece: number | null
+  text: Record<string, string>
 }
 
 export type Review = { id: number; rating: number; comment: string; name: string; city: string; created_at: string }

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, ImagePlus, Plus, RotateCcw, Save, X } from "lucide-react"
+import { ImagePlus, RotateCcw, Save, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -16,24 +16,27 @@ import { Textarea } from "@/components/ui/textarea"
 import { keys } from "@/hooks/queries"
 import { ApiError, api, put } from "@/lib/api"
 import { MOODS, cover, inr } from "@/lib/format"
+import { TEXT, type TextKey, useHomeLayout } from "@/lib/home"
 import { uploadPhoto } from "@/lib/photos"
-import type { AdminProduct, HomePicks } from "@/lib/types"
+import type { AdminCategory, AdminProduct, HomePicks, Product } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const BLANK: HomePicks = {
-  just_in: [], edit: [], moods: {}, hero_image: "", hero_inset_image: "", hero_piece: null,
-  feature_image: "", feature_piece: null, feature_eyebrow: "", feature_title: "", feature_accent: "", feature_body: "",
+  just_in: [], edit: [], band: [], band_category: "", moods: {}, hero_image: "", hero_inset_image: "", hero_piece: null,
+  feature_image: "", feature_piece: null, text: {},
 }
 const fail = (e: unknown) => toast.error(e instanceof ApiError ? e.message : "Something went wrong.")
 
-type Picker = { title: string; mood?: string; exclude?: number[]; onPick: (id: number) => void }
+type Picker = { title: string; mood?: string; category?: string; onPick: (id: number) => void }
+type Slots = "just_in" | "edit" | "band"
 
 function PiecePicker({ picker, products, onClose }: { picker: Picker | null; products: AdminProduct[]; onClose: () => void }) {
   const [q, setQ] = useState("")
-  const list = products.filter((p) => p.active && (!picker?.mood || p.mood === picker.mood) && !picker?.exclude?.includes(p.id)
+  const list = products.filter((p) => p.active && (!picker?.mood || p.mood === picker.mood) && (!picker?.category || p.category_id === picker.category)
     && (!q || `${p.name} ${p.raga}`.toLowerCase().includes(q.toLowerCase())))
+  const close = () => { setQ(""); onClose() }
   return (
-    <Dialog open={!!picker} onOpenChange={(o) => { if (!o) { setQ(""); onClose() } }}>
+    <Dialog open={!!picker} onOpenChange={(o) => { if (!o) close() }}>
       <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>{picker?.title}</DialogTitle>
@@ -42,7 +45,7 @@ function PiecePicker({ picker, products, onClose }: { picker: Picker | null; pro
         <Input autoFocus placeholder="Search by name or raga" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
           {list.map((p) => (
-            <button key={p.id} type="button" onClick={() => { picker?.onPick(p.id); setQ(""); onClose() }}
+            <button key={p.id} type="button" onClick={() => { picker?.onPick(p.id); close() }}
               className="rounded-xl border bg-white p-1.5 text-left transition hover:border-rust hover:ring-2 hover:ring-rust/30">
               <Photo src={cover(p)} tone={p.swatch} alt="" sizes="140px" className="aspect-[4/5] w-full rounded-lg object-cover" />
               <span className="mt-1 block truncate text-xs font-semibold">{p.name}</span>
@@ -64,7 +67,7 @@ function PhotoSlot({ label, hint, url, fallback, onChange }: { label: string; hi
     try { onChange(await uploadPhoto(file)) } catch (e) { fail(e) } finally { setBusy(false) }
   }
   return (
-    <div className="grid gap-2">
+    <div className="grid content-start gap-2">
       <Label>{label}</Label>
       <div className="relative overflow-hidden rounded-xl border bg-sand">
         <Photo src={url || fallback} alt="" sizes="320px" className={cn("aspect-[4/3] w-full object-cover", busy && "opacity-40")} />
@@ -82,15 +85,30 @@ function PhotoSlot({ label, hint, url, fallback, onChange }: { label: string; hi
   )
 }
 
-function PieceChip({ p, onRemove, onEarlier }: { p?: AdminProduct; onRemove: () => void; onEarlier?: () => void }) {
+function Tile({ p, pinned, arch, label, onChoose, onReset }: { p?: Product; pinned: boolean; arch?: boolean; label?: string; onChoose: () => void; onReset: () => void }) {
   return (
-    <div className="relative w-[104px] shrink-0">
-      <Photo src={p ? cover(p) : ""} tone={p?.swatch} alt="" sizes="104px" className={cn("aspect-[4/5] w-full rounded-lg object-cover", p && !p.active && "opacity-40")} />
-      <span className="mt-1 block truncate text-[11px] font-semibold">{p ? p.name : "Deleted piece"}</span>
-      {p && !p.active && <span className="block text-[10px] text-red-700">Hidden: skipped</span>}
-      <button type="button" aria-label="Remove" onClick={onRemove} className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-paper/95 shadow"><X className="size-3.5" /></button>
-      {onEarlier && <button type="button" aria-label="Move earlier" onClick={onEarlier} className="absolute left-1 top-1 grid size-6 place-items-center rounded-full bg-paper/95 shadow"><ArrowLeft className="size-3.5" /></button>}
+    <div className="grid content-start gap-1.5">
+      <div className={cn("relative overflow-hidden bg-sand", arch ? "rounded-t-[60px] rounded-b-xl" : "rounded-xl")}>
+        <Photo src={p ? cover(p) : ""} tone={p?.swatch} alt="" sizes="180px" className={cn("w-full object-cover", arch ? "aspect-[3/4.4]" : "aspect-[4/5]")} />
+        {label && <span className="absolute bottom-2 left-2 rounded-full bg-paper/95 px-2 py-0.5 text-xs font-bold">{label}</span>}
+      </div>
+      <span className="truncate text-xs font-semibold">{p?.name ?? "Nothing to show"}</span>
+      <span className={cn("text-[11px]", pinned ? "font-bold text-rust" : "text-muted-foreground")}>{pinned ? "Chosen" : "Automatic"}</span>
+      <div className="flex gap-1">
+        <Button type="button" size="sm" variant="outline" className="flex-1" onClick={onChoose}>Choose</Button>
+        {pinned && <Button type="button" size="sm" variant="ghost" aria-label="Back to automatic" title="Back to automatic" onClick={onReset}><RotateCcw /></Button>}
+      </div>
     </div>
+  )
+}
+
+function Section({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border bg-card p-5">
+      <h3 className="mb-1 text-xl">{title}</h3>
+      <p className="mb-4 max-w-[80ch] text-sm text-muted-foreground">{note}</p>
+      <div className="grid gap-5">{children}</div>
+    </section>
   )
 }
 
@@ -98,9 +116,11 @@ export default function HomePage() {
   const qc = useQueryClient()
   const { data: saved } = useQuery({ queryKey: ["admin", "home"], queryFn: () => api<HomePicks>("/api/admin/home") })
   const { data: products = [] } = useQuery({ queryKey: ["admin", "products"], queryFn: () => api<AdminProduct[]>("/api/admin/products") })
+  const { data: cats = [] } = useQuery({ queryKey: ["admin", "categories"], queryFn: () => api<AdminCategory[]>("/api/admin/categories") })
   const [form, setForm] = useState<HomePicks>(BLANK)
   const [picker, setPicker] = useState<Picker | null>(null)
   useEffect(() => { if (saved) setForm({ ...BLANK, ...saved }) }, [saved])
+  const layout = useHomeLayout(form)
   const byId = new Map(products.map((p) => [p.id, p]))
   const set = (patch: Partial<HomePicks>) => setForm((f) => ({ ...f, ...patch }))
 
@@ -110,27 +130,33 @@ export default function HomePage() {
     onError: fail,
   })
 
-  const pieceList = (key: "just_in" | "edit", title: string, auto: string) => {
-    const ids = form[key]
-    return (
-      <section className="rounded-2xl border bg-card p-5">
-        <h3 className="mb-1 text-xl">{title}</h3>
-        <p className="mb-4 text-sm text-muted-foreground">Pick up to 5, in the order shown. {ids.length ? "Remove them all to go back to automatic." : `Now automatic: ${auto}.`}</p>
-        <div className="flex gap-2.5 overflow-x-auto pb-1">
-          {ids.map((id, i) => (
-            <PieceChip key={id} p={byId.get(id)} onRemove={() => set({ [key]: ids.filter((x) => x !== id) })}
-              onEarlier={i ? () => { const a = [...ids];[a[i - 1], a[i]] = [a[i], a[i - 1]]; set({ [key]: a }) } : undefined} />
-          ))}
-          {ids.length < 5 && (
-            <button type="button" onClick={() => setPicker({ title: `Add to ${title}`, exclude: ids, onPick: (id) => setForm((f) => ({ ...f, [key]: [...f[key], id] })) })}
-              className="grid aspect-[4/5] w-[104px] shrink-0 place-items-center rounded-lg border-[1.5px] border-dashed border-[#d2bfa6] text-xs font-bold text-rust hover:bg-[#fdf3e2]">
-              <span className="flex flex-col items-center gap-1"><Plus className="size-5" />Add piece</span>
-            </button>
-          )}
-        </div>
-      </section>
-    )
-  }
+  const text = (k: TextKey, label: string, multiline = false, placeholder: string = TEXT[k]) => (
+    <div className="grid gap-1.5">
+      <Label htmlFor={`t-${k}`}>{label}</Label>
+      {multiline
+        ? <Textarea id={`t-${k}`} rows={3} maxLength={400} value={form.text[k] ?? ""} placeholder={placeholder} onChange={(e) => set({ text: { ...form.text, [k]: e.target.value } })} />
+        : <Input id={`t-${k}`} maxLength={400} value={form.text[k] ?? ""} placeholder={placeholder} onChange={(e) => set({ text: { ...form.text, [k]: e.target.value } })} />}
+    </div>
+  )
+
+  const setSlot = (key: Slots, i: number, id: number | null) => setForm((f) => {
+    const a = Array.from({ length: 5 }, (_, j) => f[key][j] ?? null)
+    a[i] = id
+    while (a.length && a[a.length - 1] === null) a.pop()
+    return { ...f, [key]: a }
+  })
+
+  const slotRow = (key: Slots, row: { piece: Product; pinned: boolean }[], title: string, category?: string) => (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {Array.from({ length: 5 }, (_, i) => {
+        const pinnedId = form[key][i]
+        const entry = pinnedId ? { piece: byId.get(pinnedId), pinned: true } : row[i]
+        return <Tile key={i} p={entry?.piece} pinned={!!pinnedId} label={String(i + 1)}
+          onChoose={() => setPicker({ title: `${title}: tile ${i + 1}`, category, onPick: (id) => setSlot(key, i, id) })}
+          onReset={() => setSlot(key, i, null)} />
+      })}
+    </div>
+  )
 
   const pieceLink = (key: "hero_piece" | "feature_piece", label: string) => {
     const p = form[key] ? byId.get(form[key]!) : undefined
@@ -148,6 +174,8 @@ export default function HomePage() {
   }
 
   if (!saved) return <PageLoader />
+  const bandCat = form.band_category || "lehengas"
+  const bandName = cats.find((c) => c.id === bandCat)?.name ?? bandCat
   return (
     <>
       <div className="sticky top-0 z-20 -mx-4 -mt-6 bg-[#f5f0e8] px-4 pt-6 md:-mx-10 md:-mt-8 md:px-10 md:pt-8">
@@ -156,10 +184,9 @@ export default function HomePage() {
           <ActionButton type="button" onClick={() => save.mutate()} className="h-10 px-5" icon={Save} label="Save home page" disabled={save.isPending} busy={save.isPending ? <Spinner /> : undefined}>{save.isPending ? "Saving…" : "Save home page"}</ActionButton>
         </PageHead>
       </div>
-      <p className="mb-4 max-w-[70ch] text-sm text-muted-foreground">Choose the photos and pieces on the home page. Anything left empty uses the built-in photo or follows the shop order. Hidden pieces are skipped. Press <strong>Save home page</strong> when done.</p>
-      <div className="grid items-start gap-4 xl:grid-cols-2">
-        <section className="rounded-2xl border bg-card p-5 xl:col-span-2">
-          <h3 className="mb-4 text-xl">Top banner</h3>
+      <p className="mb-4 max-w-[80ch] text-sm text-muted-foreground">Sections are in the same order as on the home page. Tiles marked <strong>Automatic</strong> follow the shop order; press <strong>Choose</strong> to pin a piece. Empty text boxes keep the text shown in grey. Hidden pieces are skipped. Press <strong>Save home page</strong> when done.</p>
+      <div className="grid gap-4">
+        <Section title="Top banner" note="The first thing shoppers see: the big heading, two photos and the price tag.">
           <div className="grid gap-5 md:grid-cols-3">
             <PhotoSlot label="Main photo" hint="The large arched photo. Portrait photos work best." url={form.hero_image} fallback="/brand/hero-marigold.webp" onChange={(u) => set({ hero_image: u })} />
             <PhotoSlot label="Small photo" hint="The small framed photo at the bottom left." url={form.hero_inset_image} fallback="/brand/peach-bhairavi.webp" onChange={(u) => set({ hero_inset_image: u })} />
@@ -168,51 +195,73 @@ export default function HomePage() {
               <p className="text-xs text-muted-foreground">The small tag on the banner shows this piece's name and price, and opens it.</p>
             </div>
           </div>
-        </section>
-
-        {pieceList("just_in", "Just in", "the newest sarees and lehengas")}
-        {pieceList("edit", "New in the edit", "the first pieces in the shop order")}
-
-        <section className="rounded-2xl border bg-card p-5 xl:col-span-2">
-          <h3 className="mb-1 text-xl">Shop by mood</h3>
-          <p className="mb-4 text-sm text-muted-foreground">The photo on each mood tile. Automatic uses the first piece of that mood in the shop order.</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {Object.entries(MOODS).map(([k, m]) => {
-              const id = form.moods[k]
-              const p = (id && byId.get(id)) || products.find((x) => x.active && x.mood === k)
-              return (
-                <div key={k} className="grid gap-1.5">
-                  <div className="relative overflow-hidden rounded-t-[60px] rounded-b-xl bg-sand">
-                    <Photo src={p ? cover(p) : ""} tone={p?.swatch} alt="" sizes="160px" className="aspect-[3/4.4] w-full object-cover" />
-                    <span className="absolute bottom-2 left-2 rounded-full bg-paper/95 px-2 py-0.5 text-xs font-bold">{m.label}</span>
-                  </div>
-                  <span className="truncate text-[11px] text-muted-foreground">{id ? p?.name ?? "Deleted piece" : "Automatic"}</span>
-                  <div className="flex gap-1">
-                    <Button type="button" size="sm" variant="outline" className="flex-1" onClick={() => setPicker({ title: `${m.label} tile`, mood: k, onPick: (pid) => setForm((f) => ({ ...f, moods: { ...f.moods, [k]: pid } })) })}>Choose</Button>
-                    {id && <Button type="button" size="sm" variant="ghost" aria-label="Back to automatic" onClick={() => { const rest = { ...form.moods }; delete rest[k]; set({ moods: rest }) }}><RotateCcw /></Button>}
-                  </div>
-                </div>
-              )
-            })}
+          <div className="grid gap-3.5 md:grid-cols-3">
+            {text("hero_eyebrow", "Small heading")}
+            {text("hero_line1", "Big heading, first line")}
+            <div className="grid grid-cols-2 gap-2">{text("hero_line2", "Second line")}{text("hero_accent", "In colour")}</div>
           </div>
-        </section>
+          {text("hero_body", "Paragraph", true)}
+          <div className="grid gap-3.5 md:grid-cols-[1fr_2fr]">
+            {text("hero_button", "Button")}
+            {text("hero_points", "Points under the buttons (separate with ·)")}
+          </div>
+        </Section>
 
-        <section className="rounded-2xl border bg-card p-5 xl:col-span-2">
-          <h3 className="mb-1 text-xl">Featured story</h3>
-          <p className="mb-4 text-sm text-muted-foreground">The large photo with a short story further down the page. Empty fields keep the built-in text.</p>
+        <Section title="Just in" note="The five small squares under the banner (on large screens). Automatic shows the newest pieces.">
+          {slotRow("just_in", layout.justIn, "Just in")}
+          <div className="grid gap-3.5 sm:grid-cols-2">{text("just_in_title", "Heading")}{text("just_in_link", "Link")}</div>
+        </Section>
+
+        <Section title="Shop by mood" note="One tile per mood. Automatic uses the first piece of that mood in the shop order.">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {layout.moods.map(({ key, mood, piece, pinned }) => (
+              <Tile key={key} arch p={piece} pinned={pinned} label={mood.label}
+                onChoose={() => setPicker({ title: `${mood.label} tile`, mood: key, onPick: (pid) => setForm((f) => ({ ...f, moods: { ...f.moods, [key]: pid } })) })}
+                onReset={() => { const rest = { ...form.moods }; delete rest[key]; set({ moods: rest }) }} />
+            ))}
+          </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">{text("mood_eyebrow", "Small heading")}{text("mood_title", "Heading")}</div>
+          {text("mood_body", "Paragraph", true)}
+        </Section>
+
+        <Section title="The collection" note="The row of product cards. Automatic shows the first pieces in the shop order (Products → Reorder).">
+          {slotRow("edit", layout.edit, "The collection")}
+          <div className="grid gap-3.5 sm:grid-cols-3">{text("edit_eyebrow", "Small heading")}{text("edit_title", "Heading")}{text("edit_link", "Link")}</div>
+        </Section>
+
+        <Section title="Featured story" note="The large photo with a short story (now Raag Bhairavi).">
           <div className="grid gap-5 md:grid-cols-[320px_1fr]">
             <PhotoSlot label="Photo" hint="Landscape or square photos work best." url={form.feature_image} fallback="/brand/hero-peach.webp" onChange={(u) => set({ feature_image: u })} />
             <div className="grid content-start gap-3.5">
-              <div className="grid gap-1.5"><Label htmlFor="f-eyebrow">Small heading</Label><Input id="f-eyebrow" value={form.feature_eyebrow} placeholder="Raag Bhairavi" onChange={(e) => set({ feature_eyebrow: e.target.value })} /></div>
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                <div className="grid gap-1.5"><Label htmlFor="f-title">Title, first line</Label><Input id="f-title" value={form.feature_title} placeholder="Soft light," onChange={(e) => set({ feature_title: e.target.value })} /></div>
-                <div className="grid gap-1.5"><Label htmlFor="f-accent">Title, second line (in colour)</Label><Input id="f-accent" value={form.feature_accent} placeholder="quiet gold." onChange={(e) => set({ feature_accent: e.target.value })} /></div>
-              </div>
-              <div className="grid gap-1.5"><Label htmlFor="f-body">Story</Label><Textarea id="f-body" rows={3} maxLength={400} value={form.feature_body} placeholder="Blush tissue silk with a zari border that catches the morning rather than demanding it." onChange={(e) => set({ feature_body: e.target.value })} /></div>
-              {pieceLink("feature_piece", "Piece the button opens")}
+              {text("feature_eyebrow", "Small heading")}
+              <div className="grid gap-3.5 sm:grid-cols-2">{text("feature_title", "Title, first line")}{text("feature_accent", "Title, second line (in colour)")}</div>
+              {text("feature_body", "Story", true)}
+              <div className="grid gap-3.5 sm:grid-cols-2">{text("feature_button", "Button")}{pieceLink("feature_piece", "Piece the button opens")}</div>
             </div>
           </div>
-        </section>
+        </Section>
+
+        <Section title="Our promises" note="The four boxes under the featured story.">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {([1, 2, 3, 4] as const).map((n) => <div key={n} className="grid content-start gap-2">{text(`s${n}_title`, `Box ${n}: title`)}{text(`s${n}_body`, "Text", true)}</div>)}
+          </div>
+        </Section>
+
+        <Section title={`Last row: ${bandName}`} note="Product cards from one category. Choose the category, then pin pieces or leave them automatic.">
+          <div className="grid gap-1.5 sm:max-w-xs">
+            <Label htmlFor="band-cat">Category</Label>
+            <select id="band-cat" value={bandCat} onChange={(e) => set({ band_category: e.target.value === "lehengas" ? "" : e.target.value, band: [] })}
+              className="h-9 rounded-lg border bg-white px-2.5 text-sm">
+              {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </div>
+          {slotRow("band", layout.band, bandName, bandCat)}
+          <div className="grid gap-3.5 sm:grid-cols-3">
+            {text("band_eyebrow", "Small heading", false, bandCat === "lehengas" ? TEXT.band_eyebrow : bandName)}
+            {text("band_title", "Heading")}
+            {text("band_link", "Link", false, bandCat === "lehengas" ? TEXT.band_link : `See all ${bandName.toLowerCase()}`)}
+          </div>
+        </Section>
       </div>
       <PiecePicker picker={picker} products={products} onClose={() => setPicker(null)} />
     </>

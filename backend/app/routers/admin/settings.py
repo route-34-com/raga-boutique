@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from app.core.deps import DB, Admin, SuperAdmin, is_super_admin
-from app.models import Product, ProductImage, StoreSettings, User
+from app.models import Category, Product, ProductImage, StoreSettings, User
 from app.schemas.admin import AdminPhone, HomePicks, SettingsIn
 from app.services import payments
 from app.services.images import delete_product_image
@@ -45,7 +45,9 @@ def get_home(_: Admin, db: DB):
 
 @router.put("/home", response_model=HomePicks)
 def put_home(body: HomePicks, _: Admin, db: DB):
-    ids = {*body.just_in, *body.edit, *body.moods.values()} | {i for i in (body.hero_piece, body.feature_piece) if i}
+    ids = body.piece_ids()
+    if body.band_category and not db.get(Category, body.band_category):
+        raise HTTPException(422, {"message": "Pick a valid category for the last row."})
     found = {p.id: p for p in db.scalars(select(Product).where(Product.id.in_(ids)))}
     if missing := ids - found.keys():
         raise HTTPException(422, {"message": f"Piece {min(missing)} no longer exists. Reload and pick again."})
