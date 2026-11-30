@@ -2,9 +2,10 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from app.core.deps import DB, Admin, SuperAdmin, is_super_admin
-from app.models import StoreSettings, User
-from app.schemas.admin import AdminPhone, SettingsIn
+from app.models import Product, ProductImage, StoreSettings, User
+from app.schemas.admin import AdminPhone, HomePicks, SettingsIn
 from app.services import payments
+from app.services.images import delete_product_image
 from app.services.orders import store_settings
 
 router = APIRouter()
@@ -13,7 +14,14 @@ router = APIRouter()
 @router.get("/settings")
 def get_settings(_: Admin, db: DB):
     s = store_settings(db)
-    empty = {"free_ship_above": 0, "ship_fee": 0, "low_stock_at": 0, "couriers": [], "brand_theme": "plum"}
+    empty = {
+        "free_ship_above": 0,
+        "ship_fee": 0,
+        "low_stock_at": 0,
+        "couriers": [],
+        "brand_theme": "plum",
+        "show_demo": False,
+    }
     return {
         **{k: getattr(s, k) or empty.get(k, "") for k in SettingsIn.model_fields},
         "online_payments": payments.mode(),
@@ -27,6 +35,32 @@ def put_settings(body: SettingsIn, _: Admin, db: DB):
         setattr(s, k, v)
     db.merge(s)
     db.commit()
+    return body
+
+
+@router.get("/home", response_model=HomePicks)
+def get_home(_: Admin, db: DB):
+    return HomePicks.model_validate(store_settings(db).home_picks or {})
+
+
+@router.put("/home", response_model=HomePicks)
+def put_home(body: HomePicks, _: Admin, db: DB):
+    ids = {*body.just_in, *body.edit, *body.moods.values()} | {i for i in (body.hero_piece, body.feature_piece) if i}
+    found = {p.id: p for p in db.scalars(select(Product).where(Product.id.in_(ids)))}
+    if missing := ids - found.keys():
+        raise HTTPException(422, {"message": f"Piece {min(missing)} no longer exists. Reload and pick again."})
+    for mood, pid in body.moods.items():
+        if found[pid].mood != mood:
+            raise HTTPException(422, {"message": f"{found[pid].name} isn't a {mood} piece. Change its mood first."})
+    s = db.get(StoreSettings, 1) or StoreSettings(id=1)
+    old = {v for k, v in (s.home_picks or {}).items() if k.endswith("_image") and v}
+    s.home_picks = body.model_dump()
+    db.merge(s)
+    db.commit()
+    in_use = {v for k, v in body.model_dump().items() if k.endswith("_image") and v}
+    shared = set(db.scalars(select(ProductImage.url).where(ProductImage.url.in_(old - in_use))))
+    for url in old - in_use - shared:
+        delete_product_image(url)
     return body
 
 

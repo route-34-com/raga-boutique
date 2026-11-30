@@ -24,7 +24,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.core.deps import DB
-from app.models import Category, Product
+from app.models import Category, Product, on_sale
 from app.routers import page_text
 from app.routers.page_text import rupees
 from app.services import reviews
@@ -62,6 +62,21 @@ HERO_PRELOAD = (
     'imagesrcset="/brand/hero-marigold-640.webp 640w, /brand/hero-marigold.webp 1080w" '
     'imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high" />'
 )
+
+
+def hero_preload(picks: dict) -> str:
+    """The admin's own home banner when one is uploaded (its 960px WebP copy), else the built-in one."""
+    url = picks.get("hero_image") or ""
+    if not url:
+        return HERO_PRELOAD
+    stem = e(url.removesuffix(".jpg"))
+    return (
+        f'<link rel="preload" as="image" type="image/webp" href="{stem}.w960.webp" '
+        f'imagesrcset="{stem}.w480.webp 480w, {stem}.w960.webp 960w, {e(url)} 1600w" '
+        'imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high" />'
+    )
+
+
 CACHE = "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
 
 
@@ -240,7 +255,7 @@ def active_products(db, category: str | None = None) -> list[Product]:
     q = (
         select(Product)
         .join(Category)
-        .where(Product.active.is_(True), Category.active.is_(True))
+        .where(on_sale(), Category.active.is_(True))
         .options(selectinload(Product.images), selectinload(Product.variants))
         .order_by(Product.sort, Product.id)
     )
@@ -275,7 +290,7 @@ def shipping_details(s, price: int) -> dict:
 def product_page(db, slug: str) -> Page | None:
     p = db.scalar(
         select(Product)
-        .where(Product.slug == slug, Product.active.is_(True))
+        .where(Product.slug == slug, on_sale())
         .options(selectinload(Product.images), selectinload(Product.variants), selectinload(Product.category))
     )
     if not p or not p.category.active:
@@ -388,7 +403,7 @@ def page_for(db, path: str) -> Page:
             "/",
             body,
             data=[store_data(db), website],
-            preload=HERO_PRELOAD,
+            preload=hero_preload(s.home_picks or {}),
         )
     if path == "shop":
         cats = active_categories(db)

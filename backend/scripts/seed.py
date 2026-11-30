@@ -124,6 +124,7 @@ def seed_catalog(db) -> dict[str, Product]:
             raga_note=raw["ragaNote"],
             details=raw["details"],
             care=raw["care"],
+            demo=True,
             sort=i,
             **filter_fields(raw),
             images=[ProductImage(url=u, position=j) for j, u in enumerate(urls)],

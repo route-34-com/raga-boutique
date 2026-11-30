@@ -5,7 +5,7 @@ from sqlalchemy import String, case, cast, func, or_, select
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB
-from app.models import Category, Order, OrderItem, Product
+from app.models import Category, Order, OrderItem, Product, on_sale
 from app.schemas.catalog import CategoryOut, ProductCard, ProductDetail, PublicSettings
 from app.schemas.review import ReviewList, ReviewOut
 from app.services import payments, reviews, search
@@ -28,7 +28,7 @@ def products(
     sort: Literal["featured", "popular", "new", "discount", "low", "high"] = "featured",
     q: Annotated[str | None, Query(max_length=80)] = None,
 ):
-    query = select(Product).join(Category).where(Product.active.is_(True), Category.active.is_(True)).options(*LOAD)
+    query = select(Product).join(Category).where(on_sale(), Category.active.is_(True)).options(*LOAD)
     if cat:
         query = query.where(Product.category_id == cat)
     if mood:
@@ -76,7 +76,7 @@ def products(
 
 @router.get("/products/{slug}", response_model=ProductDetail)
 def product(slug: str, db: DB):
-    p = db.scalar(select(Product).where(Product.slug == slug, Product.active.is_(True)).options(*LOAD))
+    p = db.scalar(select(Product).where(Product.slug == slug, on_sale()).options(*LOAD))
     if not p:
         raise HTTPException(404, {"message": "Product not found."})
     return p
@@ -91,7 +91,7 @@ def public_settings(db: DB):
 
 @router.get("/products/{slug}/reviews", response_model=ReviewList)
 def product_reviews(slug: str, db: DB):
-    p = db.scalar(select(Product).where(Product.slug == slug, Product.active.is_(True)))
+    p = db.scalar(select(Product).where(Product.slug == slug, on_sale()))
     if not p:
         raise HTTPException(404, {"message": "Product not found."})
     average, count = reviews.summary(db, p.id)

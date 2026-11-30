@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Integer, String
+from sqlalchemy import JSON, Boolean, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -28,3 +28,8 @@ class StoreSettings(Base):
     # The shop's UPI ID and payee name for "Pay now with UPI" at checkout. Empty = the option is hidden.
     upi_id: Mapped[str] = mapped_column(String(60), default="", server_default="")
     upi_name: Mapped[str] = mapped_column(String(60), default="", server_default="")
+    # Off hides the starter catalogue's demo pieces from the shop; the shop's own pieces always show.
+    show_demo: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # Pieces the admin pinned to the home page: {"just_in": [ids], "edit": [ids], "moods": {"dawn": id}}.
+    # Anything left empty, hidden or deleted falls back to the shop order.
+    home_picks: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")

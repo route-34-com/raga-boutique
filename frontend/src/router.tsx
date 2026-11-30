@@ -23,6 +23,7 @@ const AdminProducts = lazy(() => import("@/pages/admin/Products"))
 const AdminCategories = lazy(() => import("@/pages/admin/Categories"))
 const AdminCustomers = lazy(() => import("@/pages/admin/Customers"))
 const AdminSettings = lazy(() => import("@/pages/admin/Settings"))
+const AdminHome = lazy(() => import("@/pages/admin/HomePage"))
 const AdminBusiness = lazy(() => import("@/pages/admin/Business"))
 const AdminPurchases = lazy(() => import("@/pages/admin/Purchases"))
 const AdminExpenses = lazy(() => import("@/pages/admin/Expenses"))
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
       { path: "reviews", element: <AdminReviews /> },
       { path: "products", element: <AdminProducts /> },
       { path: "categories", element: <AdminCategories /> },
+      { path: "home", element: <AdminHome /> },
       { path: "customers", element: <AdminCustomers /> },
       { path: "settings", element: <AdminSettings /> },
       { path: "business", element: <AdminBusiness /> },

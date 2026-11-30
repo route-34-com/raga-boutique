@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Minus, Pencil, Plus } from "lucide-react"
+import { ArrowUpDown, Minus, Pencil, Plus } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
 import { PageHead } from "@/components/admin/AdminLayout"
 import { ProductSheet } from "@/components/admin/ProductSheet"
+import { ReorderList } from "@/components/admin/ReorderList"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
@@ -26,6 +27,7 @@ export default function Products() {
   const [cat, setCat] = useState("all")
   const [q, setQ] = useState("")
   const [editing, setEditing] = useState<AdminProduct | "new" | null>(null)
+  const [ordering, setOrdering] = useState(false)
   const low = settings?.low_stock_at ?? 2
 
   const refresh = (p: AdminProduct) => {
@@ -64,6 +66,7 @@ export default function Products() {
     <>
       <PageHead eyebrow="Catalog" title="Products">
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" className="h-10 w-full bg-card sm:w-56" />
+        <Button variant="outline" className="h-10" onClick={() => setOrdering(true)} disabled={ordering}><ArrowUpDown />Reorder</Button>
         <ActionButton icon={Plus} label="Add product" className="h-10 px-4" onClick={() => setEditing("new")} />
         <ExportButton file={`Raga-Stock-${new Date().toISOString().slice(0, 10)}`} sheet={() => ({
           name: "Stock", header: ["Piece", "Raga", "Category", "Price (₹)", "MRP (₹)", "Stock by size", "Total stock", "On store"],
@@ -71,6 +74,7 @@ export default function Products() {
             p.variants.map((v) => (v.size === "ONE" ? String(v.stock) : `${v.size}: ${v.stock}`)).join(" · "), p.total_stock, p.active ? "Yes" : "No"]),
         })} />
       </PageHead>
+      {ordering ? <ReorderList products={products} onDone={() => setOrdering(false)} /> : <>
       <div className="mb-3.5 flex flex-wrap gap-1.5">
         {[{ id: "all", name: "All", n: products?.length ?? 0 }, ...cats.map((c) => ({ id: c.id, name: c.name, n: c.products }))].map((c) => (
           <button key={c.id} onClick={() => setCat(c.id)} className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-semibold", cat === c.id ? "border-cocoa bg-cocoa text-white" : "bg-card")}>
@@ -87,7 +91,7 @@ export default function Products() {
                   <button type="button" aria-label={`Edit ${p.name}`} onClick={() => setEditing(p)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                     <Photo src={cover(p)} tone={p.swatch} alt="" className="h-[55px] w-11 shrink-0 rounded-lg object-cover" />
                     <span className="min-w-0">
-                      <strong className="block leading-snug">{p.name}</strong>
+                      <strong className="block leading-snug">{p.name}{p.demo && <DemoTag />}</strong>
                       <span className="text-xs text-muted-foreground">{cats.find((c) => c.id === p.category_id)?.name ?? "—"} · {inr(p.price)}</span>
                     </span>
                   </button>
@@ -104,7 +108,7 @@ export default function Products() {
               {list.map((p) => (
                 <TableRow key={p.id} className={cn(!p.active && "opacity-55")}>
                   <TableCell><div className="flex items-center gap-3"><Photo src={cover(p)} tone={p.swatch} alt="" className="h-[55px] w-11 rounded-lg object-cover" />
-                    <div><strong className="whitespace-normal">{p.name}</strong><br /><span className="text-xs text-muted-foreground">Raag {p.raga} · {MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
+                    <div><strong className="whitespace-normal">{p.name}</strong>{p.demo && <DemoTag />}<br /><span className="text-xs text-muted-foreground">{p.raga ? `Raag ${p.raga} · ` : ""}{MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
                   <TableCell>{cats.find((c) => c.id === p.category_id)?.name ?? "—"}</TableCell>
                   <TableCell>{inr(p.price)}{p.mrp && p.mrp > p.price && <><br /><s className="text-xs text-muted-foreground">{inr(p.mrp)}</s></>}</TableCell>
                   <TableCell>{steppers(p)}</TableCell>
@@ -116,7 +120,10 @@ export default function Products() {
           </Table></div>
         </>}
       </section>
+      </>}
       {editing && <ProductSheet key={editing === "new" ? "new" : editing.id} product={editing === "new" ? null : editing} isNew={editing === "new"} onClose={() => setEditing(null)} />}
     </>
   )
 }
+
+const DemoTag = () => <span title="Starter piece with a sample photo; hidden when Settings → Show demo pieces is off" className="ml-2 inline-block rounded-full bg-[#fdf3e2] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-rust">Demo</span>

@@ -7,6 +7,7 @@ from app.schemas.order import OrderSummary
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
 Short = Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)]
 Attr = Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)]
+PhotoUrl = Annotated[str, StringConstraints(pattern=r"^(/uploads/products/[0-9a-f]{32}\.jpg)?$")]
 
 
 class AdminOrderRow(OrderSummary):
@@ -83,6 +84,26 @@ class ActiveToggle(BaseModel):
     active: bool
 
 
+class ProductOrder(BaseModel):
+    ids: list[int] = Field(min_length=1, max_length=5000)
+
+
+class HomePicks(BaseModel):
+    just_in: list[int] = Field(default_factory=list, max_length=5)
+    edit: list[int] = Field(default_factory=list, max_length=5)
+    moods: dict[Literal["dawn", "festive", "dusk", "bridal", "night", "monsoon"], int] = Field(default_factory=dict)
+    # Photos uploaded in Admin → Home page; empty keeps the built-in banner photo.
+    hero_image: PhotoUrl = ""
+    hero_inset_image: PhotoUrl = ""
+    hero_piece: int | None = None
+    feature_image: PhotoUrl = ""
+    feature_piece: int | None = None
+    feature_eyebrow: Short = ""
+    feature_title: Short = ""
+    feature_accent: Short = ""
+    feature_body: Annotated[str, StringConstraints(strip_whitespace=True, max_length=400)] = ""
+
+
 class CategoryIn(BaseModel):
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
     active: bool = True
@@ -128,6 +149,7 @@ class SettingsIn(BaseModel):
         str, StringConstraints(strip_whitespace=True, max_length=60, pattern=r"^([\w.\-]{2,}@[A-Za-z]{2,})?$")
     ] = ""
     upi_name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)] = ""
+    show_demo: bool = True
 
 
 class AdminPhone(BaseModel):

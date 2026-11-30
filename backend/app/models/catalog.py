@@ -1,9 +1,23 @@
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint, func
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    ColumnElement,
+    DateTime,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    select,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base, TimestampMixin
+from app.models.settings import StoreSettings
 
 ONE_SIZE = "ONE"  # variant size for pieces that aren't sized (sarees)
 
@@ -40,6 +54,8 @@ class Product(TimestampMixin, Base):
     pattern: Mapped[str] = mapped_column(String(40), default="")
     occasions: Mapped[list[str]] = mapped_column(JSON, default=list)
     active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    # Starter catalogue pieces with stock photos; shown only while Admin → Settings → "Show demo pieces" is on.
+    demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     sort: Mapped[int] = mapped_column(Integer, default=0)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -56,6 +72,12 @@ class Product(TimestampMixin, Base):
     @property
     def total_stock(self) -> int:
         return sum(v.stock for v in self.variants)
+
+
+def on_sale() -> ColumnElement[bool]:
+    """Pieces shoppers can see and buy: switched on, and not a demo piece while demo pieces are hidden."""
+    show_demo = select(StoreSettings.show_demo).where(StoreSettings.id == 1).scalar_subquery()
+    return Product.active.is_(True) & (Product.demo.is_(False) | func.coalesce(show_demo, True))
 
 
 class ProductImage(Base):

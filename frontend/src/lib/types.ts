@@ -24,7 +24,7 @@ export type Product = {
 }
 
 export type ProductDetail = Product & { raga_note: string; details: string[]; care: string }
-export type AdminProduct = ProductDetail & { active: boolean; sort: number }
+export type AdminProduct = ProductDetail & { active: boolean; demo: boolean; sort: number }
 
 export type Category = { id: string; name: string; sort: number; active: boolean }
 export type AdminCategory = Category & { products: number }
@@ -108,7 +108,13 @@ export type ContactDetails = {
   facebook_url: string
 }
 
-export type StoreSettings = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at?: number; couriers?: Courier[]; brand_theme?: "plum" | "cocoa"; upi_id?: string; upi_name?: string; online_payments?: "" | "razorpay" | "demo" }
+export type StoreSettings = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at?: number; couriers?: Courier[]; brand_theme?: "plum" | "cocoa"; upi_id?: string; upi_name?: string; online_payments?: "" | "razorpay" | "demo"; home_picks?: Partial<HomePicks> }
+
+export type HomePicks = {
+  just_in: number[]; edit: number[]; moods: Record<string, number>
+  hero_image: string; hero_inset_image: string; hero_piece: number | null
+  feature_image: string; feature_piece: number | null; feature_eyebrow: string; feature_title: string; feature_accent: string; feature_body: string
+}
 
 export type Review = { id: number; rating: number; comment: string; name: string; city: string; created_at: string }
 export type ReviewWithProduct = Review & { product: { name: string; slug: string; image: string } }

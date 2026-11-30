@@ -4,6 +4,7 @@ from app.schemas.catalog import ProductDetail
 
 class AdminProduct(ProductDetail):
     active: bool
+    demo: bool
     sort: int
 
 

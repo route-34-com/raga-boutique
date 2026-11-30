@@ -7,6 +7,7 @@ import { PageLoader } from "@/components/common/PageLoader"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import { ApiError, api, del, post, put } from "@/lib/api"
 import { fmtPhone } from "@/lib/format"
 import type { ContactDetails, Courier } from "@/lib/types"
@@ -19,11 +20,11 @@ import { Check, Plus, Save, Trash2, UserPlus } from "lucide-react"
 import { ActionButton } from "@/components/common/ActionButton"
 import { withApproval } from "@/components/common/Confirm"
 
-type S = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at: number; couriers: Courier[]; brand_theme: Brand; upi_id: string; upi_name: string; online_payments?: string }
+type S = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at: number; couriers: Courier[]; brand_theme: Brand; upi_id: string; upi_name: string; show_demo: boolean; online_payments?: string }
 type AdminRow = { id: number; phone: string; name: string; is_you: boolean; is_super: boolean }
 
 const BLANK: S = { free_ship_above: 5000, ship_fee: 150, low_stock_at: 2, contact_phone: "", contact_whatsapp: "", contact_email: "",
-  contact_address: "", contact_hours: "", instagram_url: "", facebook_url: "", couriers: [], brand_theme: "plum", upi_id: "", upi_name: "" }
+  contact_address: "", contact_hours: "", instagram_url: "", facebook_url: "", couriers: [], brand_theme: "plum", upi_id: "", upi_name: "", show_demo: true }
 
 export default function Settings() {
   const qc = useQueryClient()
@@ -110,6 +111,15 @@ export default function Settings() {
             {num("free_ship_above", "Free shipping above ₹")}
             {num("ship_fee", "Shipping fee below that ₹")}
             {num("low_stock_at", "Warn me when stock is at or below")}
+          </div>
+        </section>
+        <section className="rounded-2xl border bg-card p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 className="mb-1 text-xl"><label htmlFor="show_demo">Show demo pieces</label></h3>
+              <p className="text-sm text-muted-foreground">The starter sarees with sample photos, marked <strong>Demo</strong> under Products. Turn off to show only the shop's own pieces, then press <strong>Save settings</strong>.</p>
+            </div>
+            <Switch id="show_demo" checked={form.show_demo} onCheckedChange={(on) => setForm({ ...form, show_demo: on })} />
           </div>
         </section>
         <section className="rounded-2xl border bg-card p-5">

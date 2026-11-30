@@ -8,7 +8,7 @@ from app.core.deps import DB, Admin
 from app.core.errors import ServiceError
 from app.models import Category, Product, ProductImage, Variant
 from app.routers.admin.common import AdminProduct, product_out
-from app.schemas.admin import ActiveToggle, ProductIn, StockAdjust
+from app.schemas.admin import ActiveToggle, ProductIn, ProductOrder, StockAdjust
 from app.services.images import delete_product_image, save_product_image
 
 router = APIRouter(prefix="/products")
@@ -77,6 +77,18 @@ def _apply(db, p: Product, body: ProductIn) -> None:
 @router.get("", response_model=list[AdminProduct])
 def list_products(_: Admin, db: DB):
     return [product_out(p) for p in db.scalars(select(Product).options(*LOAD).order_by(Product.sort, Product.id))]
+
+
+@router.put("/order", status_code=204)
+def reorder_products(body: ProductOrder, _: Admin, db: DB):
+    """Shop order: the listed pieces first, in the order given; any others keep their order after them."""
+    rank = {pid: i for i, pid in enumerate(dict.fromkeys(body.ids))}
+    rest = sorted((p for p in db.scalars(select(Product)) if p.id not in rank), key=lambda p: (p.sort, p.id))
+    for p in db.scalars(select(Product).where(Product.id.in_(rank))):
+        p.sort = rank[p.id]
+    for i, p in enumerate(rest):
+        p.sort = len(rank) + i
+    db.commit()
 
 
 @router.post("", response_model=AdminProduct, status_code=201)

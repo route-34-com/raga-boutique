@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { Boxes, Contact, LayoutDashboard, ListTree, LogOut, PackagePlus, Receipt, Settings, ShoppingBag, SquareArrowOutUpRight, Star, TrendingUp, Truck, Users } from "lucide-react"
+import { Boxes, Contact, House, LayoutDashboard, ListTree, LogOut, PackagePlus, Receipt, Settings, ShoppingBag, SquareArrowOutUpRight, Star, TrendingUp, Truck, Users } from "lucide-react"
 import { Suspense } from "react"
 import { NavLink, Outlet, useLocation } from "react-router"
 
@@ -27,6 +27,7 @@ const NAV: { group: string; items: { to: string; label: string; icon: typeof Lay
   { group: "Catalogue", items: [
     { to: "/admin/products", label: "Products", icon: Boxes },
     { to: "/admin/categories", label: "Categories", icon: ListTree },
+    { to: "/admin/home", label: "Home page", icon: House },
   ] },
   { group: "Money & team", items: [
     { to: "/admin/purchases", label: "Purchases", icon: PackagePlus },

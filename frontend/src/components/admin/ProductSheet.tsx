@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 import { Photo } from "@/components/common/Photo"
 import { withApproval } from "@/components/common/Confirm"
+import { shrinkPhoto } from "@/lib/photos"
 
 const SIZE_SET = ["XS", "S", "M", "L", "XL", "XXL"]
 const ATTRS: ["color" | "material" | "work" | "pattern", string, string[]][] = [
@@ -27,24 +28,6 @@ const ATTRS: ["color" | "material" | "work" | "pattern", string, string[]][] = [
   ["pattern", "Pattern", ["Woven buttis", "Contrast border", "Brocade", "Floral", "Paisley", "Checks", "Stripes", "Solid"]],
 ]
 const OCCASIONS = ["Wedding", "Engagement", "Reception", "Festive", "Pooja", "Haldi", "Mehendi", "Sangeet", "Party", "Office", "Casual"]
-
-// Phone photos are often 5-12 MB and the host caps uploads at 4.5 MB, so shrink in the browser first.
-// The server resizes to 1600px anyway; this just does it before the upload instead of after.
-async function shrinkPhoto(file: File, maxSide = 1600): Promise<Blob> {
-  try {
-    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" })
-    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
-    const canvas = document.createElement("canvas")
-    canvas.width = Math.round(bitmap.width * scale)
-    canvas.height = Math.round(bitmap.height * scale)
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-    bitmap.close()
-    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.88))
-    return blob ?? file
-  } catch {
-    return file // formats the browser can't decode (e.g. some HEIC) go up as-is; the server explains if it can't read them
-  }
-}
 
 type Draft = {
   name: string; raga: string; category_id: string; mood: string; price: string; mrp: string; tag: string; swatch: string
