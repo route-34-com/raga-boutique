@@ -60,6 +60,19 @@ class OrderDetail(OrderSummary):
     events: list[OrderEventOut]
 
 
+class RefundOut(BaseModel):
+    id: str
+    amount: int
+    status: str  # pending, processed or failed, as Razorpay reports it
+    created_at: datetime | None = None
+    reference: str = ""  # bank reference (ARN/RRN) once the bank has it
+
+
+class RefundStatus(BaseModel):
+    available: bool  # False when Razorpay couldn't be reached just now
+    refunds: list[RefundOut]
+
+
 class AdminOrderDetail(OrderDetail):
     notifications: list[NotificationOut]
 

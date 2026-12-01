@@ -13,6 +13,7 @@ import { LoginPrompt } from "@/pages/store/LoginPrompt"
 import { Photo } from "@/components/common/Photo"
 import { UpiPay } from "@/components/store/UpiPay"
 import { paymentLabel } from "@/lib/payment"
+import { RefundStatus } from "@/components/common/RefundStatus"
 import { type PayOptions, usePayOnline } from "@/components/store/PayOnline"
 import { api } from "@/lib/api"
 import { useState } from "react"
@@ -106,6 +107,7 @@ export default function OrderPage() {
               <p className="text-sm leading-relaxed text-muted-foreground">{o.address.name} · {fmtPhone(o.address.phone)}<br />{o.address.line1}{o.address.line2 && `, ${o.address.line2}`}<br />{o.address.city}, {o.address.state} {o.address.pincode}</p>
               <h3 className="mb-2 mt-6 text-[22px]">Payment</h3>
               <p className="text-sm">{paymentLabel(o, "store")}</p>
+              {o.payment_status === "refunded" && <div className="mt-3"><RefundStatus path={`/api/me/orders/${o.order_no}/refund`} side="store" /></div>}
             </aside>
           </div>
         </>

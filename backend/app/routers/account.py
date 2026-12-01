@@ -8,7 +8,7 @@ from app.core.deps import DB, CurrentUser
 from app.core.errors import ServiceError
 from app.models import Order, Review
 from app.schemas.account import AddressOut, PlaceOrderIn, ProfileIn, UserOut
-from app.schemas.order import OrderDetail, OrderPlaced, OrderSummary, PaymentDone, UpiPaidIn
+from app.schemas.order import OrderDetail, OrderPlaced, OrderSummary, PaymentDone, RefundStatus, UpiPaidIn
 from app.schemas.review import MyReview, ReviewIn
 from app.services import orders as svc
 from app.services import payments, reviews
@@ -70,6 +70,11 @@ def my_orders(user: CurrentUser, db: DB):
 @router.get("/me/orders/{order_no}", response_model=OrderDetail)
 def my_order(order_no: str, user: CurrentUser, db: DB):
     return _own_order(db, user, order_no)
+
+
+@router.get("/me/orders/{order_no}/refund", response_model=RefundStatus)
+def my_refund(order_no: str, user: CurrentUser, db: DB):
+    return svc.refund_status(_own_order(db, user, order_no))
 
 
 def _payable(db, user, order_no: str) -> Order:

@@ -7,7 +7,7 @@ from app.core.errors import ServiceError
 from app.models import Order
 from app.models.order import ONGOING
 from app.schemas.admin import AdminOrderRow, DispatchIn, DispatchResult, StatusChange
-from app.schemas.order import AdminOrderDetail
+from app.schemas.order import AdminOrderDetail, RefundStatus
 from app.services import orders as svc
 
 router = APIRouter(prefix="/orders")
@@ -69,6 +69,14 @@ def _load(db, order_id: int) -> Order:
 @router.get("/{order_id}", response_model=AdminOrderDetail)
 def get_order(order_id: int, _: Admin, db: DB):
     return _load(db, order_id)
+
+
+@router.get("/{order_id}/refund", response_model=RefundStatus)
+def refund(order_id: int, _: Admin, db: DB):
+    o = db.get(Order, order_id)
+    if not o:
+        raise HTTPException(404, {"message": "Order not found."})
+    return svc.refund_status(o)
 
 
 @router.post("/{order_id}/status", response_model=AdminOrderDetail)

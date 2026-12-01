@@ -199,6 +199,14 @@ def release_unpaid(db: Session) -> int:
     return len(stale)
 
 
+def refund_status(order: Order) -> dict:
+    """Where the order's refund is now, straight from the payment gateway."""
+    if order.payment_method != "online" or order.payment_status != "refunded":
+        return {"available": True, "refunds": []}
+    found = payments.refunds(order.payment_ref, order.total, order.updated_at)
+    return {"available": found is not None, "refunds": found or []}
+
+
 def _restock(db: Session, order: Order) -> None:
     for it in order.items:
         if it.product_id is None:

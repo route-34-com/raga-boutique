@@ -123,6 +123,53 @@ def test_cancelling_a_paid_order_refunds_it(customer, admin, razorpay):
     assert stock() == 2
 
 
+def test_refund_status_shows_to_shop_and_customer(customer, admin, razorpay, monkeypatch):
+    no = place(customer, ITEM, payment_method="online").json()["order_no"]
+    assert customer.get(f"/api/me/orders/{no}/refund").json() == {"available": True, "refunds": []}
+    customer.post(
+        f"/api/me/orders/{no}/pay/verify",
+        json={
+            "razorpay_order_id": "order_RZP1",
+            "razorpay_payment_id": "pay_R",
+            "razorpay_signature": sign("sekret", b"order_RZP1|pay_R"),
+        },
+    )
+    oid = order_id(admin)
+    admin.post(f"/api/admin/orders/{oid}/status", json={"status": "cancelled"})
+    seen = []
+
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            item = {"id": "rfnd_1", "amount": 1180000, "status": "processed", "created_at": 1764576000}
+            return {"items": [item | {"acquirer_data": {"arn": "ARN123"}}]}
+
+    monkeypatch.setattr(payments.httpx, "get", lambda url, **kw: seen.append(url) or Resp())
+    mine = customer.get(f"/api/me/orders/{no}/refund").json()
+    assert mine["available"] and mine["refunds"][0] | {"created_at": None} == {
+        "id": "rfnd_1",
+        "amount": 11800,
+        "status": "processed",
+        "created_at": None,
+        "reference": "ARN123",
+    }
+    assert admin.get(f"/api/admin/orders/{oid}/refund").json() == mine
+    assert seen[-1] == "https://api.razorpay.com/v1/payments/pay_R/refunds"
+
+    def down(url, **kw):
+        raise payments.httpx.ConnectError("down")
+
+    monkeypatch.setattr(payments.httpx, "get", down)
+    assert customer.get(f"/api/me/orders/{no}/refund").json() == {"available": False, "refunds": []}
+
+
+def test_refund_status_is_private(customer, admin, razorpay):
+    no = place(customer, ITEM, payment_method="online").json()["order_no"]
+    assert admin.get(f"/api/me/orders/{no}/refund").status_code == 404
+
+
 def test_unpaid_online_orders_expire_and_release_stock(customer, admin, demo):
     no = place(customer, ITEM, payment_method="online").json()["order_no"]
     assert stock() == 1

@@ -89,6 +89,35 @@ def webhook_ok(body: bytes, signature: str) -> bool:
     return bool(secret and signature) and hmac.compare_digest(_hmac(secret, body), signature)
 
 
+def refunds(payment_id: str, amount: int = 0, started=None) -> list[dict] | None:
+    """The payment's refunds as Razorpay reports them now; None when Razorpay can't be reached.
+    The demo stand-in reports the order's amount and cancel time, as a processed refund."""
+    if not payment_id:
+        return []
+    if provider() == "demo" or payment_id.startswith("pay_demo_"):
+        return [{"id": "rfnd_demo", "amount": amount, "status": "processed", "created_at": started, "reference": ""}]
+    try:
+        r = httpx.get(f"{API}/payments/{payment_id}/refunds", auth=_auth(), timeout=10)
+        r.raise_for_status()
+        items = r.json().get("items", [])
+    except (httpx.HTTPError, ValueError) as e:
+        log.warning("Razorpay refund lookup failed for %s: %s", payment_id, e)
+        return None
+    out = []
+    for f in items:
+        bank = f.get("acquirer_data") or {}
+        out.append(
+            {
+                "id": f.get("id", ""),
+                "amount": (f.get("amount") or 0) // 100,
+                "status": f.get("status", "pending"),
+                "created_at": f.get("created_at"),
+                "reference": bank.get("arn") or bank.get("rrn") or bank.get("utr") or "",
+            }
+        )
+    return out
+
+
 def refund(payment_id: str, amount: int) -> str:
     """Refunds an amount in rupees; returns the refund id."""
     if provider() == "demo" or payment_id.startswith("pay_demo_"):

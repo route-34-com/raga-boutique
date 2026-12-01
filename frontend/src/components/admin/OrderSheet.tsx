@@ -17,6 +17,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Photo } from "@/components/common/Photo"
 import { confirmAction } from "@/components/common/Confirm"
 import { paymentLabel } from "@/lib/payment"
+import { RefundStatus } from "@/components/common/RefundStatus"
 
 const NEXT: Partial<Record<OrderStatus, OrderStatus>> = { placed: "confirmed", confirmed: "packed", packed: "shipped", shipped: "delivered" }
 export const NEXT_LABEL: Partial<Record<OrderStatus, string>> = { confirmed: "Accept order", packed: "Mark packed", shipped: "Mark shipped", delivered: "Mark delivered" }
@@ -154,6 +155,7 @@ export function OrderSheet({ id, onClose }: { id: number | null; onClose: () => 
               <div className="flex justify-between pt-1"><span>Shipping</span><span>{o.shipping ? inr(o.shipping) : "Free"}</span></div>
               <div className="mt-2 flex justify-between border-t pt-2 text-base"><span>Total</span><strong>{inr(o.total)}</strong></div>
               <div className="flex justify-between pt-1"><span>Payment</span><span className="text-right">{paymentLabel(o, "admin")}</span></div>
+              {o.payment_status === "refunded" && <div className="mt-3"><RefundStatus path={`/api/admin/orders/${o.id}/refund`} side="admin" /></div>}
             </div>
           </div>
           <div className="space-y-4">
