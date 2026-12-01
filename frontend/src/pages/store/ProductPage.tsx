@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
 import { toast } from "sonner"
 
@@ -32,6 +32,7 @@ export default function ProductPage() {
   const { data: settings } = useSettings()
   const { lines, add, setOpen } = useCart()
   const [img, setImg] = useState(0)
+  const track = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
   const [pin, setPin] = useState("")
@@ -41,6 +42,7 @@ export default function ProductPage() {
   useEffect(() => {
     if (!p) return
     setImg(0); setQty(1); setPinMsg("")
+    track.current?.scrollTo({ left: 0 })
     setSize(isSized(p) ? (p.variants.find((v) => v.stock > 0) ?? p.variants[0]).size : null)
   }, [p])
 
@@ -64,21 +66,40 @@ export default function ProductPage() {
     setOpen(true)
   }
 
+  const showPhoto = (i: number) => {
+    setImg(i)
+    const el = track.current
+    el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" })
+  }
+
   return (
     <>
       <section className="container-x grid items-start gap-8 pt-6 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pt-6">
         <div className="grid gap-3.5 md:sticky md:top-24 md:grid-cols-[76px_1fr]">
           <div className="flex gap-2.5 max-md:order-2 md:flex-col">
             {p.images.map((im, i) => (
-              <button key={im.id} onClick={() => setImg(i)} aria-label={`Photo ${i + 1}`}
+              <button key={im.id} onClick={() => showPhoto(i)} aria-label={`Photo ${i + 1}`}
                 className={cn("aspect-[4/5] w-16 overflow-hidden rounded-lg transition md:w-auto", i === img ? "outline-2 outline-offset-2 outline-cocoa" : "opacity-55")}>
                 <Photo src={im.url} tone={p.swatch} alt="" sizes="80px" className="size-full object-cover" />
               </button>
             ))}
           </div>
-          <figure className="aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
-            <Photo src={p.images[img]?.url} tone={p.swatch} alt={p.name} sizes="(min-width: 768px) 55vw, 100vw" className="size-full object-cover" />
-          </figure>
+          <div className="relative">
+            <div ref={track} onScroll={(e) => { const el = e.currentTarget; const i = Math.round(el.scrollLeft / el.clientWidth); if (i !== img) setImg(i) }}
+              className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl bg-sand [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {(p.images.length ? p.images : [undefined]).map((im, i) => (
+                <figure key={im?.id ?? i} className="size-full shrink-0 snap-center snap-always">
+                  <Photo src={im?.url} tone={p.swatch} alt={i ? `${p.name}, photo ${i + 1}` : p.name} sizes="(min-width: 768px) 55vw, 100vw"
+                    loading={i ? "lazy" : undefined} draggable={false} className="size-full object-cover" />
+                </figure>
+              ))}
+            </div>
+            {p.images.length > 1 && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:hidden" aria-hidden>
+                {p.images.map((im, i) => <span key={im.id} className={cn("h-1.5 rounded-full bg-white/90 shadow transition-all", i === img ? "w-5" : "w-1.5 opacity-60")} />)}
+              </div>
+            )}
+          </div>
         </div>
 
         <div>
