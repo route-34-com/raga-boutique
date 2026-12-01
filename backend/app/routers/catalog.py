@@ -36,6 +36,7 @@ def products(
     # Every word must match somewhere: "red silk" finds red pieces that are also silk.
     # A word matches any of its spellings: "sari", "pattu" and "kanchipuram" find sarees, silk and Kanjivaram.
     fields = (
+        Product.code,
         Product.name,
         Product.raga,
         Product.mood,

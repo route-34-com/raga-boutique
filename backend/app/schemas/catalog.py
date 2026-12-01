@@ -23,6 +23,7 @@ class VariantOut(Out):
 class ProductCard(Out):
     id: int
     slug: str
+    code: str = ""
     name: str
     raga: str
     category_id: str

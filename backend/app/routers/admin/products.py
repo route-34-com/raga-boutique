@@ -6,7 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB, Admin
 from app.core.errors import ServiceError
-from app.models import Category, Product, ProductImage, Variant
+from app.models import Category, Product, ProductImage, Variant, next_code
 from app.routers.admin.common import AdminProduct, product_out
 from app.schemas.admin import ActiveToggle, ProductIn, ProductOrder, StockAdjust
 from app.services.images import delete_product_image, save_product_image
@@ -31,6 +31,14 @@ def _slug(db, name: str, raga: str, exclude_id: int | None = None) -> str:
 
 
 def _apply(db, p: Product, body: ProductIn) -> None:
+    code = re.sub(r"\s+", "", body.code)
+    if not re.fullmatch(r"[A-Z0-9-]{2,12}", code):
+        raise HTTPException(422, {"message": "Give the piece a code of 2–12 letters or numbers, like R105."})
+    with db.no_autoflush:
+        same = db.scalar(select(Product).where(func.upper(Product.code) == code, Product.id != p.id))
+    if same:
+        raise HTTPException(409, {"message": f"Code {code} is already used by “{same.name}”. Pick another code."})
+    p.code = code
     if not db.get(Category, body.category_id):
         raise HTTPException(422, {"message": "Pick a valid category."})
     if body.mrp and body.mrp < body.price:
@@ -77,6 +85,11 @@ def _apply(db, p: Product, body: ProductIn) -> None:
 @router.get("", response_model=list[AdminProduct])
 def list_products(_: Admin, db: DB):
     return [product_out(p) for p in db.scalars(select(Product).options(*LOAD).order_by(Product.sort, Product.id))]
+
+
+@router.get("/next-code")
+def suggest_code(_: Admin, db: DB):
+    return {"code": next_code(db)}
 
 
 @router.put("/order", status_code=204)

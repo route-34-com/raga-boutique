@@ -30,19 +30,19 @@ const ATTRS: ["color" | "material" | "work" | "pattern", string, string[]][] = [
 const OCCASIONS = ["Wedding", "Engagement", "Reception", "Festive", "Pooja", "Haldi", "Mehendi", "Sangeet", "Party", "Office", "Casual"]
 
 type Draft = {
-  name: string; raga: string; category_id: string; mood: string; price: string; mrp: string; tag: string; swatch: string
+  code: string | null; name: string; raga: string; category_id: string; mood: string; price: string; mrp: string; tag: string; swatch: string
   raga_note: string; details: string; care: string; active: boolean; sized: boolean
   color: string; material: string; work: string; pattern: string; occasions: string[]
   stock: Record<string, number>; sizes: string[]; images: { url: string; uploading?: boolean }[]
 }
 
 function toDraft(p: AdminProduct | null, firstCat: string): Draft {
-  if (!p) return { name: "", raga: "", category_id: firstCat, mood: "festive", price: "", mrp: "", tag: "", swatch: "#c08040",
+  if (!p) return { code: null, name: "", raga: "", category_id: firstCat, mood: "festive", price: "", mrp: "", tag: "", swatch: "#c08040",
     raga_note: "", details: "", care: "", active: true, sized: false, stock: { [ONE_SIZE]: 1 }, sizes: [], images: [],
     color: "", material: "", work: "", pattern: "", occasions: [] }
   const sized = p.variants.some((v) => v.size !== ONE_SIZE)
   return {
-    name: p.name, raga: p.raga, category_id: p.category_id, mood: p.mood, price: String(p.price), mrp: p.mrp ? String(p.mrp) : "",
+    code: p.code, name: p.name, raga: p.raga, category_id: p.category_id, mood: p.mood, price: String(p.price), mrp: p.mrp ? String(p.mrp) : "",
     tag: p.tag, swatch: p.swatch, raga_note: p.raga_note, details: p.details.join("\n"), care: p.care, active: p.active, sized,
     color: p.color, material: p.material, work: p.work, pattern: p.pattern, occasions: p.occasions,
     stock: Object.fromEntries(p.variants.map((v) => [v.size, v.stock])), sizes: sized ? p.variants.map((v) => v.size) : [],
@@ -64,6 +64,10 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
     toast.error(msg)
     requestAnimationFrame(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }))
   }
+  const { data: suggested } = useQuery({
+    queryKey: ["admin", "next-code"], queryFn: () => api<{ code: string }>("/api/admin/products/next-code"), enabled: isNew, staleTime: 0,
+  })
+  const code = d.code ?? suggested?.code ?? ""
   const set =<K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }))
   const open = isNew || product !== null
 
@@ -89,7 +93,7 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
         ? d.sizes.map((s) => ({ size: s, stock: d.stock[s] ?? 0 }))
         : [{ size: ONE_SIZE, stock: d.stock[ONE_SIZE] ?? 0 }]
       const body = {
-        name: d.name, raga: d.raga, category_id: d.category_id, mood: d.mood, price: Number(d.price), mrp: d.mrp ? Number(d.mrp) : null,
+        code, name: d.name, raga: d.raga, category_id: d.category_id, mood: d.mood, price: Number(d.price), mrp: d.mrp ? Number(d.mrp) : null,
         tag: d.tag, swatch: d.swatch, raga_note: d.raga_note, care: d.care, active: d.active,
         color: d.color, material: d.material, work: d.work, pattern: d.pattern, occasions: d.occasions,
         details: d.details.split("\n").map((s) => s.trim()).filter(Boolean), variants, images: d.images.map((i) => i.url),
@@ -110,6 +114,7 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
     setError("")
     if (d.images.some((i) => i.uploading)) return setError("Wait for photos to finish uploading.")
     if (!d.images.length) return setError("Add at least one photo.")
+    if (!/^[A-Za-z0-9-]{2,12}$/.test(code)) return setError("Give the piece a code of 2–12 letters or numbers, like R105.")
     if (d.sized && !d.sizes.length) return setError("Pick at least one size, or turn off “comes in sizes”.")
     if (d.mrp && Number(d.mrp) < Number(d.price)) return setError("MRP should be higher than the selling price (or leave it empty).")
     save.mutate()
@@ -207,7 +212,11 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
             <div className="grid gap-5">
               <section className={card}>
                 <h4 className="eyebrow">Basics</h4>
-                <div className={field}><Label htmlFor="p-name">Product name</Label><Input id="p-name" required value={d.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Peach Tissue Silk Saree" /></div>
+                <div className="grid gap-3 sm:grid-cols-[1fr_9rem]">
+                  <div className={field}><Label htmlFor="p-name">Product name</Label><Input id="p-name" required value={d.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Peach Tissue Silk Saree" /></div>
+                  <div className={field}><Label htmlFor="p-code">Product code</Label><Input id="p-code" required maxLength={12} value={code} onChange={(e) => set("code", e.target.value.toUpperCase().replace(/\s+/g, ""))} placeholder="e.g. R105" className="font-mono uppercase" /></div>
+                </div>
+                <p className={hint}>Say the code in Instagram videos and posts. Shoppers type it in the website search to find this piece. Each piece needs its own code.</p>
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <div className={field}><Label htmlFor="p-raga">Raga name</Label><Input id="p-raga" value={d.raga} onChange={(e) => set("raga", e.target.value)} placeholder="e.g. Bhairavi" /></div>
                   <div className={field}><Label>Mood</Label>

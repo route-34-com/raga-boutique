@@ -51,6 +51,7 @@ class VariantIn(BaseModel):
 
 
 class ProductIn(BaseModel):
+    code: Annotated[str, StringConstraints(strip_whitespace=True, to_upper=True, max_length=20)]
     name: Name
     raga: Short = ""
     category_id: str

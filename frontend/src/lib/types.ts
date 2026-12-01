@@ -4,6 +4,7 @@ export type VariantStock = { size: string; stock: number }
 export type Product = {
   id: number
   slug: string
+  code: string
   name: string
   raga: string
   category_id: string

@@ -11,15 +11,17 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    event,
     func,
     select,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, Session, mapped_column, relationship
 
 from app.core.db import Base, TimestampMixin
 from app.models.settings import StoreSettings
 
 ONE_SIZE = "ONE"  # variant size for pieces that aren't sized (sarees)
+CODE_PREFIX = "R"
 
 
 class Category(Base):
@@ -36,6 +38,7 @@ class Product(TimestampMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     slug: Mapped[str] = mapped_column(String(80), unique=True, index=True)
+    code: Mapped[str] = mapped_column(String(12), unique=True)
     name: Mapped[str] = mapped_column(String(160))
     raga: Mapped[str] = mapped_column(String(60), default="")
     category_id: Mapped[str] = mapped_column(ForeignKey("categories.id"), index=True)
@@ -72,6 +75,24 @@ class Product(TimestampMixin, Base):
     @property
     def total_stock(self) -> int:
         return sum(v.stock for v in self.variants)
+
+
+def next_code(db: Session, taken: list[str] = ()) -> str:
+    """The next free product code (R101, R102…), said in videos and typed into the shop search."""
+    with db.no_autoflush:
+        codes = [*db.scalars(select(Product.code).where(Product.code.like(f"{CODE_PREFIX}%"))), *taken]
+    nums = [int(c[len(CODE_PREFIX) :]) for c in codes if c and c[len(CODE_PREFIX) :].isdigit()]
+    return f"{CODE_PREFIX}{max(nums, default=100) + 1}"
+
+
+@event.listens_for(Session, "before_flush")
+def _give_codes(db: Session, *_):
+    """New pieces saved without a code (the seed, imports, tests) get the next free one."""
+    given: list[str] = []
+    for p in db.new:
+        if isinstance(p, Product) and not p.code:
+            p.code = next_code(db, given)
+            given.append(p.code)
 
 
 def demo_shown() -> ColumnElement[bool]:

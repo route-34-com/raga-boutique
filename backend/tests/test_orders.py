@@ -158,6 +158,7 @@ def test_admin_saves_filter_fields(admin):
         )
     }
     body |= {
+        "code": p["code"],
         "variants": p["variants"],
         "images": [i["url"] for i in p["images"]],
         "color": "Red",

@@ -59,18 +59,18 @@ export default function Products() {
     </div>
   )
 
-  const list = (products ?? []).filter((p) => (cat === "all" || p.category_id === cat) && (!q || `${p.name} ${p.raga}`.toLowerCase().includes(q.toLowerCase())))
+  const list = (products ?? []).filter((p) => (cat === "all" || p.category_id === cat) && (!q || `${p.code} ${p.name} ${p.raga}`.toLowerCase().includes(q.toLowerCase())))
 
   if (!products) return <PageLoader />
   return (
     <>
       <PageHead eyebrow="Catalog" title="Products">
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" className="h-10 w-full bg-card sm:w-56" />
+        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or code" className="h-10 w-full bg-card sm:w-56" />
         <Button variant="outline" className="h-10" onClick={() => setOrdering(true)} disabled={ordering}><ArrowUpDown />Reorder</Button>
         <ActionButton icon={Plus} label="Add product" className="h-10 px-4" onClick={() => setEditing("new")} />
         <ExportButton file={`Raga-Stock-${new Date().toISOString().slice(0, 10)}`} sheet={() => ({
-          name: "Stock", header: ["Piece", "Raga", "Category", "Price (₹)", "MRP (₹)", "Stock by size", "Total stock", "On store"],
-          rows: list.map((p) => [p.name, p.raga, cats.find((c) => c.id === p.category_id)?.name ?? p.category_id, p.price, p.mrp ?? "",
+          name: "Stock", header: ["Code", "Piece", "Raga", "Category", "Price (₹)", "MRP (₹)", "Stock by size", "Total stock", "On store"],
+          rows: list.map((p) => [p.code, p.name, p.raga, cats.find((c) => c.id === p.category_id)?.name ?? p.category_id, p.price, p.mrp ?? "",
             p.variants.map((v) => (v.size === "ONE" ? String(v.stock) : `${v.size}: ${v.stock}`)).join(" · "), p.total_stock, p.active ? "Yes" : "No"]),
         })} />
       </PageHead>
@@ -108,7 +108,7 @@ export default function Products() {
               {list.map((p) => (
                 <TableRow key={p.id} className={cn(!p.active && "opacity-55")}>
                   <TableCell><div className="flex items-center gap-3"><Photo src={cover(p)} tone={p.swatch} alt="" className="h-[55px] w-11 rounded-lg object-cover" />
-                    <div><strong className="whitespace-normal">{p.name}</strong>{p.demo && <DemoTag />}<br /><span className="text-xs text-muted-foreground">{p.raga ? `Raag ${p.raga} · ` : ""}{MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
+                    <div><strong className="whitespace-normal">{p.name}</strong>{p.demo && <DemoTag />}<br /><span className="text-xs text-muted-foreground"><span className="font-mono font-semibold text-foreground/80">{p.code}</span> · {p.raga ? `Raag ${p.raga} · ` : ""}{MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
                   <TableCell>{cats.find((c) => c.id === p.category_id)?.name ?? "—"}</TableCell>
                   <TableCell>{inr(p.price)}{p.mrp && p.mrp > p.price && <><br /><s className="text-xs text-muted-foreground">{inr(p.mrp)}</s></>}</TableCell>
                   <TableCell>{steppers(p)}</TableCell>

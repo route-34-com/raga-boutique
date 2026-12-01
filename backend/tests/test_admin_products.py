@@ -14,6 +14,7 @@ def test_upload_create_and_adjust_stock(admin):
     assert r.status_code == 200, r.text
     url = r.json()["url"]
     body = {
+        "code": "R900",
         "name": "Rani Pink Dupatta",
         "raga": "Kalyani",
         "category_id": "sarees",
@@ -32,6 +33,7 @@ def test_upload_create_and_adjust_stock(admin):
 
 def test_mrp_below_price_rejected(admin):
     body = {
+        "code": "R901",
         "name": "X",
         "category_id": "sarees",
         "price": 2400,
@@ -45,3 +47,30 @@ def test_mrp_below_price_rejected(admin):
 def test_non_image_upload_rejected(admin):
     r = admin.post("/api/admin/products/upload", files={"file": ("a.txt", b"hello", "text/plain")})
     assert r.status_code == 415
+
+
+def test_product_codes(admin):
+    first = admin.get("/api/admin/products").json()
+    assert all(p["code"] for p in first) and len({p["code"] for p in first}) == len(first)
+    suggested = admin.get("/api/admin/products/next-code").json()["code"]
+    assert suggested not in {p["code"] for p in first}
+    body = {
+        "code": f" {suggested.lower()} ",
+        "name": "Mango Yellow Kanjivaram",
+        "category_id": "sarees",
+        "price": 9000,
+        "variants": [{"size": "ONE", "stock": 1}],
+        "images": ["/uploads/products/x.jpg"],
+    }
+    made = admin.post("/api/admin/products", json=body)
+    assert made.status_code == 201, made.text
+    p = made.json()
+    assert p["code"] == suggested
+    assert admin.post("/api/admin/products", json=body | {"name": "Copy"}).status_code == 409
+    assert admin.post("/api/admin/products", json=body | {"code": "R 1!"}).status_code == 422
+    assert admin.post("/api/admin/products", json={k: v for k, v in body.items() if k != "code"}).status_code == 422
+    put = admin.put(f"/api/admin/products/{p['id']}", json=body | {"code": suggested})
+    assert put.status_code == 200, put.text
+    found = admin.get("/api/products", params={"q": suggested.lower()}).json()
+    assert [x["slug"] for x in found] == [p["slug"]]
+    assert admin.get(f"/api/products/{p['slug']}").json()["code"] == suggested
