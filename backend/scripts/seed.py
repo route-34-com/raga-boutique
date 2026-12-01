@@ -271,7 +271,7 @@ def seed_demo_orders(db, products: dict[str, Product]) -> None:
         if db.scalar(select(User).where(User.phone == phone)):
             continue
         addr = dict(name=name, phone=mobile, **place)
-        user = User(phone=phone, name=name, email=email, addresses=[Address(**addr)])
+        user = User(phone=phone, name=name, email=email, addresses=[Address(**addr)], demo=True)
         db.add(user)
         db.flush()
         pending += [(user, addr, *o, False) for o in orders]
@@ -289,6 +289,7 @@ def seed_demo_orders(db, products: dict[str, Product]) -> None:
         shipping = 0 if subtotal >= 5000 else 150
         step = timedelta(hours=min(18, age_days * 24 / len(flow)))
         o = Order(
+            demo=True,
             user_id=user.id,
             phone=user.phone,
             customer_name=user.name,
@@ -413,12 +414,13 @@ def seed_demo_reviews(db, products: dict[str, Product]) -> None:
     for i, (slug, first, city, stars, comment, age) in enumerate(DEMO_REVIEWS):
         user = by_name.get(first)
         if not user or user.is_admin:
-            user = User(phone=f"+9190000001{i:02d}", name=first)
+            user = User(phone=f"+9190000001{i:02d}", name=first, demo=True)
             db.add(user)
             db.flush()
         when = now - timedelta(days=age)
         db.add(
             Review(
+                demo=True,
                 product_id=products[slug].id,
                 user_id=user.id,
                 rating=stars,
@@ -487,6 +489,7 @@ def seed_demo_business(db, products: dict[str, Product]) -> None:
         for size in sizes:
             db.add(
                 Purchase(
+                    demo=True,
                     bought_on=bought,
                     supplier=SUPPLIERS.get(p.category_id, ""),
                     product_id=p.id,
@@ -500,6 +503,7 @@ def seed_demo_business(db, products: dict[str, Product]) -> None:
         p = products["hindol"]
         db.add(
             Purchase(
+                demo=True,
                 bought_on=today - timedelta(days=20),
                 supplier="Kanchi Silk Weavers",
                 product_id=p.id,
@@ -511,6 +515,7 @@ def seed_demo_business(db, products: dict[str, Product]) -> None:
         )
     db.add(
         Purchase(
+            demo=True,
             bought_on=today - timedelta(days=min(3, today.day - 1)),
             supplier="Erode Packaging",
             item_name="Gift boxes and tissue",
@@ -523,6 +528,7 @@ def seed_demo_business(db, products: dict[str, Product]) -> None:
         p = products["kambhoji"]
         db.add(
             Purchase(
+                demo=True,
                 bought_on=today - timedelta(days=min(2, today.day - 1)),
                 supplier="Kanchi Silk Weavers",
                 product_id=p.id,
@@ -540,12 +546,17 @@ def seed_demo_business(db, products: dict[str, Product]) -> None:
             if when <= today:
                 db.add(
                     Expense(
-                        spent_on=when, category=cat, amount=amt + (back * 130 if cat == "Electricity" else 0), note=note
+                        demo=True,
+                        spent_on=when,
+                        category=cat,
+                        amount=amt + (back * 130 if cat == "Electricity" else 0),
+                        note=note,
                     )
                 )
 
     for name, role, phone, salary, joined, active in STAFF:
         s = Staff(
+            demo=True,
             name=name,
             role=role,
             phone=phone,

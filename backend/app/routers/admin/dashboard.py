@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB, Admin
-from app.models import Order, Product, Variant
+from app.models import Order, Product, Variant, shown
 from app.routers.admin.common import product_out
 from app.schemas.admin import AdminOrderRow
 from app.services.orders import release_unpaid, store_settings
@@ -21,7 +21,7 @@ def dashboard(_: Admin, db: DB):
     now = datetime.now(IST)
     start_today = datetime.combine(now.date(), time.min, IST)
     start_month = start_today.replace(day=1)
-    live = Order.status != "cancelled"
+    live = (Order.status != "cancelled") & shown(Order)
 
     def agg(since):
         n, total = db.execute(
@@ -29,7 +29,7 @@ def dashboard(_: Admin, db: DB):
         ).one()
         return {"count": n, "total": total}
 
-    by_status = dict(db.execute(select(Order.status, func.count()).group_by(Order.status)).all())
+    by_status = dict(db.execute(select(Order.status, func.count()).where(shown(Order)).group_by(Order.status)).all())
     cod_due = db.scalar(
         select(func.coalesce(func.sum(Order.total), 0)).where(
             live, Order.payment_method == "cod", Order.payment_status != "paid"
@@ -39,7 +39,7 @@ def dashboard(_: Admin, db: DB):
     low_ids = select(Variant.product_id).where(Variant.stock <= low_at)
     low = db.scalars(
         select(Product)
-        .where(Product.active.is_(True), Product.id.in_(low_ids))
+        .where(Product.active.is_(True), shown(Product), Product.id.in_(low_ids))
         .options(selectinload(Product.images), selectinload(Product.variants))
         .order_by(Product.sort)
     ).all()
@@ -47,12 +47,14 @@ def dashboard(_: Admin, db: DB):
     unpaid_online = (Order.payment_method == "online") & (Order.payment_status == "pending")
     action = db.scalars(
         select(Order)
-        .where(Order.status.in_(["placed", "confirmed", "packed"]), ~unpaid_online)
+        .where(Order.status.in_(["placed", "confirmed", "packed"]), ~unpaid_online, shown(Order))
         .options(selectinload(Order.items))
         .order_by(Order.id)
         .limit(10)
     ).all()
-    recent = db.scalars(select(Order).options(selectinload(Order.items)).order_by(Order.id.desc()).limit(8)).all()
+    recent = db.scalars(
+        select(Order).where(shown(Order)).options(selectinload(Order.items)).order_by(Order.id.desc()).limit(8)
+    ).all()
 
     return {
         "today": agg(start_today),

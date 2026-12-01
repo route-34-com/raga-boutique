@@ -126,4 +126,4 @@ export default function Products() {
   )
 }
 
-const DemoTag = () => <span title="Starter piece with a sample photo; hidden when Settings → Show demo pieces is off" className="ml-2 inline-block rounded-full bg-[#fdf3e2] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-rust">Demo</span>
+const DemoTag = () => <span title="Starter piece with a sample photo; hidden when Settings → Show demo data is off" className="ml-2 inline-block rounded-full bg-[#fdf3e2] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-rust">Demo</span>

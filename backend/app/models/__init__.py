@@ -1,5 +1,5 @@
 from app.models.business import EXPENSE_CATEGORIES, Expense, Purchase, SalaryPayment, Staff, StaffAdvance, StaffLeave
-from app.models.catalog import ONE_SIZE, Category, ImageFile, Product, ProductImage, Variant, on_sale
+from app.models.catalog import ONE_SIZE, Category, ImageFile, Product, ProductImage, Variant, on_sale, shown
 from app.models.notification import Notification
 from app.models.order import Order, OrderEvent, OrderItem
 from app.models.review import Review
@@ -29,5 +29,6 @@ __all__ = [
     "StoreSettings",
     "User",
     "on_sale",
+    "shown",
     "Variant",
 ]

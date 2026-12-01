@@ -4,7 +4,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB, Admin
 from app.core.errors import ServiceError
-from app.models import EXPENSE_CATEGORIES, Expense, Purchase, SalaryPayment, Staff, StaffAdvance, StaffLeave
+from app.models import EXPENSE_CATEGORIES, Expense, Purchase, SalaryPayment, Staff, StaffAdvance, StaffLeave, shown
 from app.schemas.business import (
     AdvanceIn,
     ExpenseIn,
@@ -43,7 +43,7 @@ def list_purchases(_: Admin, db: DB, month: str | None = None):
     start, end = _range(month)
     return db.scalars(
         select(Purchase)
-        .where(Purchase.bought_on >= start, Purchase.bought_on < end)
+        .where(Purchase.bought_on >= start, Purchase.bought_on < end, shown(Purchase))
         .order_by(Purchase.bought_on.desc(), Purchase.id.desc())
     ).all()
 
@@ -64,7 +64,7 @@ def list_expenses(_: Admin, db: DB, month: str | None = None):
     start, end = _range(month)
     rows = db.scalars(
         select(Expense)
-        .where(Expense.spent_on >= start, Expense.spent_on < end)
+        .where(Expense.spent_on >= start, Expense.spent_on < end, shown(Expense))
         .order_by(Expense.spent_on.desc(), Expense.id.desc())
     ).all()
     return {"categories": EXPENSE_CATEGORIES, "items": [ExpenseOut.model_validate(r) for r in rows]}
@@ -99,7 +99,12 @@ def _out(s: Staff) -> StaffOut:
 
 @router.get("/staff", response_model=list[StaffOut])
 def list_staff(_: Admin, db: DB):
-    return [_out(s) for s in db.scalars(select(Staff).options(*STAFF_LOAD).order_by(Staff.active.desc(), Staff.name))]
+    return [
+        _out(s)
+        for s in db.scalars(
+            select(Staff).where(shown(Staff)).options(*STAFF_LOAD).order_by(Staff.active.desc(), Staff.name)
+        )
+    ]
 
 
 @router.post("/staff", response_model=StaffOut, status_code=201)

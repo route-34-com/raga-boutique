@@ -4,7 +4,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB, Admin
 from app.core.errors import ServiceError
-from app.models import Order
+from app.models import Order, shown
 from app.models.order import ONGOING
 from app.schemas.admin import AdminOrderRow, DispatchIn, DispatchResult, StatusChange
 from app.schemas.order import AdminOrderDetail, RefundStatus
@@ -16,7 +16,7 @@ router = APIRouter(prefix="/orders")
 @router.get("", response_model=list[AdminOrderRow])
 def list_orders(_: Admin, db: DB, status: str = "all", q: str = "", user_id: int | None = None):
     svc.release_unpaid(db)
-    query = select(Order).options(selectinload(Order.items)).order_by(Order.id.desc()).limit(300)
+    query = select(Order).where(shown(Order)).options(selectinload(Order.items)).order_by(Order.id.desc()).limit(300)
     if status == "ongoing":
         query = query.where(Order.status.in_(ONGOING))
     elif status != "all":
@@ -41,10 +41,10 @@ def counts(_: Admin, db: DB):
     from sqlalchemy import func
 
     svc.release_unpaid(db)
-    rows = dict(db.execute(select(Order.status, func.count()).group_by(Order.status)).all())
+    rows = dict(db.execute(select(Order.status, func.count()).where(shown(Order)).group_by(Order.status)).all())
     awaiting = db.scalar(
         select(func.count()).where(
-            Order.status == "placed", Order.payment_method == "online", Order.payment_status == "pending"
+            Order.status == "placed", Order.payment_method == "online", Order.payment_status == "pending", shown(Order)
         )
     )
     return {

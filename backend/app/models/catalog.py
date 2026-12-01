@@ -74,6 +74,16 @@ class Product(TimestampMixin, Base):
         return sum(v.stock for v in self.variants)
 
 
+def demo_shown() -> ColumnElement[bool]:
+    """True while the shop's "Show demo" switch is on."""
+    return func.coalesce(select(StoreSettings.show_demo).where(StoreSettings.id == 1).scalar_subquery(), True)
+
+
+def shown(model) -> ColumnElement[bool]:
+    """Rows to show: real ones always, sample (demo) ones only while "Show demo" is on."""
+    return model.demo.is_(False) | demo_shown()
+
+
 def on_sale() -> ColumnElement[bool]:
     """Pieces shoppers can see and buy: switched on, and not a demo piece while demo pieces are hidden."""
     show_demo = select(StoreSettings.show_demo).where(StoreSettings.id == 1).scalar_subquery()

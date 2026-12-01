@@ -116,8 +116,8 @@ export default function Settings() {
         <section className="rounded-2xl border bg-card p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="mb-1 text-xl"><label htmlFor="show_demo">Show demo pieces</label></h3>
-              <p className="text-sm text-muted-foreground">The starter sarees with sample photos, marked <strong>Demo</strong> under Products. Turn off to show only the shop's own pieces, then press <strong>Save settings</strong>.</p>
+              <h3 className="mb-1 text-xl"><label htmlFor="show_demo">Show demo data</label></h3>
+              <p className="text-sm text-muted-foreground">Everything that came with the website as an example: the starter sarees with sample photos (marked <strong>Demo</strong> under Products), sample customers, orders, reviews, purchases, expenses and staff, and test orders. Turn off to show only the shop's own pieces and real data everywhere, in the shop and in Admin, then press <strong>Save settings</strong>. Nothing is deleted; turn it on again to bring it back.</p>
             </div>
             <Switch id="show_demo" checked={form.show_demo} onCheckedChange={(on) => setForm({ ...form, show_demo: on })} />
           </div>
