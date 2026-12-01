@@ -78,11 +78,11 @@ class Product(TimestampMixin, Base):
 
 
 def next_code(db: Session, taken: list[str] = ()) -> str:
-    """The next free product code (R101, R102…), said in videos and typed into the shop search."""
+    """The next free product code (R1001, R1002…), said in videos and typed into the shop search."""
     with db.no_autoflush:
         codes = [*db.scalars(select(Product.code).where(Product.code.like(f"{CODE_PREFIX}%"))), *taken]
     nums = [int(c[len(CODE_PREFIX) :]) for c in codes if c and c[len(CODE_PREFIX) :].isdigit()]
-    return f"{CODE_PREFIX}{max(nums, default=100) + 1}"
+    return f"{CODE_PREFIX}{max(nums, default=1000) + 1}"
 
 
 @event.listens_for(Session, "before_flush")

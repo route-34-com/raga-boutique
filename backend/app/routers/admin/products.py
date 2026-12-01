@@ -33,7 +33,7 @@ def _slug(db, name: str, raga: str, exclude_id: int | None = None) -> str:
 def _apply(db, p: Product, body: ProductIn) -> None:
     code = re.sub(r"\s+", "", body.code)
     if not re.fullmatch(r"[A-Z0-9-]{2,12}", code):
-        raise HTTPException(422, {"message": "Give the piece a code of 2–12 letters or numbers, like R105."})
+        raise HTTPException(422, {"message": "Give the piece a code of 2–12 letters or numbers, like R1005."})
     with db.no_autoflush:
         same = db.scalar(select(Product).where(func.upper(Product.code) == code, Product.id != p.id))
     if same:

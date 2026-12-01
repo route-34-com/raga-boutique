@@ -114,7 +114,7 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
     setError("")
     if (d.images.some((i) => i.uploading)) return setError("Wait for photos to finish uploading.")
     if (!d.images.length) return setError("Add at least one photo.")
-    if (!/^[A-Za-z0-9-]{2,12}$/.test(code)) return setError("Give the piece a code of 2–12 letters or numbers, like R105.")
+    if (!/^[A-Za-z0-9-]{2,12}$/.test(code)) return setError("Give the piece a code of 2–12 letters or numbers, like R1005.")
     if (d.sized && !d.sizes.length) return setError("Pick at least one size, or turn off “comes in sizes”.")
     if (d.mrp && Number(d.mrp) < Number(d.price)) return setError("MRP should be higher than the selling price (or leave it empty).")
     save.mutate()
@@ -214,7 +214,7 @@ export function ProductSheet({ product, isNew, onClose }: { product: AdminProduc
                 <h4 className="eyebrow">Basics</h4>
                 <div className="grid gap-3 sm:grid-cols-[1fr_9rem]">
                   <div className={field}><Label htmlFor="p-name">Product name</Label><Input id="p-name" required value={d.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Peach Tissue Silk Saree" /></div>
-                  <div className={field}><Label htmlFor="p-code">Product code</Label><Input id="p-code" required maxLength={12} value={code} onChange={(e) => set("code", e.target.value.toUpperCase().replace(/\s+/g, ""))} placeholder="e.g. R105" className="font-mono uppercase" /></div>
+                  <div className={field}><Label htmlFor="p-code">Product code</Label><Input id="p-code" required maxLength={12} value={code} onChange={(e) => set("code", e.target.value.toUpperCase().replace(/\s+/g, ""))} placeholder="e.g. R1005" className="font-mono uppercase" /></div>
                 </div>
                 <p className={hint}>Say the code in Instagram videos and posts. Shoppers type it in the website search to find this piece. Each piece needs its own code.</p>
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
