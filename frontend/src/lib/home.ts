@@ -38,6 +38,9 @@ export const TEXT = {
 }
 export type TextKey = keyof typeof TEXT
 
+/** Lifestyle photos the home page shows until Admin → Home page has the shop's own. */
+export const BUILT_IN = { hero: "/brand/hero-marigold.webp", inset: "/brand/peach-bhairavi.webp", feature: "/brand/hero-peach.webp" }
+
 const JUST_IN_MIX: [string, number][] = [["sarees", 2], ["lehengas", 2], ["ethnic", 1]]
 const SLOTS = 5
 
@@ -58,9 +61,9 @@ export function useHomeLayout(override?: Partial<HomePicks>) {
   const fresh = newest ?? []
   const mix = JUST_IN_MIX.flatMap(([cat, n]) => fresh.filter((p) => p.category_id === cat).slice(0, n))
   const bandCategory = picks.band_category || "materials"
-  // With nothing chosen in Admin → Home page, the banner and the story use the shop's own pieces and photos.
-  const hero = (picks.hero_piece && byId.get(picks.hero_piece)) || products?.[0]
-  const feature = (picks.feature_piece && byId.get(picks.feature_piece)) || products?.find((p) => p.id !== hero?.id && p.images.length > 1)
+  // The banner and the story show the built-in lifestyle photos until Admin → Home page picks pieces or uploads photos.
+  const hero = (picks.hero_piece && byId.get(picks.hero_piece)) || undefined
+  const feature = (picks.feature_piece && byId.get(picks.feature_piece)) || undefined
   const defaults: Record<TextKey, string> = {
     ...TEXT,
     ...(feature && { feature_eyebrow: feature.raga ? `Raag ${feature.raga}` : feature.name }),
@@ -74,9 +77,9 @@ export function useHomeLayout(override?: Partial<HomePicks>) {
     picks,
     hero,
     feature,
-    heroImage: picks.hero_image || hero?.images[0]?.url || "",
-    insetImage: picks.hero_inset_image || hero?.images[1]?.url || products?.[1]?.images[0]?.url || "",
-    featureImage: picks.feature_image || feature?.images[1]?.url || feature?.images[0]?.url || "",
+    heroImage: picks.hero_image || BUILT_IN.hero,
+    insetImage: picks.hero_inset_image || BUILT_IN.inset,
+    featureImage: picks.feature_image || BUILT_IN.feature,
     justIn: fill(picks.just_in, [...mix, ...fresh.filter((p) => !mix.includes(p))]),
     edit: fill(picks.edit, products ?? []),
     bandCategory,

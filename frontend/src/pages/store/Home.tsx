@@ -66,7 +66,7 @@ export default function Home() {
         <div className="relative self-start pb-9 pl-7 md:pb-12 md:pl-12">
           <figure className="aspect-[4/4.4] overflow-hidden rounded-t-[160px] rounded-b-2xl md:aspect-[4/4.6] md:rounded-t-[220px] 3xl:-mr-[calc(max(0px,(100vw-120rem)/2)+3.5rem)] 3xl:aspect-auto 3xl:h-[min(76vh,780px)] 3xl:rounded-r-none 3xl:rounded-tl-[260px]">
             <Photo src={heroImage} tone={hero?.swatch} sizes="(min-width: 768px) 50vw, 100vw" fetchPriority="high"
-              alt={hero?.name ?? "Raga Boutique"}
+              alt={hero?.name ?? "Model in a marigold silk saree with a royal blue border in a temple courtyard"}
               className="size-full animate-[drift_18s_ease-in-out_infinite_alternate] object-cover object-[55%_30%]" />
           </figure>
           <figure className="absolute bottom-0 left-0 aspect-[4/5] w-[36%] overflow-hidden rounded-2xl border-[6px] border-background shadow-[0_20px_40px_-18px_color-mix(in_oklab,var(--cocoa)_45%,transparent)]">
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section className="container-x grid items-center gap-8 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-16 md:pt-16">
         <figure className="aspect-[4/3.4] overflow-hidden rounded-2xl md:aspect-square 3xl:aspect-[5/4]">
-          <Photo src={featureImage} tone={feature?.swatch} sizes="(min-width: 768px) 50vw, 100vw" alt={feature?.name ?? ""} loading="lazy" className="size-full object-cover" />
+          <Photo src={featureImage} tone={feature?.swatch} sizes="(min-width: 768px) 50vw, 100vw" alt={feature?.name ?? "Model in a peach saree on a garden path"} loading="lazy" className="size-full object-cover" />
         </figure>
         <div>
           <p className="eyebrow">{t("feature_eyebrow")}</p>

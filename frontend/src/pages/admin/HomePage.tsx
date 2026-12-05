@@ -72,13 +72,13 @@ function PhotoSlot({ label, hint, url, fallback, onChange }: { label: string; hi
       <div className="relative overflow-hidden rounded-xl border bg-sand">
         <Photo src={url || fallback} alt="" sizes="320px" className={cn("aspect-[4/3] w-full object-cover", busy && "opacity-40")} />
         {busy && <span className="absolute inset-0 grid place-items-center"><Spinner aria-label="Uploading" className="size-6" /></span>}
-        {!url && <span className="absolute left-2 top-2 rounded-full bg-paper/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Automatic</span>}
+        {!url && <span className="absolute left-2 top-2 rounded-full bg-paper/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Built-in photo</span>}
       </div>
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant="outline" disabled={busy}>
           <label className="cursor-pointer"><ImagePlus />Upload new<input type="file" accept="image/*" hidden onChange={(e) => { pick(e.target.files?.[0]); e.target.value = "" }} /></label>
         </Button>
-        {url && <Button type="button" size="sm" variant="ghost" onClick={() => onChange("")}><RotateCcw />Back to automatic</Button>}
+        {url && <Button type="button" size="sm" variant="ghost" onClick={() => onChange("")}><RotateCcw />Use built-in</Button>}
       </div>
       <p className="text-xs text-muted-foreground">{hint}</p>
     </div>
