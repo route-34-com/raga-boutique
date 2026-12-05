@@ -1,10 +1,14 @@
-"""Adds the shop's own pieces from new_pieces.json and a folder of their photos. Dry run unless --apply.
+"""Brings the shop's own pieces in line with new_pieces.json and the shop's photo folders. Dry run unless --apply.
 
     uv run python -m scripts.import_pieces "C:/path/to/photos"                                    # local, show the plan
     uv run python -m scripts.import_pieces "C:/path/to/photos" --apply                            # local, do it
     uv run python -m scripts.import_pieces "C:/path/to/photos" --env ../.env.production.local --apply   # live database
 
-Pieces already in the database (same slug) are left alone, so prices and details edited in the admin panel are kept.
+Photo paths in new_pieces.json are relative to the folder given, e.g. "S12/13a.jpg" (the shop's sorted folders).
+A piece already in the database keeps its name, price, stock and text, which may have been edited in the admin
+panel; it gets the listed photos only when their number differs from what it has (or with --replace-photos), and
+its names and text only with --update-details.
+Pieces listed under "retired" are deleted; past orders keep their own copy of name, price and photo.
 """
 
 import argparse
@@ -19,6 +23,20 @@ from PIL import Image, ImageOps
 from scripts.sync_catalog import load_env
 
 HERE = Path(__file__).parent
+TEXT_FIELDS = (
+    "name",
+    "category_id",
+    "mood",
+    "swatch",
+    "raga_note",
+    "details",
+    "care",
+    "color",
+    "material",
+    "work",
+    "pattern",
+    "occasions",
+)
 
 
 def slug_of(raga: str) -> str:
@@ -38,49 +56,75 @@ def upload_ready(path: Path) -> bytes:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("photos", type=Path, help="folder with the photos named in new_pieces.json")
+    ap.add_argument("photos", type=Path, help="folder the photo paths in new_pieces.json are relative to")
     ap.add_argument("--env", type=Path, help="env file with the target DATABASE_URL (default: backend/.env)")
     ap.add_argument("--apply", action="store_true", help="make the changes (default: only show the plan)")
+    ap.add_argument("--replace-photos", action="store_true", help="give every listed piece exactly its listed photos")
+    ap.add_argument(
+        "--update-details", action="store_true", help="also reset existing pieces' names and text (not price or stock)"
+    )
     args = ap.parse_args()
     if args.env:
         load_env(args.env)
 
     from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
 
     from app.core.db import SessionLocal
     from app.models import Category, Product, ProductImage, Variant
-    from app.services.images import save_product_image
+    from app.services.images import delete_product_image, save_product_image
 
-    pieces = json.loads((HERE / "new_pieces.json").read_text(encoding="utf-8"))
-    missing = [f"{p['photo_no']}: {n}" for p in pieces for n in p["photos"] if not (args.photos / n).is_file()]
+    manifest = json.loads((HERE / "new_pieces.json").read_text(encoding="utf-8"))
+    pieces, retired = manifest["pieces"], manifest.get("retired", [])
+    missing = [f"{p['ref']}: {n}" for p in pieces for n in p["photos"] if not (args.photos / n).is_file()]
     if missing:
         raise SystemExit("Photos not found:\n  " + "\n  ".join(missing))
 
     with SessionLocal() as db:
-        existing = set(db.scalars(select(Product.slug)))
+        live = {p.slug: p for p in db.scalars(select(Product).options(selectinload(Product.images)))}
         cats = set(db.scalars(select(Category.id)))
-        add = [p for p in pieces if slug_of(p["raga"]) not in existing]
-        bad = {p["category"] for p in add} - cats
+        bad = {p["category"] for p in pieces} - cats
         if bad:
             raise SystemExit(f"Unknown categories: {', '.join(sorted(bad))}")
+        add = [p for p in pieces if slug_of(p["raga"]) not in live]
+        swap = [
+            p
+            for p in pieces
+            if (q := live.get(slug_of(p["raga"]))) and (args.replace_photos or len(q.images) != len(p["photos"]))
+        ]
+        drop = [s for s in retired if s in live]
         print(f"In new_pieces.json: {len(pieces)}; already in the database: {len(pieces) - len(add)}")
         print(f"Add {len(add)} pieces with {sum(len(p['photos']) for p in add)} photos")
         for p in add:
-            print(
-                f"  {p['photo_no']}  {slug_of(p['raga']):<20} Rs {p['price']:>5}  {p['name']}  ({len(p['photos'])} photos)"
-            )
+            print(f"  {p['ref']:<4} {slug_of(p['raga']):<20} Rs {p['price']:>5}  {p['name']}  ({len(p['photos'])})")
+        print(f"New photos for {len(swap)}: {', '.join(p['ref'] for p in swap) or '-'}")
+        print(f"Delete {len(drop)}: {', '.join(drop) or '-'}")
         if not args.apply:
             print("\nDry run. Nothing changed. Add --apply to do it.")
             return
 
         now = datetime.now(UTC)
         for i, raw in enumerate(pieces):
-            if slug_of(raw["raga"]) in existing:
+            slug = slug_of(raw["raga"])
+            if p := live.get(slug):
+                p.sort = i - 1000
+                if args.update_details:
+                    for field in TEXT_FIELDS:
+                        setattr(p, field, raw["category" if field == "category_id" else field])
+                if raw in swap:
+                    old = [im.url for im in p.images]
+                    urls = [save_product_image(upload_ready(args.photos / n)) for n in raw["photos"]]
+                    p.images = [ProductImage(url=u, position=j) for j, u in enumerate(urls)]
+                    db.commit()
+                    for u in old:
+                        delete_product_image(u)
+                    print(f"  new photos {raw['ref']} {p.name}")
+                db.commit()
                 continue
             urls = [save_product_image(upload_ready(args.photos / n)) for n in raw["photos"]]
             db.add(
                 Product(
-                    slug=slug_of(raw["raga"]),
+                    slug=slug,
                     name=raw["name"],
                     raga=raw["raga"],
                     category_id=raw["category"],
@@ -103,7 +147,15 @@ def main() -> None:
                 )
             )
             db.commit()
-            print(f"  added {raw['photo_no']} {raw['name']}")
+            print(f"  added {raw['ref']} {raw['name']}")
+        for slug in drop:
+            p = live[slug]
+            urls = [im.url for im in p.images]
+            db.delete(p)
+            db.commit()
+            for u in urls:
+                delete_product_image(u)
+            print(f"  deleted {slug}")
     print("\nDone.")
 
 
