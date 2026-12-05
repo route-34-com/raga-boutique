@@ -202,6 +202,390 @@
       "ref": "S6"
     },
     {
+      "photo_no": "22",
+      "raga": "Bhavapriya",
+      "name": "Purple Soft Silk Saree",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 3450,
+      "stock": 1,
+      "color": "Purple",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#5d2a7a",
+      "raga_note": "Deep purple soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S20",
+      "photos": [
+        "Sarees sorted/S20/22.jpg",
+        "Sarees sorted/S20/22a.jpg",
+        "Sarees sorted/S20/22b.jpg"
+      ]
+    },
+    {
+      "photo_no": "23",
+      "raga": "Varali",
+      "name": "Wine Soft Silk Saree",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 3450,
+      "stock": 1,
+      "color": "Purple",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#7d1e4f",
+      "photos": [
+        "Sarees sorted/S21/23.jpg",
+        "Sarees sorted/S21/23a.jpg",
+        "Sarees sorted/S21/23b.jpg"
+      ],
+      "raga_note": "Wine soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S21"
+    },
+    {
+      "photo_no": "24",
+      "raga": "Shanmukhapriya",
+      "name": "Bottle Green Soft Silk Saree",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 3450,
+      "stock": 1,
+      "color": "Green",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#1f4a3c",
+      "photos": [
+        "Sarees sorted/S22/24.jpg",
+        "Sarees sorted/S22/24a.jpg",
+        "Sarees sorted/S22/24b.jpg"
+      ],
+      "raga_note": "Bottle green soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S22"
+    },
+    {
+      "photo_no": "25",
+      "raga": "Jayanthasri",
+      "name": "Black Soft Silk Saree",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 3450,
+      "stock": 1,
+      "color": "Black",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#1f1f22",
+      "raga_note": "Black soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S23",
+      "photos": [
+        "Sarees sorted/S23/25a.jpg",
+        "Sarees sorted/S23/25b.jpg",
+        "Sarees sorted/S23/25c.jpg"
+      ]
+    },
+    {
+      "photo_no": "47",
+      "raga": "Rasikapriya",
+      "name": "Red Soft Silk Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Red",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#d0202a",
+      "raga_note": "Red soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S45",
+      "photos": [
+        "Sarees sorted/S45/47.jpg",
+        "Sarees sorted/S45/47a.jpg",
+        "Sarees sorted/S45/47b.jpg"
+      ]
+    },
+    {
+      "photo_no": "48",
+      "raga": "Revati",
+      "name": "Rose Pink Soft Silk Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Pink",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#c94a86",
+      "photos": [
+        "Sarees sorted/S46/48.jpg",
+        "Sarees sorted/S46/48a.jpg",
+        "Sarees sorted/S46/48c.jpg"
+      ],
+      "raga_note": "Rose pink soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S46"
+    },
+    {
+      "photo_no": "49",
+      "raga": "Hemavati",
+      "name": "Black Soft Silk Saree with Floral Motifs",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 3450,
+      "stock": 1,
+      "color": "Black",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#1b1b1b",
+      "raga_note": "Black soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven floral motifs",
+        "Contrast zari pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S47",
+      "photos": [
+        "Sarees sorted/S47/49.jpg",
+        "Sarees sorted/S47/49a.jpg",
+        "Sarees sorted/S47/49c.jpg"
+      ]
+    },
+    {
+      "photo_no": "56",
+      "raga": "Vachaspati",
+      "name": "Aqua Soft Silk Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 3450,
+      "stock": 1,
+      "color": "Blue",
+      "material": "Soft silk",
+      "work": "Zari",
+      "pattern": "Woven buttis",
+      "swatch": "#86c3c0",
+      "photos": [
+        "Sarees sorted/S54/56.jpg",
+        "Sarees sorted/S54/56a.jpg",
+        "Sarees sorted/S54/56b.jpg"
+      ],
+      "raga_note": "Aqua soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "details": [
+        "Soft silk with woven zari border and pallu",
+        "Zari buttas all over the body",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S54"
+    },
+    {
+      "photo_no": "26",
+      "raga": "Devagandhari",
+      "name": "Ivory & Grey Zari Saree",
+      "category": "sarees",
+      "mood": "night",
+      "price": 3250,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Tissue silk",
+      "work": "Zari",
+      "pattern": "Contrast border",
+      "swatch": "#e8e0d0",
+      "photos": [
+        "Sarees sorted/S24/26.jpg",
+        "Sarees sorted/S24/26a.jpg",
+        "Sarees sorted/S24/26b.jpg"
+      ],
+      "raga_note": "Ivory with a grey border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
+      "details": [
+        "Ivory body with woven zari buttas",
+        "Wide contrast border and rich pallu",
+        "Tasselled pallu, blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S24"
+    },
+    {
+      "photo_no": "27",
+      "raga": "Vasantha",
+      "name": "Ivory & Peach Zari Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 3250,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Tissue silk",
+      "work": "Zari",
+      "pattern": "Contrast border",
+      "swatch": "#eaa07a",
+      "photos": [
+        "Sarees sorted/S25/27.jpg",
+        "Sarees sorted/S25/27a.jpg",
+        "Sarees sorted/S25/27b.jpg"
+      ],
+      "raga_note": "Ivory with a peach border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
+      "details": [
+        "Ivory body with woven zari buttas",
+        "Wide contrast border and rich pallu",
+        "Tasselled pallu, blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S25"
+    },
+    {
+      "photo_no": "28",
+      "raga": "Dhanyasi",
+      "name": "Ivory & Olive Gold Zari Saree",
+      "category": "sarees",
+      "mood": "night",
+      "price": 3250,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Tissue silk",
+      "work": "Zari",
+      "pattern": "Contrast border",
+      "swatch": "#c2ad78",
+      "photos": [
+        "Sarees sorted/S26/28.jpg",
+        "Sarees sorted/S26/28a.jpg",
+        "Sarees sorted/S26/28b.jpg"
+      ],
+      "raga_note": "Ivory with a olive-gold border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
+      "details": [
+        "Ivory body with woven zari buttas",
+        "Wide contrast border and rich pallu",
+        "Tasselled pallu, blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S26"
+    },
+    {
+      "photo_no": "29",
+      "raga": "Madhyamavati",
+      "name": "Ivory & Grey Blue Zari Saree",
+      "category": "sarees",
+      "mood": "night",
+      "price": 3250,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Tissue silk",
+      "work": "Zari",
+      "pattern": "Contrast border",
+      "swatch": "#8fa3b8",
+      "photos": [
+        "Sarees sorted/S27/29.jpg",
+        "Sarees sorted/S27/29a.jpg",
+        "Sarees sorted/S27/29b.jpg"
+      ],
+      "raga_note": "Ivory with a grey-blue border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
+      "details": [
+        "Ivory body with woven zari buttas",
+        "Wide contrast border and rich pallu",
+        "Tasselled pallu, blouse piece included"
+      ],
+      "care": "Dry clean only. Store folded in muslin.",
+      "occasions": [
+        "Festive",
+        "Wedding guest",
+        "Pooja"
+      ],
+      "ref": "S27"
+    },
+    {
       "photo_no": "12",
       "raga": "Todi",
       "name": "Maroon Jacquard Saree",
@@ -493,610 +877,545 @@
       "ref": "S19"
     },
     {
-      "photo_no": "22",
-      "raga": "Bhavapriya",
-      "name": "Purple Soft Silk Saree",
+      "photo_no": "68",
+      "raga": "Dharmavati",
+      "name": "Orange Block Print Tussar Saree",
       "category": "sarees",
-      "mood": "dusk",
+      "mood": "festive",
       "price": 3450,
       "stock": 1,
-      "color": "Purple",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#5d2a7a",
-      "raga_note": "Deep purple soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
-      "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S20",
+      "color": "Orange",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#e2622f",
       "photos": [
-        "Sarees sorted/S20/22.jpg",
-        "Sarees sorted/S20/22a.jpg",
-        "Sarees sorted/S20/22b.jpg"
+        "Sarees sorted/S66/68.jpg",
+        "Sarees sorted/S66/68a.jpg",
+        "Sarees sorted/S66/68b.jpg"
+      ],
+      "raga_note": "Orange tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S66"
+    },
+    {
+      "photo_no": "69",
+      "raga": "Bindumalini",
+      "name": "Magenta Floral Tussar Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Pink",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#c2256f",
+      "raga_note": "Magenta tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S67",
+      "photos": [
+        "Sarees sorted/S67/69.jpg",
+        "Sarees sorted/S67/69a.jpg"
       ]
     },
     {
-      "photo_no": "23",
-      "raga": "Varali",
-      "name": "Wine Soft Silk Saree",
+      "photo_no": "70",
+      "raga": "Jhinjhoti",
+      "name": "Red & Black Checked Tussar Saree",
       "category": "sarees",
-      "mood": "dusk",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Red",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Checks",
+      "swatch": "#cf2a2a",
+      "raga_note": "Red tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S68",
+      "photos": [
+        "Sarees sorted/S68/70.jpg",
+        "Sarees sorted/S68/70a.jpg",
+        "Sarees sorted/S68/70b.jpg"
+      ]
+    },
+    {
+      "photo_no": "73",
+      "raga": "Bahudari",
+      "name": "Cream & Purple Leaf Print Tussar Saree",
+      "category": "sarees",
+      "mood": "dawn",
       "price": 3450,
       "stock": 1,
       "color": "Purple",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#7d1e4f",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#7a5aa0",
       "photos": [
-        "Sarees sorted/S21/23.jpg",
-        "Sarees sorted/S21/23a.jpg",
-        "Sarees sorted/S21/23b.jpg"
+        "Sarees sorted/S71/73.jpg",
+        "Sarees sorted/S71/73a.jpg",
+        "Sarees sorted/S71/73b.jpg"
       ],
-      "raga_note": "Wine soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "raga_note": "Cream tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
       "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
       ],
-      "care": "Dry clean only. Store folded in muslin.",
+      "care": "Dry clean only.",
       "occasions": [
+        "Office",
         "Festive",
-        "Wedding guest",
-        "Pooja"
+        "Casual"
       ],
-      "ref": "S21"
+      "ref": "S71"
     },
     {
-      "photo_no": "24",
-      "raga": "Shanmukhapriya",
-      "name": "Bottle Green Soft Silk Saree",
+      "photo_no": "76",
+      "raga": "Ananda Bhairavi",
+      "name": "Beige & Black Paisley Tussar Saree",
       "category": "sarees",
-      "mood": "dusk",
+      "mood": "night",
+      "price": 3450,
+      "stock": 1,
+      "color": "Beige",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#d8c9a8",
+      "photos": [
+        "Sarees sorted/S73/76.jpg",
+        "Sarees sorted/S73/76a.jpg",
+        "Sarees sorted/S73/76b.jpg"
+      ],
+      "raga_note": "Beige and black tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S73"
+    },
+    {
+      "photo_no": "66",
+      "raga": "Vakulabharanam",
+      "name": "Red & Black Leaf Print Tussar Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Red",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#c62f2f",
+      "raga_note": "Red tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S64",
+      "photos": [
+        "Sarees sorted/S64/66.jpg",
+        "Sarees sorted/S64/66a.jpg",
+        "Sarees sorted/S64/66b.jpg"
+      ]
+    },
+    {
+      "photo_no": "67",
+      "raga": "Kuntalavarali",
+      "name": "Sage Green Kalamkari Tussar Saree",
+      "category": "sarees",
+      "mood": "monsoon",
       "price": 3450,
       "stock": 1,
       "color": "Green",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#1f4a3c",
-      "photos": [
-        "Sarees sorted/S22/24.jpg",
-        "Sarees sorted/S22/24a.jpg",
-        "Sarees sorted/S22/24b.jpg"
-      ],
-      "raga_note": "Bottle green soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
-      "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S22"
-    },
-    {
-      "photo_no": "25",
-      "raga": "Jayanthasri",
-      "name": "Black Soft Silk Saree",
-      "category": "sarees",
-      "mood": "dusk",
-      "price": 3450,
-      "stock": 1,
-      "color": "Black",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#1f1f22",
-      "raga_note": "Black soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
-      "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S23",
-      "photos": [
-        "Sarees sorted/S23/25a.jpg",
-        "Sarees sorted/S23/25b.jpg",
-        "Sarees sorted/S23/25c.jpg"
-      ]
-    },
-    {
-      "photo_no": "26",
-      "raga": "Devagandhari",
-      "name": "Ivory & Grey Zari Saree",
-      "category": "sarees",
-      "mood": "night",
-      "price": 3250,
-      "stock": 1,
-      "color": "Ivory",
-      "material": "Tissue silk",
-      "work": "Zari",
-      "pattern": "Contrast border",
-      "swatch": "#e8e0d0",
-      "photos": [
-        "Sarees sorted/S24/26.jpg",
-        "Sarees sorted/S24/26a.jpg",
-        "Sarees sorted/S24/26b.jpg"
-      ],
-      "raga_note": "Ivory with a grey border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
-      "details": [
-        "Ivory body with woven zari buttas",
-        "Wide contrast border and rich pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S24"
-    },
-    {
-      "photo_no": "27",
-      "raga": "Vasantha",
-      "name": "Ivory & Peach Zari Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 3250,
-      "stock": 1,
-      "color": "Ivory",
-      "material": "Tissue silk",
-      "work": "Zari",
-      "pattern": "Contrast border",
-      "swatch": "#eaa07a",
-      "photos": [
-        "Sarees sorted/S25/27.jpg",
-        "Sarees sorted/S25/27a.jpg",
-        "Sarees sorted/S25/27b.jpg"
-      ],
-      "raga_note": "Ivory with a peach border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
-      "details": [
-        "Ivory body with woven zari buttas",
-        "Wide contrast border and rich pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S25"
-    },
-    {
-      "photo_no": "28",
-      "raga": "Dhanyasi",
-      "name": "Ivory & Olive Gold Zari Saree",
-      "category": "sarees",
-      "mood": "night",
-      "price": 3250,
-      "stock": 1,
-      "color": "Ivory",
-      "material": "Tissue silk",
-      "work": "Zari",
-      "pattern": "Contrast border",
-      "swatch": "#c2ad78",
-      "photos": [
-        "Sarees sorted/S26/28.jpg",
-        "Sarees sorted/S26/28a.jpg",
-        "Sarees sorted/S26/28b.jpg"
-      ],
-      "raga_note": "Ivory with a olive-gold border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
-      "details": [
-        "Ivory body with woven zari buttas",
-        "Wide contrast border and rich pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S26"
-    },
-    {
-      "photo_no": "29",
-      "raga": "Madhyamavati",
-      "name": "Ivory & Grey Blue Zari Saree",
-      "category": "sarees",
-      "mood": "night",
-      "price": 3250,
-      "stock": 1,
-      "color": "Ivory",
-      "material": "Tissue silk",
-      "work": "Zari",
-      "pattern": "Contrast border",
-      "swatch": "#8fa3b8",
-      "photos": [
-        "Sarees sorted/S27/29.jpg",
-        "Sarees sorted/S27/29a.jpg",
-        "Sarees sorted/S27/29b.jpg"
-      ],
-      "raga_note": "Ivory with a grey-blue border and a glowing zari pallu. Classic, soft-spoken and made for celebrations.",
-      "details": [
-        "Ivory body with woven zari buttas",
-        "Wide contrast border and rich pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S27"
-    },
-    {
-      "photo_no": "30",
-      "raga": "Ritigowla",
-      "name": "Teal & Magenta Printed Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 1950,
-      "stock": 1,
-      "color": "Teal",
-      "material": "Soft silk",
-      "work": "Printed",
+      "material": "Tussar silk",
+      "work": "Block print",
       "pattern": "Floral",
-      "swatch": "#1f8a92",
+      "swatch": "#8a9a5b",
       "photos": [
-        "Sarees sorted/S28/30.jpg",
-        "Sarees sorted/S28/30a.jpg",
-        "Sarees sorted/S28/30a1.jpg"
+        "Sarees sorted/S65/67.jpg",
+        "Sarees sorted/S65/67a.jpg",
+        "Sarees sorted/S65/67b.jpg"
       ],
-      "raga_note": "Teal and magenta printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
+      "raga_note": "Sage green tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
       "details": [
-        "Printed soft silk",
-        "Contrast pallu with tassels",
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
         "Blouse piece included"
       ],
-      "care": "Dry clean first; gentle hand wash after.",
+      "care": "Dry clean only.",
       "occasions": [
         "Office",
-        "Party",
+        "Festive",
         "Casual"
       ],
-      "ref": "S28"
+      "ref": "S65"
     },
     {
-      "photo_no": "31",
-      "raga": "Latangi",
-      "name": "Purple Blossom Print Saree",
-      "category": "sarees",
-      "mood": "dusk",
-      "price": 1950,
-      "stock": 1,
-      "color": "Purple",
-      "material": "Soft silk",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#9b5bb5",
-      "photos": [
-        "Sarees sorted/S29/31.jpg",
-        "Sarees sorted/S29/31a.jpg",
-        "Sarees sorted/S29/31b.jpg"
-      ],
-      "raga_note": "A cherry-blossom tree against a purple moon on the pallu. A drape that starts conversations.",
-      "details": [
-        "Printed soft silk",
-        "Cherry-blossom tree on the pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Party",
-        "Office",
-        "Casual"
-      ],
-      "ref": "S29"
-    },
-    {
-      "photo_no": "32",
-      "raga": "Kalyanavasantam",
-      "name": "Red Blossom Print Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 1950,
-      "stock": 1,
-      "color": "Red",
-      "material": "Soft silk",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#d9473a",
-      "photos": [
-        "Sarees sorted/S30/32a.jpg",
-        "Sarees sorted/S30/32b.jpg"
-      ],
-      "raga_note": "A cherry-blossom tree against a red moon on the pallu. A drape that starts conversations.",
-      "details": [
-        "Printed soft silk",
-        "Cherry-blossom tree on the pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Party",
-        "Office",
-        "Casual"
-      ],
-      "ref": "S30"
-    },
-    {
-      "photo_no": "33",
-      "raga": "Nalinakanti",
-      "name": "Pink Blossom Print Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 1950,
-      "stock": 1,
-      "color": "Pink",
-      "material": "Soft silk",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#e0418d",
-      "photos": [
-        "Sarees sorted/S31/33.jpg",
-        "Sarees sorted/S31/33a.jpg"
-      ],
-      "raga_note": "A cherry-blossom tree against a pink moon on the pallu. A drape that starts conversations.",
-      "details": [
-        "Printed soft silk",
-        "Cherry-blossom tree on the pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Party",
-        "Office",
-        "Casual"
-      ],
-      "ref": "S31"
-    },
-    {
-      "photo_no": "34",
-      "raga": "Sriranjani",
-      "name": "Yellow Blossom Print Saree",
+      "photo_no": "71",
+      "raga": "Malahari",
+      "name": "Yellow & Black Tussar Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 1950,
+      "price": 3450,
       "stock": 1,
       "color": "Yellow",
-      "material": "Soft silk",
-      "work": "Printed",
+      "material": "Tussar silk",
+      "work": "Block print",
       "pattern": "Floral",
-      "swatch": "#e3bf5a",
-      "photos": [
-        "Sarees sorted/S32/34.jpg",
-        "Sarees sorted/S32/34a.jpg",
-        "Sarees sorted/S32/34b.jpg"
-      ],
-      "raga_note": "A cherry-blossom tree against a yellow moon on the pallu. A drape that starts conversations.",
+      "swatch": "#e5b93a",
+      "raga_note": "Yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
       "details": [
-        "Printed soft silk",
-        "Cherry-blossom tree on the pallu",
-        "Tasselled pallu, blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Party",
-        "Office",
-        "Casual"
-      ],
-      "ref": "S32"
-    },
-    {
-      "photo_no": "35",
-      "raga": "Saramati",
-      "name": "Orange & Grey Printed Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 1950,
-      "stock": 1,
-      "color": "Orange",
-      "material": "Soft silk",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#e0663a",
-      "photos": [
-        "Sarees sorted/S33/35.jpg",
-        "Sarees sorted/S33/35a.jpg",
-        "Sarees sorted/S33/35b.jpg"
-      ],
-      "raga_note": "Orange and grey printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
-      "details": [
-        "Printed soft silk",
-        "Contrast pallu with tassels",
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
         "Blouse piece included"
       ],
-      "care": "Dry clean first; gentle hand wash after.",
+      "care": "Dry clean only.",
       "occasions": [
         "Office",
-        "Party",
+        "Festive",
         "Casual"
       ],
-      "ref": "S33"
-    },
-    {
-      "photo_no": "36",
-      "raga": "Kharaharapriya",
-      "name": "Blue & Mustard Printed Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 1950,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Soft silk",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#3f68a6",
+      "ref": "S69",
       "photos": [
-        "Sarees sorted/S34/36.jpg",
-        "Sarees sorted/S34/36a.jpg",
-        "Sarees sorted/S34/36b.jpg"
-      ],
-      "raga_note": "Blue and mustard printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
-      "details": [
-        "Printed soft silk",
-        "Contrast pallu with tassels",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Office",
-        "Party",
-        "Casual"
-      ],
-      "ref": "S34"
+        "Sarees sorted/S69/71.jpg",
+        "Sarees sorted/S69/71a.jpg",
+        "Sarees sorted/S69/71b.jpg"
+      ]
     },
     {
-      "photo_no": "37",
-      "raga": "Pantuvarali",
-      "name": "Mustard & Blue Printed Saree",
+      "photo_no": "72",
+      "raga": "Gambhiranata",
+      "name": "Yellow & Green Block Print Tussar Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 1950,
+      "price": 3450,
       "stock": 1,
-      "color": "Mustard",
-      "material": "Soft silk",
-      "work": "Printed",
+      "color": "Yellow",
+      "material": "Tussar silk",
+      "work": "Block print",
       "pattern": "Floral",
-      "swatch": "#c49a4e",
+      "swatch": "#e9c13a",
       "photos": [
-        "Sarees sorted/S35/37.jpg",
-        "Sarees sorted/S35/37a.jpg",
-        "Sarees sorted/S35/37b.jpg"
+        "Sarees sorted/S70/72.jpg",
+        "Sarees sorted/S70/72a.jpg",
+        "Sarees sorted/S70/72b.jpg"
       ],
-      "raga_note": "Mustard and blue printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
+      "raga_note": "Yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
       "details": [
-        "Printed soft silk",
-        "Contrast pallu with tassels",
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
         "Blouse piece included"
       ],
-      "care": "Dry clean first; gentle hand wash after.",
+      "care": "Dry clean only.",
       "occasions": [
         "Office",
-        "Party",
+        "Festive",
         "Casual"
       ],
-      "ref": "S35"
+      "ref": "S70"
     },
     {
-      "photo_no": "47",
-      "raga": "Rasikapriya",
-      "name": "Red Soft Silk Saree",
+      "photo_no": "74",
+      "raga": "Sarasangi",
+      "name": "Mustard Bandhani Print Tussar Saree",
       "category": "sarees",
       "mood": "festive",
       "price": 3450,
       "stock": 1,
-      "color": "Red",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#d0202a",
-      "raga_note": "Red soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
-      "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S45",
+      "color": "Mustard",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#e0a83a",
       "photos": [
-        "Sarees sorted/S45/47.jpg",
-        "Sarees sorted/S45/47a.jpg",
-        "Sarees sorted/S45/47b.jpg"
-      ]
+        "Sarees sorted/S72/74.jpg",
+        "Sarees sorted/S72/74a.jpg",
+        "Sarees sorted/S72/74b.jpg"
+      ],
+      "raga_note": "Mustard tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S72"
     },
     {
-      "photo_no": "48",
-      "raga": "Revati",
-      "name": "Rose Pink Soft Silk Saree",
+      "photo_no": "77",
+      "raga": "Nattakurinji",
+      "name": "Teal Block Print Tussar Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 3450,
+      "stock": 1,
+      "color": "Teal",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#1e7a6c",
+      "photos": [
+        "Sarees sorted/S74/77.jpg",
+        "Sarees sorted/S74/77a.jpg",
+        "Sarees sorted/S74/77b.jpg"
+      ],
+      "raga_note": "Teal tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S74"
+    },
+    {
+      "photo_no": "78",
+      "raga": "Saurashtram",
+      "name": "Magenta Tussar Saree",
       "category": "sarees",
       "mood": "festive",
       "price": 3450,
       "stock": 1,
       "color": "Pink",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#c94a86",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#c2257a",
       "photos": [
-        "Sarees sorted/S46/48.jpg",
-        "Sarees sorted/S46/48a.jpg",
-        "Sarees sorted/S46/48c.jpg"
+        "extra/78.jpg"
       ],
-      "raga_note": "Rose pink soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "raga_note": "Magenta tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
       "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean only. Store folded in muslin.",
-      "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
-      ],
-      "ref": "S46"
-    },
-    {
-      "photo_no": "49",
-      "raga": "Hemavati",
-      "name": "Black Soft Silk Saree with Floral Motifs",
-      "category": "sarees",
-      "mood": "dusk",
-      "price": 3450,
-      "stock": 1,
-      "color": "Black",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#1b1b1b",
-      "raga_note": "Black soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
-      "details": [
-        "Soft silk with woven floral motifs",
-        "Contrast zari pallu",
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
         "Blouse piece included"
       ],
-      "care": "Dry clean only. Store folded in muslin.",
+      "care": "Dry clean only.",
       "occasions": [
+        "Office",
         "Festive",
-        "Wedding guest",
-        "Pooja"
+        "Casual"
       ],
-      "ref": "S47",
+      "ref": "78"
+    },
+    {
+      "photo_no": "80",
+      "raga": "Shuddha Dhanyasi",
+      "name": "Mustard Kalamkari Tussar Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Mustard",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#e0a020",
+      "raga_note": "Mustard tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "80",
       "photos": [
-        "Sarees sorted/S47/49.jpg",
-        "Sarees sorted/S47/49a.jpg",
-        "Sarees sorted/S47/49c.jpg"
+        "extra/80.jpg",
+        "extra/80a.jpg"
       ]
+    },
+    {
+      "photo_no": "63",
+      "raga": "Sama",
+      "name": "Sky Blue & Coral Pichwai Tussar Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 3450,
+      "stock": 1,
+      "color": "Blue",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#8fb0c8",
+      "photos": [
+        "Sarees sorted/S61/63.jpg",
+        "Sarees sorted/S61/63a.jpg",
+        "Sarees sorted/S61/63b.jpg"
+      ],
+      "raga_note": "Sky blue tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S61"
+    },
+    {
+      "photo_no": "64",
+      "raga": "Ahiri",
+      "name": "Aqua & Pink Pichwai Tussar Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 3450,
+      "stock": 1,
+      "color": "Blue",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#7fb5be",
+      "photos": [
+        "Sarees sorted/S62/64.jpg",
+        "Sarees sorted/S62/64a.jpg",
+        "Sarees sorted/S62/64b.jpg"
+      ],
+      "raga_note": "Aqua tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S62"
+    },
+    {
+      "photo_no": "65",
+      "raga": "Nagaswaravali",
+      "name": "Green & Mustard Pichwai Tussar Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 3450,
+      "stock": 1,
+      "color": "Green",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#6aa84f",
+      "raga_note": "Green tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S63",
+      "photos": [
+        "Sarees sorted/S63/65.jpg",
+        "Sarees sorted/S63/65a.jpg",
+        "Sarees sorted/S63/65b.jpg"
+      ]
+    },
+    {
+      "photo_no": "62",
+      "raga": "Shuddha Saveri",
+      "name": "Yellow & Green Pichwai Tussar Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 3450,
+      "stock": 1,
+      "color": "Yellow",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#e8c23e",
+      "photos": [
+        "Sarees sorted/S60/62.jpg",
+        "Sarees sorted/S60/62a.jpg",
+        "Sarees sorted/S60/62b.jpg",
+        "Sarees sorted/S60/62c.jpg"
+      ],
+      "raga_note": "Sunny yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S60"
     },
     {
       "photo_no": "52",
@@ -1230,36 +1549,68 @@
       "ref": "S53"
     },
     {
-      "photo_no": "56",
-      "raga": "Vachaspati",
-      "name": "Aqua Soft Silk Saree",
+      "photo_no": "50",
+      "raga": "Janaranjani",
+      "name": "Ivory Floral Kota Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 1850,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Kota",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#f1d9c8",
+      "photos": [
+        "Sarees sorted/S48/50.jpg",
+        "Sarees sorted/S48/50a.jpg",
+        "Sarees sorted/S48/50b.jpg"
+      ],
+      "raga_note": "Large painterly florals on ivory kota. Airy for warm days, pretty enough for evenings.",
+      "details": [
+        "Kota check weave with a large floral print",
+        "Contrast border",
+        "Blouse piece included"
+      ],
+      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S48"
+    },
+    {
+      "photo_no": "51",
+      "raga": "Amritavarshini",
+      "name": "Cream & Blue Floral Kota Saree",
       "category": "sarees",
       "mood": "monsoon",
-      "price": 3450,
+      "price": 1850,
       "stock": 1,
       "color": "Blue",
-      "material": "Soft silk",
-      "work": "Zari",
-      "pattern": "Woven buttis",
-      "swatch": "#86c3c0",
+      "material": "Kota",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#9bb3c9",
       "photos": [
-        "Sarees sorted/S54/56.jpg",
-        "Sarees sorted/S54/56a.jpg",
-        "Sarees sorted/S54/56b.jpg"
+        "Sarees sorted/S49/51.jpg",
+        "Sarees sorted/S49/51a.jpg",
+        "Sarees sorted/S49/51b.jpg"
       ],
-      "raga_note": "Aqua soft silk with a rich zari border and buttas scattered across the body. Light to drape, made for festive days and family functions.",
+      "raga_note": "Large painterly florals on cream and blue kota. Airy for warm days, pretty enough for evenings.",
       "details": [
-        "Soft silk with woven zari border and pallu",
-        "Zari buttas all over the body",
-        "Contrast blouse piece included"
+        "Kota check weave with a large floral print",
+        "Contrast border",
+        "Blouse piece included"
       ],
-      "care": "Dry clean only. Store folded in muslin.",
+      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
       "occasions": [
-        "Festive",
-        "Wedding guest",
-        "Pooja"
+        "Office",
+        "Casual",
+        "Party"
       ],
-      "ref": "S54"
+      "ref": "S49"
     },
     {
       "photo_no": "57",
@@ -1422,614 +1773,384 @@
       "ref": "S59"
     },
     {
-      "photo_no": "63",
-      "raga": "Sama",
-      "name": "Sky Blue & Coral Pichwai Tussar Saree",
+      "photo_no": "31",
+      "raga": "Latangi",
+      "name": "Purple Blossom Print Saree",
       "category": "sarees",
-      "mood": "monsoon",
-      "price": 3450,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#8fb0c8",
-      "photos": [
-        "Sarees sorted/S61/63.jpg",
-        "Sarees sorted/S61/63a.jpg",
-        "Sarees sorted/S61/63b.jpg"
-      ],
-      "raga_note": "Sky blue tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S61"
-    },
-    {
-      "photo_no": "64",
-      "raga": "Ahiri",
-      "name": "Aqua & Pink Pichwai Tussar Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 3450,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#7fb5be",
-      "photos": [
-        "Sarees sorted/S62/64.jpg",
-        "Sarees sorted/S62/64a.jpg",
-        "Sarees sorted/S62/64b.jpg"
-      ],
-      "raga_note": "Aqua tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S62"
-    },
-    {
-      "photo_no": "65",
-      "raga": "Nagaswaravali",
-      "name": "Green & Mustard Pichwai Tussar Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
-      "stock": 1,
-      "color": "Green",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#6aa84f",
-      "raga_note": "Green tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S63",
-      "photos": [
-        "Sarees sorted/S63/65.jpg",
-        "Sarees sorted/S63/65a.jpg",
-        "Sarees sorted/S63/65b.jpg"
-      ]
-    },
-    {
-      "photo_no": "66",
-      "raga": "Vakulabharanam",
-      "name": "Red & Black Leaf Print Tussar Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
-      "stock": 1,
-      "color": "Red",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#c62f2f",
-      "raga_note": "Red tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S64",
-      "photos": [
-        "Sarees sorted/S64/66.jpg",
-        "Sarees sorted/S64/66a.jpg",
-        "Sarees sorted/S64/66b.jpg"
-      ]
-    },
-    {
-      "photo_no": "67",
-      "raga": "Kuntalavarali",
-      "name": "Sage Green Kalamkari Tussar Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 3450,
-      "stock": 1,
-      "color": "Green",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#8a9a5b",
-      "photos": [
-        "Sarees sorted/S65/67.jpg",
-        "Sarees sorted/S65/67a.jpg",
-        "Sarees sorted/S65/67b.jpg"
-      ],
-      "raga_note": "Sage green tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S65"
-    },
-    {
-      "photo_no": "68",
-      "raga": "Dharmavati",
-      "name": "Orange Block Print Tussar Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
-      "stock": 1,
-      "color": "Orange",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e2622f",
-      "photos": [
-        "Sarees sorted/S66/68.jpg",
-        "Sarees sorted/S66/68a.jpg",
-        "Sarees sorted/S66/68b.jpg"
-      ],
-      "raga_note": "Orange tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S66"
-    },
-    {
-      "photo_no": "69",
-      "raga": "Bindumalini",
-      "name": "Magenta Floral Tussar Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
-      "stock": 1,
-      "color": "Pink",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#c2256f",
-      "raga_note": "Magenta tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S67",
-      "photos": [
-        "Sarees sorted/S67/69.jpg",
-        "Sarees sorted/S67/69a.jpg"
-      ]
-    },
-    {
-      "photo_no": "70",
-      "raga": "Jhinjhoti",
-      "name": "Red & Black Checked Tussar Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
-      "stock": 1,
-      "color": "Red",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Checks",
-      "swatch": "#cf2a2a",
-      "raga_note": "Red tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S68",
-      "photos": [
-        "Sarees sorted/S68/70.jpg",
-        "Sarees sorted/S68/70a.jpg",
-        "Sarees sorted/S68/70b.jpg"
-      ]
-    },
-    {
-      "photo_no": "71",
-      "raga": "Malahari",
-      "name": "Yellow & Black Tussar Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 3450,
-      "stock": 1,
-      "color": "Yellow",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e5b93a",
-      "raga_note": "Yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S69",
-      "photos": [
-        "Sarees sorted/S69/71.jpg",
-        "Sarees sorted/S69/71a.jpg",
-        "Sarees sorted/S69/71b.jpg"
-      ]
-    },
-    {
-      "photo_no": "72",
-      "raga": "Gambhiranata",
-      "name": "Yellow & Green Block Print Tussar Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 3450,
-      "stock": 1,
-      "color": "Yellow",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e9c13a",
-      "photos": [
-        "Sarees sorted/S70/72.jpg",
-        "Sarees sorted/S70/72a.jpg",
-        "Sarees sorted/S70/72b.jpg"
-      ],
-      "raga_note": "Yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S70"
-    },
-    {
-      "photo_no": "73",
-      "raga": "Bahudari",
-      "name": "Cream & Purple Leaf Print Tussar Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 3450,
+      "mood": "dusk",
+      "price": 1950,
       "stock": 1,
       "color": "Purple",
-      "material": "Tussar silk",
-      "work": "Block print",
+      "material": "Soft silk",
+      "work": "Printed",
       "pattern": "Floral",
-      "swatch": "#7a5aa0",
+      "swatch": "#9b5bb5",
       "photos": [
-        "Sarees sorted/S71/73.jpg",
-        "Sarees sorted/S71/73a.jpg",
-        "Sarees sorted/S71/73b.jpg"
+        "Sarees sorted/S29/31.jpg",
+        "Sarees sorted/S29/31a.jpg",
+        "Sarees sorted/S29/31b.jpg"
       ],
-      "raga_note": "Cream tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "raga_note": "A cherry-blossom tree against a purple moon on the pallu. A drape that starts conversations.",
       "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
+        "Printed soft silk",
+        "Cherry-blossom tree on the pallu",
+        "Tasselled pallu, blouse piece included"
       ],
-      "care": "Dry clean only.",
+      "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
+        "Party",
         "Office",
-        "Festive",
         "Casual"
       ],
-      "ref": "S71"
+      "ref": "S29"
     },
     {
-      "photo_no": "74",
-      "raga": "Sarasangi",
-      "name": "Mustard Bandhani Print Tussar Saree",
+      "photo_no": "32",
+      "raga": "Kalyanavasantam",
+      "name": "Red Blossom Print Saree",
       "category": "sarees",
       "mood": "festive",
-      "price": 3450,
+      "price": 1950,
       "stock": 1,
-      "color": "Mustard",
-      "material": "Tussar silk",
-      "work": "Block print",
+      "color": "Red",
+      "material": "Soft silk",
+      "work": "Printed",
       "pattern": "Floral",
-      "swatch": "#e0a83a",
+      "swatch": "#d9473a",
       "photos": [
-        "Sarees sorted/S72/74.jpg",
-        "Sarees sorted/S72/74a.jpg",
-        "Sarees sorted/S72/74b.jpg"
+        "Sarees sorted/S30/32a.jpg",
+        "Sarees sorted/S30/32b.jpg"
       ],
-      "raga_note": "Mustard tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "raga_note": "A cherry-blossom tree against a red moon on the pallu. A drape that starts conversations.",
       "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
+        "Printed soft silk",
+        "Cherry-blossom tree on the pallu",
+        "Tasselled pallu, blouse piece included"
       ],
-      "care": "Dry clean only.",
+      "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
+        "Party",
         "Office",
-        "Festive",
         "Casual"
       ],
-      "ref": "S72"
+      "ref": "S30"
     },
     {
-      "photo_no": "76",
-      "raga": "Ananda Bhairavi",
-      "name": "Beige & Black Paisley Tussar Saree",
-      "category": "sarees",
-      "mood": "night",
-      "price": 3450,
-      "stock": 1,
-      "color": "Beige",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#d8c9a8",
-      "photos": [
-        "Sarees sorted/S73/76.jpg",
-        "Sarees sorted/S73/76a.jpg",
-        "Sarees sorted/S73/76b.jpg"
-      ],
-      "raga_note": "Beige and black tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S73"
-    },
-    {
-      "photo_no": "77",
-      "raga": "Nattakurinji",
-      "name": "Teal Block Print Tussar Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 3450,
-      "stock": 1,
-      "color": "Teal",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#1e7a6c",
-      "photos": [
-        "Sarees sorted/S74/77.jpg",
-        "Sarees sorted/S74/77a.jpg",
-        "Sarees sorted/S74/77b.jpg"
-      ],
-      "raga_note": "Teal tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S74"
-    },
-    {
-      "photo_no": "78",
-      "raga": "Saurashtram",
-      "name": "Magenta Tussar Saree",
+      "photo_no": "33",
+      "raga": "Nalinakanti",
+      "name": "Pink Blossom Print Saree",
       "category": "sarees",
       "mood": "festive",
-      "price": 3450,
+      "price": 1950,
       "stock": 1,
       "color": "Pink",
-      "material": "Tussar silk",
-      "work": "Block print",
+      "material": "Soft silk",
+      "work": "Printed",
       "pattern": "Floral",
-      "swatch": "#c2257a",
+      "swatch": "#e0418d",
       "photos": [
-        "extra/78.jpg"
+        "Sarees sorted/S31/33.jpg",
+        "Sarees sorted/S31/33a.jpg"
       ],
-      "raga_note": "Magenta tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "raga_note": "A cherry-blossom tree against a pink moon on the pallu. A drape that starts conversations.",
       "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
+        "Printed soft silk",
+        "Cherry-blossom tree on the pallu",
+        "Tasselled pallu, blouse piece included"
       ],
-      "care": "Dry clean only.",
+      "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
+        "Party",
         "Office",
-        "Festive",
         "Casual"
       ],
-      "ref": "78"
+      "ref": "S31"
     },
     {
-      "photo_no": "07",
-      "raga": "Sahana",
-      "name": "Peach Brush-Stroke Print Saree",
+      "photo_no": "34",
+      "raga": "Sriranjani",
+      "name": "Yellow Blossom Print Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 2450,
+      "price": 1950,
       "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
+      "color": "Yellow",
+      "material": "Soft silk",
       "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e9c2b0",
+      "pattern": "Floral",
+      "swatch": "#e3bf5a",
       "photos": [
-        "Sarees sorted/S7/07.jpg",
-        "Sarees sorted/S7/08a.jpg",
-        "Sarees sorted/S7/08b.jpg",
-        "Sarees sorted/S7/08c.jpg",
-        "Sarees sorted/S7/08d.jpg"
+        "Sarees sorted/S32/34.jpg",
+        "Sarees sorted/S32/34a.jpg",
+        "Sarees sorted/S32/34b.jpg"
       ],
-      "raga_note": "Painterly brush strokes in peach and grey, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "raga_note": "A cherry-blossom tree against a yellow moon on the pallu. A drape that starts conversations.",
       "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
+        "Printed soft silk",
+        "Cherry-blossom tree on the pallu",
+        "Tasselled pallu, blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Party",
+        "Office",
+        "Casual"
+      ],
+      "ref": "S32"
+    },
+    {
+      "photo_no": "30",
+      "raga": "Ritigowla",
+      "name": "Teal & Magenta Printed Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 1950,
+      "stock": 1,
+      "color": "Teal",
+      "material": "Soft silk",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#1f8a92",
+      "photos": [
+        "Sarees sorted/S28/30.jpg",
+        "Sarees sorted/S28/30a.jpg",
+        "Sarees sorted/S28/30a1.jpg"
+      ],
+      "raga_note": "Teal and magenta printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
+      "details": [
+        "Printed soft silk",
+        "Contrast pallu with tassels",
         "Blouse piece included"
       ],
       "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Casual",
-        "Party"
+        "Party",
+        "Casual"
       ],
-      "ref": "S7"
+      "ref": "S28"
     },
     {
-      "photo_no": "09",
-      "raga": "Hamsanandi",
-      "name": "Sand & Grey Brush-Stroke Print Saree",
+      "photo_no": "35",
+      "raga": "Saramati",
+      "name": "Orange & Grey Printed Saree",
       "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
+      "mood": "festive",
+      "price": 1950,
       "stock": 1,
-      "color": "Beige",
-      "material": "Semi tussar",
+      "color": "Orange",
+      "material": "Soft silk",
       "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e6cfa6",
+      "pattern": "Floral",
+      "swatch": "#e0663a",
       "photos": [
-        "Sarees sorted/S8/09.jpg",
-        "Sarees sorted/S8/09a.jpg",
-        "Sarees sorted/S8/09b.jpg",
-        "Sarees sorted/S8/09c.jpg",
-        "Sarees sorted/S8/09d.jpg",
-        "Sarees sorted/S8/09e.jpg"
+        "Sarees sorted/S33/35.jpg",
+        "Sarees sorted/S33/35a.jpg",
+        "Sarees sorted/S33/35b.jpg"
       ],
-      "raga_note": "Painterly brush strokes in sand and slate, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "raga_note": "Orange and grey printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
       "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
+        "Printed soft silk",
+        "Contrast pallu with tassels",
         "Blouse piece included"
       ],
       "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Casual",
-        "Party"
+        "Party",
+        "Casual"
       ],
-      "ref": "S8"
+      "ref": "S33"
     },
     {
-      "photo_no": "10",
-      "raga": "Kanakangi",
-      "name": "Peach & Brown Brush-Stroke Print Saree",
+      "photo_no": "36",
+      "raga": "Kharaharapriya",
+      "name": "Blue & Mustard Printed Saree",
       "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
+      "mood": "monsoon",
+      "price": 1950,
       "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
+      "color": "Blue",
+      "material": "Soft silk",
       "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e6b29a",
-      "raga_note": "Painterly brush strokes in peach and brown, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "pattern": "Floral",
+      "swatch": "#3f68a6",
+      "photos": [
+        "Sarees sorted/S34/36.jpg",
+        "Sarees sorted/S34/36a.jpg",
+        "Sarees sorted/S34/36b.jpg"
+      ],
+      "raga_note": "Blue and mustard printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
       "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
+        "Printed soft silk",
+        "Contrast pallu with tassels",
         "Blouse piece included"
       ],
       "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Casual",
-        "Party"
+        "Party",
+        "Casual"
       ],
-      "ref": "S9",
-      "photos": [
-        "Sarees sorted/S9/10.jpg",
-        "Sarees sorted/S9/10a.jpg",
-        "Sarees sorted/S9/10b.jpg"
-      ]
+      "ref": "S34"
     },
     {
-      "photo_no": "11",
-      "raga": "Kapi",
-      "name": "Peach & Olive Brush-Stroke Print Saree",
+      "photo_no": "37",
+      "raga": "Pantuvarali",
+      "name": "Mustard & Blue Printed Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 2450,
+      "price": 1950,
       "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
+      "color": "Mustard",
+      "material": "Soft silk",
       "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e8c39a",
+      "pattern": "Floral",
+      "swatch": "#c49a4e",
       "photos": [
-        "Sarees sorted/S10/11.jpg",
-        "Sarees sorted/S10/11a.jpg",
-        "Sarees sorted/S10/11b.jpg"
+        "Sarees sorted/S35/37.jpg",
+        "Sarees sorted/S35/37a.jpg",
+        "Sarees sorted/S35/37b.jpg"
       ],
-      "raga_note": "Painterly brush strokes in peach and olive, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "raga_note": "Mustard and blue printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
       "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
+        "Printed soft silk",
+        "Contrast pallu with tassels",
         "Blouse piece included"
       ],
       "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Casual",
-        "Party"
+        "Party",
+        "Casual"
       ],
-      "ref": "S10"
+      "ref": "S35"
+    },
+    {
+      "photo_no": "38",
+      "raga": "Valaji",
+      "name": "Teal & Wine Printed Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 1950,
+      "stock": 1,
+      "color": "Teal",
+      "material": "Soft silk",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#2196a3",
+      "photos": [
+        "Sarees sorted/S36/38.jpg",
+        "Sarees sorted/S36/38a.jpg"
+      ],
+      "raga_note": "Teal and wine printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
+      "details": [
+        "Printed soft silk",
+        "Contrast pallu with tassels",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Party",
+        "Casual"
+      ],
+      "ref": "S36"
+    },
+    {
+      "photo_no": "44",
+      "raga": "Navaroj",
+      "name": "Mustard Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Mustard",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#d4b23a",
+      "photos": [
+        "Sarees sorted/S42/44.jpg",
+        "Sarees sorted/S42/44a.jpg"
+      ],
+      "raga_note": "Mustard and coral checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S42"
+    },
+    {
+      "photo_no": "45",
+      "raga": "Asaveri",
+      "name": "Orange & Pink Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Orange",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#ec8a2e",
+      "photos": [
+        "Sarees sorted/S43/45.jpg",
+        "Sarees sorted/S43/45a.jpg",
+        "Sarees sorted/S43/45b.jpg"
+      ],
+      "raga_note": "Orange and pink checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S43"
+    },
+    {
+      "photo_no": "46",
+      "raga": "Gowla",
+      "name": "Green & Red Striped Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Green",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#7fa053",
+      "photos": [
+        "Sarees sorted/S44/46.jpg",
+        "Sarees sorted/S44/46a.jpg",
+        "Sarees sorted/S44/46b.jpg"
+      ],
+      "raga_note": "Green and red checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S44"
     },
     {
       "photo_no": "39",
@@ -2192,258 +2313,137 @@
       "ref": "S41"
     },
     {
-      "photo_no": "44",
-      "raga": "Navaroj",
-      "name": "Mustard Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Mustard",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#d4b23a",
-      "photos": [
-        "Sarees sorted/S42/44.jpg",
-        "Sarees sorted/S42/44a.jpg"
-      ],
-      "raga_note": "Mustard and coral checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S42"
-    },
-    {
-      "photo_no": "45",
-      "raga": "Asaveri",
-      "name": "Orange & Pink Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Orange",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#ec8a2e",
-      "photos": [
-        "Sarees sorted/S43/45.jpg",
-        "Sarees sorted/S43/45a.jpg",
-        "Sarees sorted/S43/45b.jpg"
-      ],
-      "raga_note": "Orange and pink checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S43"
-    },
-    {
-      "photo_no": "46",
-      "raga": "Gowla",
-      "name": "Green & Red Striped Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Green",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#7fa053",
-      "photos": [
-        "Sarees sorted/S44/46.jpg",
-        "Sarees sorted/S44/46a.jpg",
-        "Sarees sorted/S44/46b.jpg"
-      ],
-      "raga_note": "Green and red checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S44"
-    },
-    {
-      "photo_no": "50",
-      "raga": "Janaranjani",
-      "name": "Ivory Floral Kota Saree",
+      "photo_no": "07",
+      "raga": "Sahana",
+      "name": "Peach Brush-Stroke Print Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 1850,
+      "price": 2450,
       "stock": 1,
-      "color": "Ivory",
-      "material": "Kota",
+      "color": "Peach",
+      "material": "Semi tussar",
       "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#f1d9c8",
+      "pattern": "Abstract",
+      "swatch": "#e9c2b0",
       "photos": [
-        "Sarees sorted/S48/50.jpg",
-        "Sarees sorted/S48/50a.jpg",
-        "Sarees sorted/S48/50b.jpg"
+        "Sarees sorted/S7/07.jpg",
+        "Sarees sorted/S7/08a.jpg",
+        "Sarees sorted/S7/08b.jpg",
+        "Sarees sorted/S7/08c.jpg",
+        "Sarees sorted/S7/08d.jpg"
       ],
-      "raga_note": "Large painterly florals on ivory kota. Airy for warm days, pretty enough for evenings.",
+      "raga_note": "Painterly brush strokes in peach and grey, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
       "details": [
-        "Kota check weave with a large floral print",
-        "Contrast border",
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
         "Blouse piece included"
       ],
-      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
+      "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
         "Casual",
         "Party"
       ],
-      "ref": "S48"
+      "ref": "S7"
     },
     {
-      "photo_no": "51",
-      "raga": "Amritavarshini",
-      "name": "Cream & Blue Floral Kota Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 1850,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Kota",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#9bb3c9",
-      "photos": [
-        "Sarees sorted/S49/51.jpg",
-        "Sarees sorted/S49/51a.jpg",
-        "Sarees sorted/S49/51b.jpg"
-      ],
-      "raga_note": "Large painterly florals on cream and blue kota. Airy for warm days, pretty enough for evenings.",
-      "details": [
-        "Kota check weave with a large floral print",
-        "Contrast border",
-        "Blouse piece included"
-      ],
-      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S49"
-    },
-    {
-      "photo_no": "62",
-      "raga": "Shuddha Saveri",
-      "name": "Yellow & Green Pichwai Tussar Saree",
+      "photo_no": "09",
+      "raga": "Hamsanandi",
+      "name": "Sand & Grey Brush-Stroke Print Saree",
       "category": "sarees",
       "mood": "dawn",
-      "price": 3450,
+      "price": 2450,
       "stock": 1,
-      "color": "Yellow",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e8c23e",
-      "photos": [
-        "Sarees sorted/S60/62.jpg",
-        "Sarees sorted/S60/62a.jpg",
-        "Sarees sorted/S60/62b.jpg",
-        "Sarees sorted/S60/62c.jpg"
-      ],
-      "raga_note": "Sunny yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S60"
-    },
-    {
-      "photo_no": "38",
-      "raga": "Valaji",
-      "name": "Teal & Wine Printed Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 1950,
-      "stock": 1,
-      "color": "Teal",
-      "material": "Soft silk",
+      "color": "Beige",
+      "material": "Semi tussar",
       "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#2196a3",
+      "pattern": "Abstract",
+      "swatch": "#e6cfa6",
       "photos": [
-        "Sarees sorted/S36/38.jpg",
-        "Sarees sorted/S36/38a.jpg"
+        "Sarees sorted/S8/09.jpg",
+        "Sarees sorted/S8/09a.jpg",
+        "Sarees sorted/S8/09b.jpg",
+        "Sarees sorted/S8/09c.jpg",
+        "Sarees sorted/S8/09d.jpg",
+        "Sarees sorted/S8/09e.jpg"
       ],
-      "raga_note": "Teal and wine printed soft silk with a contrast pallu. Light, fluid and easy to wear all day.",
+      "raga_note": "Painterly brush strokes in sand and slate, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
       "details": [
-        "Printed soft silk",
-        "Contrast pallu with tassels",
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
         "Blouse piece included"
       ],
       "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Party",
-        "Casual"
+        "Casual",
+        "Party"
       ],
-      "ref": "S36"
+      "ref": "S8"
     },
     {
-      "photo_no": "80",
-      "raga": "Shuddha Dhanyasi",
-      "name": "Mustard Kalamkari Tussar Saree",
+      "photo_no": "10",
+      "raga": "Kanakangi",
+      "name": "Peach & Brown Brush-Stroke Print Saree",
       "category": "sarees",
-      "mood": "festive",
-      "price": 3450,
+      "mood": "dawn",
+      "price": 2450,
       "stock": 1,
-      "color": "Mustard",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e0a020",
-      "raga_note": "Mustard tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "color": "Peach",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e6b29a",
+      "raga_note": "Painterly brush strokes in peach and brown, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
       "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
         "Blouse piece included"
       ],
-      "care": "Dry clean only.",
+      "care": "Dry clean first; gentle hand wash after.",
       "occasions": [
         "Office",
-        "Festive",
-        "Casual"
+        "Casual",
+        "Party"
       ],
-      "ref": "80",
+      "ref": "S9",
       "photos": [
-        "extra/80.jpg",
-        "extra/80a.jpg"
+        "Sarees sorted/S9/10.jpg",
+        "Sarees sorted/S9/10a.jpg",
+        "Sarees sorted/S9/10b.jpg"
       ]
+    },
+    {
+      "photo_no": "11",
+      "raga": "Kapi",
+      "name": "Peach & Olive Brush-Stroke Print Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 2450,
+      "stock": 1,
+      "color": "Peach",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e8c39a",
+      "photos": [
+        "Sarees sorted/S10/11.jpg",
+        "Sarees sorted/S10/11a.jpg",
+        "Sarees sorted/S10/11b.jpg"
+      ],
+      "raga_note": "Painterly brush strokes in peach and olive, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "details": [
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S10"
     },
     {
       "photo_no": "81",
