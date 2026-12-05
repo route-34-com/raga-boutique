@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from sqlalchemy import case, func, or_, select
 
 from app.core.deps import DB, Admin
-from app.models import Order, User, shown
+from app.models import Order, User
 
 router = APIRouter(prefix="/customers")
 
@@ -12,8 +12,7 @@ def list_customers(_: Admin, db: DB, q: str = ""):
     live_total = func.coalesce(func.sum(case((Order.status != "cancelled", Order.total), else_=0)), 0)
     query = (
         select(User, func.count(Order.id), live_total, func.max(Order.created_at))
-        .outerjoin(Order, (Order.user_id == User.id) & shown(Order))
-        .where(shown(User))
+        .outerjoin(Order, Order.user_id == User.id)
         .group_by(User.id)
         .order_by(func.max(Order.created_at).desc().nulls_last(), User.id.desc())
         .limit(500)

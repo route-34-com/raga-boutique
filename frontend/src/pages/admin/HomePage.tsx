@@ -49,7 +49,7 @@ function PiecePicker({ picker, products, onClose }: { picker: Picker | null; pro
               className="rounded-xl border bg-white p-1.5 text-left transition hover:border-rust hover:ring-2 hover:ring-rust/30">
               <Photo src={cover(p)} tone={p.swatch} alt="" sizes="140px" className="aspect-[4/5] w-full rounded-lg object-cover" />
               <span className="mt-1 block truncate text-xs font-semibold">{p.name}</span>
-              <span className="text-[11px] text-muted-foreground">{inr(p.price)}{p.demo && " · Demo"}</span>
+              <span className="text-[11px] text-muted-foreground">{inr(p.price)}</span>
             </button>
           ))}
           {!list.length && <p className="col-span-full py-6 text-center text-sm text-muted-foreground">Nothing to pick.</p>}
@@ -72,13 +72,13 @@ function PhotoSlot({ label, hint, url, fallback, onChange }: { label: string; hi
       <div className="relative overflow-hidden rounded-xl border bg-sand">
         <Photo src={url || fallback} alt="" sizes="320px" className={cn("aspect-[4/3] w-full object-cover", busy && "opacity-40")} />
         {busy && <span className="absolute inset-0 grid place-items-center"><Spinner aria-label="Uploading" className="size-6" /></span>}
-        {!url && <span className="absolute left-2 top-2 rounded-full bg-paper/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Built-in photo</span>}
+        {!url && <span className="absolute left-2 top-2 rounded-full bg-paper/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Automatic</span>}
       </div>
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant="outline" disabled={busy}>
           <label className="cursor-pointer"><ImagePlus />Upload new<input type="file" accept="image/*" hidden onChange={(e) => { pick(e.target.files?.[0]); e.target.value = "" }} /></label>
         </Button>
-        {url && <Button type="button" size="sm" variant="ghost" onClick={() => onChange("")}><RotateCcw />Use built-in</Button>}
+        {url && <Button type="button" size="sm" variant="ghost" onClick={() => onChange("")}><RotateCcw />Back to automatic</Button>}
       </div>
       <p className="text-xs text-muted-foreground">{hint}</p>
     </div>
@@ -165,7 +165,7 @@ export default function HomePage() {
         <Label>{label}</Label>
         <div className="flex items-center gap-2.5">
           {p && <Photo src={cover(p)} tone={p.swatch} alt="" sizes="44px" className="h-[55px] w-11 rounded-lg object-cover" />}
-          <span className="min-w-0 flex-1 truncate text-sm">{p ? p.name : form[key] ? "Deleted piece" : "Built-in choice"}</span>
+          <span className="min-w-0 flex-1 truncate text-sm">{p ? p.name : form[key] ? "Deleted piece" : "Automatic"}</span>
           <Button type="button" size="sm" variant="outline" onClick={() => setPicker({ title: label, onPick: (id) => set({ [key]: id }) })}>Choose</Button>
           {form[key] && <Button type="button" size="sm" variant="ghost" aria-label="Clear" onClick={() => set({ [key]: null })}><X /></Button>}
         </div>
@@ -174,7 +174,7 @@ export default function HomePage() {
   }
 
   if (!saved) return <PageLoader />
-  const bandCat = form.band_category || "lehengas"
+  const bandCat = form.band_category || "materials"
   const bandName = cats.find((c) => c.id === bandCat)?.name ?? bandCat
   return (
     <>
@@ -188,8 +188,8 @@ export default function HomePage() {
       <div className="grid gap-4">
         <Section title="Top banner" note="The first thing shoppers see: the big heading, two photos and the price tag.">
           <div className="grid gap-5 md:grid-cols-3">
-            <PhotoSlot label="Main photo" hint="The large arched photo. Portrait photos work best." url={form.hero_image} fallback="/brand/hero-marigold.webp" onChange={(u) => set({ hero_image: u })} />
-            <PhotoSlot label="Small photo" hint="The small framed photo at the bottom left." url={form.hero_inset_image} fallback="/brand/peach-bhairavi.webp" onChange={(u) => set({ hero_inset_image: u })} />
+            <PhotoSlot label="Main photo" hint="The large arched photo. Portrait photos work best." url={form.hero_image} fallback={layout.heroImage} onChange={(u) => set({ hero_image: u })} />
+            <PhotoSlot label="Small photo" hint="The small framed photo at the bottom left." url={form.hero_inset_image} fallback={layout.insetImage} onChange={(u) => set({ hero_inset_image: u })} />
             <div className="grid content-start gap-2">
               {pieceLink("hero_piece", "Piece on the price tag")}
               <p className="text-xs text-muted-foreground">The small tag on the banner shows this piece's name and price, and opens it.</p>
@@ -231,7 +231,7 @@ export default function HomePage() {
 
         <Section title="Featured story" note="The large photo with a short story (now Raag Bhairavi).">
           <div className="grid gap-5 md:grid-cols-[320px_1fr]">
-            <PhotoSlot label="Photo" hint="Landscape or square photos work best." url={form.feature_image} fallback="/brand/hero-peach.webp" onChange={(u) => set({ feature_image: u })} />
+            <PhotoSlot label="Photo" hint="Landscape or square photos work best." url={form.feature_image} fallback={layout.featureImage} onChange={(u) => set({ feature_image: u })} />
             <div className="grid content-start gap-3.5">
               {text("feature_eyebrow", "Small heading")}
               <div className="grid gap-3.5 sm:grid-cols-2">{text("feature_title", "Title, first line")}{text("feature_accent", "Title, second line (in colour)")}</div>
@@ -250,16 +250,16 @@ export default function HomePage() {
         <Section title={`Last row: ${bandName}`} note="Product cards from one category. Choose the category, then pin pieces or leave them automatic.">
           <div className="grid gap-1.5 sm:max-w-xs">
             <Label htmlFor="band-cat">Category</Label>
-            <select id="band-cat" value={bandCat} onChange={(e) => set({ band_category: e.target.value === "lehengas" ? "" : e.target.value, band: [] })}
+            <select id="band-cat" value={bandCat} onChange={(e) => set({ band_category: e.target.value === "materials" ? "" : e.target.value, band: [] })}
               className="h-9 rounded-lg border bg-white px-2.5 text-sm">
               {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
           {slotRow("band", layout.band, bandName, bandCat)}
           <div className="grid gap-3.5 sm:grid-cols-3">
-            {text("band_eyebrow", "Small heading", false, bandCat === "lehengas" ? TEXT.band_eyebrow : bandName)}
+            {text("band_eyebrow", "Small heading", false, bandCat === "materials" ? TEXT.band_eyebrow : bandName)}
             {text("band_title", "Heading")}
-            {text("band_link", "Link", false, bandCat === "lehengas" ? TEXT.band_link : `See all ${bandName.toLowerCase()}`)}
+            {text("band_link", "Link", false, bandCat === "materials" ? TEXT.band_link : `See all ${bandName.toLowerCase()}`)}
           </div>
         </Section>
       </div>

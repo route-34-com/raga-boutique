@@ -37,6 +37,7 @@ FORMATS = {
     "contact_email": "Please enter a valid contact email address.",
     "instagram_url": "Instagram link should be a full address starting with https://",
     "facebook_url": "Facebook link should be a full address starting with https://",
+    "youtube_url": "YouTube link should be a full address starting with https://",
     "code": "The code should be 6 digits.",
 }
 

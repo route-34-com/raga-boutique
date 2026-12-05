@@ -47,8 +47,8 @@ Every setting, with its meaning, is in [`backend/.env.example`](backend/.env.exa
 First launch:
 
 1. `uv sync --no-dev && uv run python -m alembic upgrade head`
-2. `uv run python -m scripts.seed --admin <owner's 10-digit mobile>` loads the catalogue and the first admin,
-   with no demo customers or orders. Skip this when restoring the demo database instead.
+2. `uv run python -m scripts.seed --admin <owner's 10-digit mobile>` sets up the categories, store details
+   and the first admin. Skip this when restoring the live database instead.
 3. Build the frontend (`npm ci && npm run build`) and serve `frontend/dist`, `/api` and `/uploads` as in
    [`deploy/Caddyfile`](deploy/Caddyfile).
 4. In Admin → Settings: shop phone, WhatsApp, email (receives new-order alerts), address, hours, social links,

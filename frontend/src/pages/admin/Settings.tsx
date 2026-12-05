@@ -7,7 +7,6 @@ import { PageLoader } from "@/components/common/PageLoader"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
 import { ApiError, api, del, post, put } from "@/lib/api"
 import { fmtPhone } from "@/lib/format"
 import type { ContactDetails, Courier } from "@/lib/types"
@@ -20,11 +19,11 @@ import { Check, Plus, Save, Trash2, UserPlus } from "lucide-react"
 import { ActionButton } from "@/components/common/ActionButton"
 import { withApproval } from "@/components/common/Confirm"
 
-type S = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at: number; couriers: Courier[]; brand_theme: Brand; upi_id: string; upi_name: string; show_demo: boolean; online_payments?: string }
+type S = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at: number; couriers: Courier[]; brand_theme: Brand; upi_id: string; upi_name: string; online_payments?: string }
 type AdminRow = { id: number; phone: string; name: string; is_you: boolean; is_super: boolean }
 
 const BLANK: S = { free_ship_above: 5000, ship_fee: 150, low_stock_at: 2, contact_phone: "", contact_whatsapp: "", contact_email: "",
-  contact_address: "", contact_hours: "", instagram_url: "", facebook_url: "", couriers: [], brand_theme: "plum", upi_id: "", upi_name: "", show_demo: true }
+  contact_address: "", contact_hours: "", instagram_url: "", facebook_url: "", youtube_url: "", couriers: [], brand_theme: "plum", upi_id: "", upi_name: "" }
 
 export default function Settings() {
   const qc = useQueryClient()
@@ -57,7 +56,7 @@ export default function Settings() {
         <input id={k} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value.replace(/\D/g, "").slice(0, 10) })} inputMode="numeric"
           pattern="[0-9]{10}" title="10-digit number" className="h-9 flex-1 px-2.5 text-sm outline-none" /></label></div>
   )
-  const text = (k: "contact_email" | "contact_address" | "contact_hours" | "instagram_url" | "facebook_url", label: string, placeholder: string, type = "text") => (
+  const text = (k: "contact_email" | "contact_address" | "contact_hours" | "instagram_url" | "facebook_url" | "youtube_url", label: string, placeholder: string, type = "text") => (
     <div className="grid gap-1.5"><Label htmlFor={k}>{label}</Label>
       <Input id={k} type={type} value={form[k]} placeholder={placeholder} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></div>
   )
@@ -102,6 +101,7 @@ export default function Settings() {
             {text("contact_hours", "Opening hours", "Mon–Sat, 10am–8pm")}
             {text("instagram_url", "Instagram page", "https://www.instagram.com/yourstore/", "url")}
             {text("facebook_url", "Facebook page", "https://www.facebook.com/yourstore/", "url")}
+            {text("youtube_url", "YouTube channel", "https://www.youtube.com/@yourstore", "url")}
           </div>
         </section>
         <div className="grid gap-4">
@@ -111,15 +111,6 @@ export default function Settings() {
             {num("free_ship_above", "Free shipping above ₹")}
             {num("ship_fee", "Shipping fee below that ₹")}
             {num("low_stock_at", "Warn me when stock is at or below")}
-          </div>
-        </section>
-        <section className="rounded-2xl border bg-card p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h3 className="mb-1 text-xl"><label htmlFor="show_demo">Show demo data</label></h3>
-              <p className="text-sm text-muted-foreground">Everything that came with the website as an example: the starter sarees with sample photos (marked <strong>Demo</strong> under Products), sample customers, orders, reviews, purchases, expenses and staff, and test orders. Turn off to show only the shop's own pieces and real data everywhere, in the shop and in Admin, then press <strong>Save settings</strong>. Nothing is deleted; turn it on again to bring it back.</p>
-            </div>
-            <Switch id="show_demo" checked={form.show_demo} onCheckedChange={(on) => setForm({ ...form, show_demo: on })} />
           </div>
         </section>
         <section className="rounded-2xl border bg-card p-5">

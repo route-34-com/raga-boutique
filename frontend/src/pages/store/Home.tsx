@@ -24,7 +24,7 @@ function SectionHead({ eyebrow, title, aside }: { eyebrow: string; title: string
 
 export default function Home() {
   const { data: cats = [] } = useCategories()
-  const { isLoading, t, picks, hero, feature, justIn, edit, band, bandCategory, moods } = useHomeLayout()
+  const { isLoading, t, picks, hero, feature, heroImage, insetImage, featureImage, justIn, edit, band, bandCategory, moods } = useHomeLayout()
   const bandName = cats.find((c) => c.id === bandCategory)?.name
   useTitle()
 
@@ -65,12 +65,12 @@ export default function Home() {
         </div>
         <div className="relative self-start pb-9 pl-7 md:pb-12 md:pl-12">
           <figure className="aspect-[4/4.4] overflow-hidden rounded-t-[160px] rounded-b-2xl md:aspect-[4/4.6] md:rounded-t-[220px] 3xl:-mr-[calc(max(0px,(100vw-120rem)/2)+3.5rem)] 3xl:aspect-auto 3xl:h-[min(76vh,780px)] 3xl:rounded-r-none 3xl:rounded-tl-[260px]">
-            <Photo src={picks.hero_image || "/brand/hero-marigold.webp"} sizes="(min-width: 768px) 50vw, 100vw" fetchPriority="high"
-              alt={picks.hero_image ? hero?.name ?? "Raga Boutique" : "Model in a marigold Kanjivaram saree with royal blue border in a temple courtyard"}
+            <Photo src={heroImage} tone={hero?.swatch} sizes="(min-width: 768px) 50vw, 100vw" fetchPriority="high"
+              alt={hero?.name ?? "Raga Boutique"}
               className="size-full animate-[drift_18s_ease-in-out_infinite_alternate] object-cover object-[55%_30%]" />
           </figure>
           <figure className="absolute bottom-0 left-0 aspect-[4/5] w-[36%] overflow-hidden rounded-2xl border-[6px] border-background shadow-[0_20px_40px_-18px_color-mix(in_oklab,var(--cocoa)_45%,transparent)]">
-            <Photo src={picks.hero_inset_image || "/brand/peach-bhairavi.webp"} sizes="(min-width: 768px) 18vw, 36vw" alt={picks.hero_inset_image ? "" : "Model in a peach tissue silk saree"} className="size-full object-cover" />
+            <Photo src={insetImage} tone={hero?.swatch} sizes="(min-width: 768px) 18vw, 36vw" alt="" className="size-full object-cover" />
           </figure>
           {hero && (
             <Link to={`/p/${hero.slug}`} className="absolute bottom-14 right-3 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-xs font-semibold shadow-lg transition-transform hover:-translate-y-0.5 md:bottom-[74px] md:right-5 md:text-sm">
@@ -83,7 +83,7 @@ export default function Home() {
       <section className="container-x pt-8 md:pt-12">
         <SectionHead eyebrow={t("mood_eyebrow")} title={t("mood_title")}
           aside={<p className="max-w-[40ch] text-muted-foreground">{t("mood_body")}</p>} />
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3.5">
+        <div className={cn("grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:gap-3.5", ["lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-6"][Math.max(moods.length, 1) - 1])}>
           {moods.map(({ key, mood, piece: p }) => {
             if (!p) return isLoading ? <Skeleton key={key} className="aspect-[3/4.4] rounded-t-[120px] rounded-b-2xl" /> : null
             return (
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section className="container-x grid items-center gap-8 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-16 md:pt-16">
         <figure className="aspect-[4/3.4] overflow-hidden rounded-2xl md:aspect-square 3xl:aspect-[5/4]">
-          <Photo src={picks.feature_image || "/brand/hero-peach.webp"} sizes="(min-width: 768px) 50vw, 100vw" alt={picks.feature_image ? feature?.name ?? "" : "Model in a peach saree on a garden path"} loading="lazy" className="size-full object-cover" />
+          <Photo src={featureImage} tone={feature?.swatch} sizes="(min-width: 768px) 50vw, 100vw" alt={feature?.name ?? ""} loading="lazy" className="size-full object-cover" />
         </figure>
         <div>
           <p className="eyebrow">{t("feature_eyebrow")}</p>
@@ -136,8 +136,8 @@ export default function Home() {
 
       {band.length > 0 && (
         <section className="container-x pt-8 md:pt-12">
-          <SectionHead eyebrow={picks.text?.band_eyebrow || (bandCategory === "lehengas" ? t("band_eyebrow") : bandName ?? "")} title={t("band_title")}
-            aside={<Link to={`/shop/${bandCategory}`} className="font-semibold text-cocoa hover:text-rust link-quiet">{picks.text?.band_link || (bandCategory === "lehengas" ? t("band_link") : `See all ${bandName?.toLowerCase() ?? ""}`)} →</Link>} />
+          <SectionHead eyebrow={picks.text?.band_eyebrow || (bandCategory === "materials" ? t("band_eyebrow") : bandName ?? "")} title={t("band_title")}
+            aside={<Link to={`/shop/${bandCategory}`} className="font-semibold text-cocoa hover:text-rust link-quiet">{picks.text?.band_link || (bandCategory === "materials" ? t("band_link") : `See all ${bandName?.toLowerCase() ?? ""}`)} →</Link>} />
           <div className={cn("grid grid-cols-2 gap-3 md:gap-7 lg:grid-cols-4", band.length >= 5 && "3xl:grid-cols-5")}>
             {band.map(({ piece: p }, i) => <div key={p.id} className={i === 4 ? "hidden 3xl:block" : undefined}><ProductCard p={p} /></div>)}
           </div>

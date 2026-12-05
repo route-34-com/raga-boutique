@@ -37,11 +37,11 @@ def store_settings(db: Session) -> StoreSettings:
         contact_hours="",
         instagram_url="",
         facebook_url="",
+        youtube_url="",
         couriers=[],
         brand_theme="plum",
         upi_id="",
         upi_name="",
-        show_demo=True,
         home_picks={},
     )
 
@@ -92,7 +92,7 @@ def place_order(db: Session, user: User, data: PlaceOrderIn) -> Order:
     problems, items = [], []
     for (pid, size), qty in lines.items():
         p = products.get(pid)
-        if not p or not p.active or (p.demo and not store_settings(db).show_demo):
+        if not p or not p.active:
             problems.append(f"{p.name if p else 'An item'} is no longer available")
             continue
         v = by_key.get((pid, size))

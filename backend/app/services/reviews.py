@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import ServiceError
-from app.models import Order, OrderItem, Product, Review, User, shown
+from app.models import Order, OrderItem, Product, Review, User
 from app.schemas.review import ReviewIn
 
 
@@ -29,7 +29,7 @@ def save(db: Session, user: User, data: ReviewIn) -> Review:
 
 
 def summary(db: Session, product_id: int | None = None) -> tuple[float, int]:
-    q = select(func.avg(Review.rating), func.count(Review.id)).where(shown(Review))
+    q = select(func.avg(Review.rating), func.count(Review.id))
     if product_id is not None:
         q = q.where(Review.product_id == product_id)
     avg, count = db.execute(q).one()
@@ -55,7 +55,6 @@ def latest(db: Session, limit: int, product_id: int | None = None, best: bool = 
     q = (
         select(Review)
         .options(selectinload(Review.product).selectinload(Product.images), selectinload(Review.user))
-        .where(shown(Review))
         .order_by(*((Review.rating.desc(), *newest) if best else newest))
         .limit(limit)
     )

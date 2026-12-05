@@ -2,7 +2,7 @@ import { Banknote, CreditCard, Heart, Mail, MapPin, Menu, MessageCircle, Phone, 
 import { Suspense, useEffect, useState } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router"
 
-import { FacebookIcon, InstagramIcon } from "@/components/common/BrandIcons"
+import { FacebookIcon, YoutubeIcon, InstagramIcon } from "@/components/common/BrandIcons"
 import { PageLoader } from "@/components/common/PageLoader"
 import { CartSheet, useCartTotals } from "@/components/store/CartSheet"
 import { LoginDialog } from "@/components/store/LoginDialog"
@@ -125,12 +125,13 @@ export function ContactList({ className, linkClass }: { className?: string; link
 
 export function SocialLinks({ className, linkClass }: { className?: string; linkClass?: string }) {
   const { data: s } = useSettings()
-  if (!s?.instagram_url && !s?.facebook_url) return null
+  if (!s?.instagram_url && !s?.facebook_url && !s?.youtube_url) return null
   const btn = cn("grid size-10 place-items-center rounded-full ring-1 ring-current/25 transition-colors", linkClass)
   return (
     <div className={cn("flex gap-2.5", className)}>
       {s.instagram_url && <a href={s.instagram_url} target="_blank" rel="noopener" aria-label="Raga Boutique on Instagram" className={btn}><InstagramIcon className="size-[18px]" /></a>}
       {s.facebook_url && <a href={s.facebook_url} target="_blank" rel="noopener" aria-label="Raga Boutique on Facebook" className={btn}><FacebookIcon className="size-[18px]" /></a>}
+      {s.youtube_url && <a href={s.youtube_url} target="_blank" rel="noopener" aria-label="Raga Boutique on YouTube" className={btn}><YoutubeIcon className="size-[18px]" /></a>}
     </div>
   )
 }

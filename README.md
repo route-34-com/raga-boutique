@@ -93,7 +93,7 @@ cd backend
 cp .env.example .env
 uv sync
 uv run python -m alembic upgrade head
-uv run python -m scripts.seed --demo
+uv run python -m scripts.seed --admin 9000000001
 ```
 
 `uv sync` creates the virtual environment and installs dependencies; no manual activation is needed when using `uv run`.
@@ -194,11 +194,14 @@ In demo mode (`OTP_PROVIDER=console`) no SMS is sent: the code appears on screen
 
 ### Resetting the Demo
 
-Wipes orders and photos, then reloads the catalogue:
+Wipes everything, then sets up the categories, store details and admin again:
 
 ```bash
-cd backend && uv run python -m scripts.seed --demo --reset
+cd backend && uv run python -m scripts.seed --admin 9000000001 --reset
 ```
+
+The shop's pieces are added in Admin → Products, or in bulk from a folder of photos with
+`uv run python -m scripts.import_pieces <photos folder>` (reads `scripts/new_pieces.json`).
 
 ### Running Tests
 
@@ -272,8 +275,8 @@ raga-boutique/
 │   │   ├── services/            # orders, payments (Razorpay/UPI), otp/ (SMS), notify/ (WhatsApp, email), images
 │   │   └── routers/             # auth, catalog (public), account (customer), payments (webhook), admin/*
 │   ├── alembic/                 # Database migrations
-│   ├── scripts/seed.py          # Catalogue, first admin, optional demo customers and orders
-│   ├── scripts/sync_catalog.py  # Brings an existing database's catalogue in line with seed_catalog.json
+│   ├── scripts/seed.py          # Categories, store details and the first admin
+│   ├── scripts/import_pieces.py # Adds the shop's pieces and photos from new_pieces.json
 │   ├── tests/                   # Pytest suite
 │   └── .env.example             # Environment template
 ├── frontend/src/                # React · TypeScript · Vite · Tailwind · shadcn/ui

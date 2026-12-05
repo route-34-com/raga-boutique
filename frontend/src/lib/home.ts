@@ -19,10 +19,10 @@ export const TEXT = {
   edit_eyebrow: "The collection",
   edit_title: "New in the edit",
   edit_link: "Shop all",
-  feature_eyebrow: "Raag Bhairavi",
+  feature_eyebrow: "From the collection",
   feature_title: "Soft light,",
   feature_accent: "quiet gold.",
-  feature_body: "Blush tissue silk with a zari border that catches the morning rather than demanding it. The saree we reach for when the occasion is close family and good coffee.",
+  feature_body: "Chosen piece by piece at our Tiruchengode showroom, for the days you want to remember.",
   feature_button: "See the saree",
   s1_title: "Silk Mark certified",
   s1_body: "Pure silk weaves come with their certificate.",
@@ -32,9 +32,9 @@ export const TEXT = {
   s3_body: "See the drape and the true colour before you buy.",
   s4_title: "Updates on WhatsApp",
   s4_body: "Order confirmation and tracking, straight to your phone.",
-  band_eyebrow: "Lehengas",
-  band_title: "For the sangeet and the pheras",
-  band_link: "See all lehengas",
+  band_eyebrow: "Dress materials",
+  band_title: "Ready to stitch, your way",
+  band_link: "See all dress materials",
 }
 export type TextKey = keyof typeof TEXT
 
@@ -48,7 +48,6 @@ export function useHomeLayout(override?: Partial<HomePicks>) {
   const { data: settings } = useSettings()
   const picks: Partial<HomePicks> = override ?? settings?.home_picks ?? {}
   const byId = new Map(products?.map((p) => [p.id, p]))
-  const t = (k: TextKey) => picks.text?.[k] || TEXT[k]
 
   const fill = (slots: (number | null)[] | undefined, auto: Product[]) => {
     const chosen = Array.from({ length: SLOTS }, (_, i) => (slots?.[i] ? byId.get(slots[i]!) : undefined))
@@ -56,17 +55,28 @@ export function useHomeLayout(override?: Partial<HomePicks>) {
     return chosen.map((c) => ({ piece: c ?? pool.shift(), pinned: !!c })).filter((x): x is { piece: Product; pinned: boolean } => !!x.piece)
   }
 
-  const fresh = newest?.filter((p) => p.slug !== "hindol" && p.slug !== "bhairavi") ?? []
+  const fresh = newest ?? []
   const mix = JUST_IN_MIX.flatMap(([cat, n]) => fresh.filter((p) => p.category_id === cat).slice(0, n))
-  const bandCategory = picks.band_category || "lehengas"
+  const bandCategory = picks.band_category || "materials"
+  // With nothing chosen in Admin → Home page, the banner and the story use the shop's own pieces and photos.
+  const hero = (picks.hero_piece && byId.get(picks.hero_piece)) || products?.[0]
+  const feature = (picks.feature_piece && byId.get(picks.feature_piece)) || products?.find((p) => p.id !== hero?.id && p.images.length > 1)
+  const defaults: Record<TextKey, string> = {
+    ...TEXT,
+    ...(feature && { feature_eyebrow: feature.raga ? `Raag ${feature.raga}` : feature.name }),
+  }
+  const t = (k: TextKey) => picks.text?.[k] || defaults[k]
 
   return {
     isLoading,
     products,
     t,
     picks,
-    hero: (picks.hero_piece && byId.get(picks.hero_piece)) || products?.find((p) => p.slug === "hindol"),
-    feature: (picks.feature_piece && byId.get(picks.feature_piece)) || products?.find((p) => p.slug === "bhairavi"),
+    hero,
+    feature,
+    heroImage: picks.hero_image || hero?.images[0]?.url || "",
+    insetImage: picks.hero_inset_image || hero?.images[1]?.url || products?.[1]?.images[0]?.url || "",
+    featureImage: picks.feature_image || feature?.images[1]?.url || feature?.images[0]?.url || "",
     justIn: fill(picks.just_in, [...mix, ...fresh.filter((p) => !mix.includes(p))]),
     edit: fill(picks.edit, products ?? []),
     bandCategory,
@@ -76,6 +86,6 @@ export function useHomeLayout(override?: Partial<HomePicks>) {
       mood,
       pinned: !!(picks.moods?.[key] && byId.get(picks.moods[key])),
       piece: (picks.moods?.[key] && byId.get(picks.moods[key])) || products?.find((x) => x.mood === key),
-    })),
+    })).filter((m) => m.piece || !products),
   }
 }

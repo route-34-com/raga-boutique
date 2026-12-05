@@ -25,7 +25,7 @@ export type Product = {
 }
 
 export type ProductDetail = Product & { raga_note: string; details: string[]; care: string }
-export type AdminProduct = ProductDetail & { active: boolean; demo: boolean; sort: number }
+export type AdminProduct = ProductDetail & { active: boolean; sort: number }
 
 export type Category = { id: string; name: string; sort: number; active: boolean }
 export type AdminCategory = Category & { products: number }
@@ -107,6 +107,7 @@ export type ContactDetails = {
   contact_hours: string
   instagram_url: string
   facebook_url: string
+  youtube_url: string
 }
 
 export type StoreSettings = ContactDetails & { free_ship_above: number; ship_fee: number; low_stock_at?: number; couriers?: Courier[]; brand_theme?: "plum" | "cocoa"; upi_id?: string; upi_name?: string; online_payments?: "" | "razorpay" | "demo"; home_picks?: Partial<HomePicks> }

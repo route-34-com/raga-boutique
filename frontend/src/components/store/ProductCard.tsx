@@ -28,8 +28,6 @@ export function ProductCard({ p, tall }: { p: Product; tall?: boolean }) {
       <Link to={`/p/${p.slug}`} className={cn("relative block overflow-hidden rounded-2xl bg-sand", tall ? "aspect-[4/5] sm:aspect-[5/5.2] 3xl:aspect-[4/3]" : "aspect-[4/5]")}>
         <Photo src={cover(p)} tone={p.swatch} alt={p.name} loading="lazy"
           className={cn("absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.04]", sold && "opacity-75 grayscale-[.6]")} />
-        {p.images[1] && <Photo hideOnError src={p.images[1].url} alt="" loading="lazy"
-          className="absolute inset-0 size-full object-cover opacity-0 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100" />}
         {tag && <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-cocoa">{tag}</span>}
       </Link>
       <WishButton productId={p.id} className="absolute right-2.5 top-2.5" />

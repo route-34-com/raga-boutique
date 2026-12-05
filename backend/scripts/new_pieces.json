@@ -41,7 +41,7 @@
       "raga": "Begada",
       "name": "Purple & Pink Soft Silk Saree",
       "category": "sarees",
-      "mood": "festive",
+      "mood": "bridal",
       "price": 3450,
       "stock": 1,
       "color": "Purple",
@@ -57,9 +57,10 @@
       ],
       "care": "Dry clean only. Store folded in muslin.",
       "occasions": [
-        "Festive",
+        "Wedding",
+        "Reception",
         "Wedding guest",
-        "Pooja"
+        "Festive"
       ],
       "ref": "S2",
       "photos": [
@@ -140,7 +141,7 @@
       "raga": "Ranjani",
       "name": "Ivory & Rani Pink Soft Silk Saree",
       "category": "sarees",
-      "mood": "festive",
+      "mood": "bridal",
       "price": 3450,
       "stock": 1,
       "color": "Pink",
@@ -162,9 +163,10 @@
       ],
       "care": "Dry clean only. Store folded in muslin.",
       "occasions": [
-        "Festive",
+        "Wedding",
+        "Reception",
         "Wedding guest",
-        "Pooja"
+        "Festive"
       ],
       "ref": "S5"
     },

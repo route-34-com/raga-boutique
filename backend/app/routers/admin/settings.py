@@ -20,7 +20,6 @@ def get_settings(_: Admin, db: DB):
         "low_stock_at": 0,
         "couriers": [],
         "brand_theme": "plum",
-        "show_demo": False,
     }
     return {
         **{k: getattr(s, k) or empty.get(k, "") for k in SettingsIn.model_fields},

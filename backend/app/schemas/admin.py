@@ -154,13 +154,13 @@ class SettingsIn(BaseModel):
     contact_hours: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120)] = ""
     instagram_url: SocialUrl = ""
     facebook_url: SocialUrl = ""
+    youtube_url: SocialUrl = ""
     couriers: list[CourierIn] = Field(default_factory=list, max_length=20)
     brand_theme: Literal["plum", "cocoa"] = "plum"
     upi_id: Annotated[
         str, StringConstraints(strip_whitespace=True, max_length=60, pattern=r"^([\w.\-]{2,}@[A-Za-z]{2,})?$")
     ] = ""
     upi_name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)] = ""
-    show_demo: bool = True
 
 
 class AdminPhone(BaseModel):

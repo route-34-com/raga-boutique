@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import ServiceError
-from app.models import ONE_SIZE, Expense, Order, Product, Purchase, SalaryPayment, Staff, Variant, shown
+from app.models import ONE_SIZE, Expense, Order, Product, Purchase, SalaryPayment, Staff, Variant
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -75,7 +75,7 @@ def average_costs(db: Session) -> dict[int, float]:
     """Weighted average cost per piece, from every purchase of that product."""
     rows = db.execute(
         select(Purchase.product_id, func.sum(Purchase.qty * Purchase.unit_cost), func.sum(Purchase.qty))
-        .where(Purchase.product_id.is_not(None), shown(Purchase))
+        .where(Purchase.product_id.is_not(None))
         .group_by(Purchase.product_id)
     ).all()
     return {pid: total / qty for pid, total, qty in rows if qty}
@@ -146,7 +146,6 @@ def _month_money(db: Session, month: str, costs: dict[int, float]) -> dict:
         Order.status != "cancelled",
         Order.created_at >= _ist_start(start),
         Order.created_at < _ist_start(end),
-        shown(Order),
     )
     orders = db.scalars(select(Order).where(*live).options(selectinload(Order.items))).all()
     sales = sum(o.total for o in orders)
@@ -170,12 +169,12 @@ def _month_money(db: Session, month: str, costs: dict[int, float]) -> dict:
                 uncosted += line
     purchases = db.scalar(
         select(func.coalesce(func.sum(Purchase.qty * Purchase.unit_cost), 0)).where(
-            Purchase.bought_on >= start, Purchase.bought_on < end, shown(Purchase)
+            Purchase.bought_on >= start, Purchase.bought_on < end
         )
     )
     exp_rows = db.execute(
         select(Expense.category, func.sum(Expense.amount))
-        .where(Expense.spent_on >= start, Expense.spent_on < end, shown(Expense))
+        .where(Expense.spent_on >= start, Expense.spent_on < end)
         .group_by(Expense.category)
         .order_by(func.sum(Expense.amount).desc())
     ).all()
@@ -183,7 +182,7 @@ def _month_money(db: Session, month: str, costs: dict[int, float]) -> dict:
     salaries = db.scalar(
         select(func.coalesce(func.sum(SalaryPayment.base - SalaryPayment.leave_cut), 0))
         .join(Staff)
-        .where(SalaryPayment.month == month, shown(Staff))
+        .where(SalaryPayment.month == month)
     )
     gross = sales - shipping - uncosted - cogs
     return {
@@ -217,20 +216,18 @@ def summary(db: Session, month: str) -> dict:
         trend.insert(0, {k: t[k] for k in ("month", "sales", "cogs", "expenses", "salaries", "net_profit")})
         d = (d - timedelta(days=1)).replace(day=1)
     variants = db.execute(
-        select(Variant.product_id, Variant.stock, Product.price).join(Product).where(Variant.stock > 0, shown(Product))
+        select(Variant.product_id, Variant.stock, Product.price).join(Product).where(Variant.stock > 0)
     ).all()
     stock_cost = round(sum(s * costs[pid] for pid, s, _ in variants if pid in costs))
     stock_retail = sum(s * price for _, s, price in variants)
     uncosted_pieces = len({pid for pid, _, _ in variants if pid not in costs})
     cod_due = db.scalar(
         select(func.coalesce(func.sum(Order.total), 0)).where(
-            Order.status != "cancelled", Order.payment_method == "cod", Order.payment_status != "paid", shown(Order)
+            Order.status != "cancelled", Order.payment_method == "cod", Order.payment_status != "paid"
         )
     )
     staff = db.scalars(
-        select(Staff)
-        .where(Staff.active.is_(True), shown(Staff))
-        .options(selectinload(Staff.advances), selectinload(Staff.payments))
+        select(Staff).where(Staff.active.is_(True)).options(selectinload(Staff.advances), selectinload(Staff.payments))
     ).all()
     return {
         **now,

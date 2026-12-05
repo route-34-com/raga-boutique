@@ -5,7 +5,7 @@ from sqlalchemy import String, case, cast, func, or_, select
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import DB
-from app.models import Category, Order, OrderItem, Product, on_sale, shown
+from app.models import Category, Order, OrderItem, Product, on_sale
 from app.schemas.catalog import CategoryOut, ProductCard, ProductDetail, PublicSettings
 from app.schemas.review import ReviewList, ReviewOut
 from app.services import payments, reviews, search
@@ -56,7 +56,7 @@ def products(
         sold = (
             select(OrderItem.product_id, func.sum(OrderItem.qty).label("units"))
             .join(Order)
-            .where(Order.status != "cancelled", shown(Order))
+            .where(Order.status != "cancelled")
             .group_by(OrderItem.product_id)
             .subquery()
         )

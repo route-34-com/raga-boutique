@@ -57,7 +57,7 @@ export function ReorderList({ products, onDone }: { products: AdminProduct[]; on
             <Photo src={cover(p)} tone={p.swatch} alt="" sizes="40px" className="h-[50px] w-10 shrink-0 rounded-md object-cover" />
             <span className="min-w-0 flex-1">
               <strong className="block truncate text-sm">{p.name}</strong>
-              <span className="text-xs text-muted-foreground">{inr(p.price)}{p.demo && " · Demo"}{!p.active && " · Hidden"}</span>
+              <span className="text-xs text-muted-foreground">{inr(p.price)}{!p.active && " · Hidden"}</span>
             </span>
             <Button size="icon" variant="ghost" aria-label={`Move ${p.name} to the top`} title="To the top" disabled={!i} onClick={() => move(i, 0)}><ArrowUpToLine /></Button>
             <Button size="icon" variant="ghost" aria-label={`Move ${p.name} up`} title="Up" disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp /></Button>

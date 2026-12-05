@@ -31,7 +31,6 @@ class Purchase(TimestampMixin, Base):
     qty: Mapped[int] = mapped_column(Integer)
     unit_cost: Mapped[int] = mapped_column(Integer)  # whole rupees per piece
     note: Mapped[str] = mapped_column(String(300), default="")
-    demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
 class Expense(TimestampMixin, Base):
@@ -42,7 +41,6 @@ class Expense(TimestampMixin, Base):
     category: Mapped[str] = mapped_column(String(30))
     amount: Mapped[int] = mapped_column(Integer)
     note: Mapped[str] = mapped_column(String(300), default="")
-    demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
 class Staff(TimestampMixin, Base):
@@ -55,7 +53,6 @@ class Staff(TimestampMixin, Base):
     monthly_salary: Mapped[int] = mapped_column(Integer)
     joined_on: Mapped[date | None] = mapped_column(Date)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
-    demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
     leaves: Mapped[list["StaffLeave"]] = relationship(cascade="all, delete-orphan", order_by="StaffLeave.on.desc()")
     advances: Mapped[list["StaffAdvance"]] = relationship(

@@ -55,26 +55,27 @@ SHELL_FILES = (
     Path(__file__).resolve().parents[3] / "frontend" / "dist" / "index.html",  # a server with the built frontend
 )
 SHOP_LAT, SHOP_LNG = 11.3781119, 77.8881439
+
+
 # The home banner is the largest thing on the first screen; fetching it before the scripts run speeds up the page.
 # Must match the banner's srcset and sizes in frontend/src/pages/store/Home.tsx.
-HERO_PRELOAD = (
-    '<link rel="preload" as="image" type="image/webp" href="/brand/hero-marigold-640.webp" '
-    'imagesrcset="/brand/hero-marigold-640.webp 640w, /brand/hero-marigold.webp 1080w" '
-    'imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high" />'
-)
-
-
-def hero_preload(picks: dict) -> str:
-    """The admin's own home banner when one is uploaded (its 960px WebP copy), else the built-in one."""
-    url = picks.get("hero_image") or ""
-    if not url:
-        return HERO_PRELOAD
+def hero_preload(picks: dict, fallback: str) -> str:
+    """The home banner (the admin's own, else the first piece's photo), fetched before the scripts run."""
+    url = picks.get("hero_image") or fallback
+    if not url.startswith("/uploads/products/"):
+        return ""
     stem = e(url.removesuffix(".jpg"))
     return (
         f'<link rel="preload" as="image" type="image/webp" href="{stem}.w960.webp" '
         f'imagesrcset="{stem}.w480.webp 480w, {stem}.w960.webp 960w, {e(url)} 1600w" '
         'imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high" />'
     )
+
+
+def first_photo(db) -> str:
+    """Cover of the first piece in the shop order: the home banner until the admin uploads one."""
+    first = next(iter(active_products(db)), None)
+    return first.images[0].url if first and first.images else ""
 
 
 CACHE = "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
@@ -209,7 +210,7 @@ def store_data(db) -> dict:
         # The showroom's pin on Google Maps (Raga Boutique, Erode Main Road, Tiruchengode).
         data["geo"] = {"@type": "GeoCoordinates", "latitude": SHOP_LAT, "longitude": SHOP_LNG}
         data["hasMap"] = f"https://www.google.com/maps/search/?api=1&query={SHOP_LAT},{SHOP_LNG}"
-    social = [u for u in (s.instagram_url, s.facebook_url) if u]
+    social = [u for u in (s.instagram_url, s.facebook_url, s.youtube_url) if u]
     if social:
         data["sameAs"] = social
     if hours := opening_hours(s.contact_hours):
@@ -403,7 +404,7 @@ def page_for(db, path: str) -> Page:
             "/",
             body,
             data=[store_data(db), website],
-            preload=hero_preload(s.home_picks or {}),
+            preload=hero_preload(s.home_picks or {}, first_photo(db)),
         )
     if path == "shop":
         cats = active_categories(db)

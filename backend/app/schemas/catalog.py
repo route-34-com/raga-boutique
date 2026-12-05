@@ -59,6 +59,7 @@ class PublicSettings(Out):
     contact_hours: str = ""
     instagram_url: str = ""
     facebook_url: str = ""
+    youtube_url: str = ""
     brand_theme: str = "plum"
     upi_id: str = ""
     upi_name: str = ""

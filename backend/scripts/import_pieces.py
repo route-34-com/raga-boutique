@@ -13,14 +13,14 @@ Pieces listed under "retired" are deleted; past orders keep their own copy of na
 
 import argparse
 import json
+import os
 import re
+import sys
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageOps
-
-from scripts.sync_catalog import load_env
 
 HERE = Path(__file__).parent
 TEXT_FIELDS = (
@@ -37,6 +37,23 @@ TEXT_FIELDS = (
     "pattern",
     "occasions",
 )
+
+
+def load_env(path: Path) -> None:
+    values = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            k, v = line.split("=", 1)
+            v = v.strip().strip('"')
+            # `vercel env pull` writes "[SENSITIVE]" in place of values it won't reveal; treat those as missing.
+            if not v.startswith("[SENSITIVE"):
+                values[k.strip()] = v
+    url = values.get("DATABASE_URL_UNPOOLED") or values.get("DATABASE_URL")
+    if not url:
+        sys.exit(f"No readable DATABASE_URL in {path}")
+    os.environ["DATABASE_URL"] = url
+    # A live database pairs with photos kept in that database (Vercel has no lasting disk).
+    os.environ["IMAGE_STORE"] = values.get("IMAGE_STORE", "db")
 
 
 def slug_of(raga: str) -> str:

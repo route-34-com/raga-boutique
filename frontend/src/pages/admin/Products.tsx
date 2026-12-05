@@ -91,7 +91,7 @@ export default function Products() {
                   <button type="button" aria-label={`Edit ${p.name}`} onClick={() => setEditing(p)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                     <Photo src={cover(p)} tone={p.swatch} alt="" className="h-[55px] w-11 shrink-0 rounded-lg object-cover" />
                     <span className="min-w-0">
-                      <strong className="block leading-snug">{p.name}{p.demo && <DemoTag />}</strong>
+                      <strong className="block leading-snug">{p.name}</strong>
                       <span className="text-xs text-muted-foreground">{cats.find((c) => c.id === p.category_id)?.name ?? "—"} · {inr(p.price)}</span>
                     </span>
                   </button>
@@ -108,7 +108,7 @@ export default function Products() {
               {list.map((p) => (
                 <TableRow key={p.id} className={cn(!p.active && "opacity-55")}>
                   <TableCell><div className="flex items-center gap-3"><Photo src={cover(p)} tone={p.swatch} alt="" className="h-[55px] w-11 rounded-lg object-cover" />
-                    <div><strong className="whitespace-normal">{p.name}</strong>{p.demo && <DemoTag />}<br /><span className="text-xs text-muted-foreground"><span className="font-mono font-semibold text-foreground/80">{p.code}</span> · {p.raga ? `Raag ${p.raga} · ` : ""}{MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
+                    <div><strong className="whitespace-normal">{p.name}</strong><br /><span className="text-xs text-muted-foreground"><span className="font-mono font-semibold text-foreground/80">{p.code}</span> · {p.raga ? `Raag ${p.raga} · ` : ""}{MOODS[p.mood]?.label ?? "—"}</span></div></div></TableCell>
                   <TableCell>{cats.find((c) => c.id === p.category_id)?.name ?? "—"}</TableCell>
                   <TableCell>{inr(p.price)}{p.mrp && p.mrp > p.price && <><br /><s className="text-xs text-muted-foreground">{inr(p.mrp)}</s></>}</TableCell>
                   <TableCell>{steppers(p)}</TableCell>
@@ -126,4 +126,3 @@ export default function Products() {
   )
 }
 
-const DemoTag = () => <span title="Starter piece with a sample photo; hidden when Settings → Show demo data is off" className="ml-2 inline-block rounded-full bg-[#fdf3e2] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-rust">Demo</span>
