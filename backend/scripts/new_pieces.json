@@ -202,139 +202,6 @@
       "ref": "S6"
     },
     {
-      "photo_no": "07",
-      "raga": "Sahana",
-      "name": "Peach Brush-Stroke Print Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
-      "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
-      "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e9c2b0",
-      "photos": [
-        "Sarees sorted/S7/07.jpg",
-        "Sarees sorted/S7/08a.jpg",
-        "Sarees sorted/S7/08b.jpg",
-        "Sarees sorted/S7/08c.jpg",
-        "Sarees sorted/S7/08d.jpg"
-      ],
-      "raga_note": "Painterly brush strokes in peach and grey, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
-      "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S7"
-    },
-    {
-      "photo_no": "09",
-      "raga": "Hamsanandi",
-      "name": "Sand & Grey Brush-Stroke Print Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
-      "stock": 1,
-      "color": "Beige",
-      "material": "Semi tussar",
-      "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e6cfa6",
-      "photos": [
-        "Sarees sorted/S8/09.jpg",
-        "Sarees sorted/S8/09a.jpg",
-        "Sarees sorted/S8/09b.jpg",
-        "Sarees sorted/S8/09c.jpg",
-        "Sarees sorted/S8/09d.jpg",
-        "Sarees sorted/S8/09e.jpg"
-      ],
-      "raga_note": "Painterly brush strokes in sand and slate, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
-      "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S8"
-    },
-    {
-      "photo_no": "10",
-      "raga": "Kanakangi",
-      "name": "Peach & Brown Brush-Stroke Print Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
-      "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
-      "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e6b29a",
-      "raga_note": "Painterly brush strokes in peach and brown, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
-      "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S9",
-      "photos": [
-        "Sarees sorted/S9/10.jpg",
-        "Sarees sorted/S9/10a.jpg",
-        "Sarees sorted/S9/10b.jpg"
-      ]
-    },
-    {
-      "photo_no": "11",
-      "raga": "Kapi",
-      "name": "Peach & Olive Brush-Stroke Print Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 2450,
-      "stock": 1,
-      "color": "Peach",
-      "material": "Semi tussar",
-      "work": "Printed",
-      "pattern": "Abstract",
-      "swatch": "#e8c39a",
-      "photos": [
-        "Sarees sorted/S10/11.jpg",
-        "Sarees sorted/S10/11a.jpg",
-        "Sarees sorted/S10/11b.jpg"
-      ],
-      "raga_note": "Painterly brush strokes in peach and olive, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
-      "details": [
-        "Semi tussar with a brush-stroke print",
-        "Contrast border with tasselled pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S10"
-    },
-    {
       "photo_no": "12",
       "raga": "Todi",
       "name": "Maroon Jacquard Saree",
@@ -1136,261 +1003,6 @@
       "ref": "S35"
     },
     {
-      "photo_no": "39",
-      "raga": "Kiravani",
-      "name": "Violet Checked Saree",
-      "category": "sarees",
-      "mood": "dusk",
-      "price": 2250,
-      "stock": 1,
-      "color": "Purple",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#5a3fc0",
-      "photos": [
-        "Sarees sorted/S37/39.jpg",
-        "Sarees sorted/S37/39a.jpg",
-        "Sarees sorted/S37/39b.jpg"
-      ],
-      "raga_note": "Violet checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S37"
-    },
-    {
-      "photo_no": "40",
-      "raga": "Kedaram",
-      "name": "Pink & Yellow Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Pink",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#e0336f",
-      "raga_note": "Pink and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S38",
-      "photos": [
-        "Sarees sorted/S38/40.jpg",
-        "Sarees sorted/S38/40a.jpg",
-        "Sarees sorted/S38/40b.jpg"
-      ]
-    },
-    {
-      "photo_no": "41",
-      "raga": "Sunadavinodini",
-      "name": "Blue & Yellow Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#2f5fa8",
-      "raga_note": "Blue and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S39",
-      "photos": [
-        "Sarees sorted/S39/41.jpg",
-        "Sarees sorted/S39/41a.jpg",
-        "Sarees sorted/S39/41b.jpg"
-      ]
-    },
-    {
-      "photo_no": "42",
-      "raga": "Atana",
-      "name": "Red & Yellow Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Red",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#e23b2a",
-      "photos": [
-        "Sarees sorted/S40/42.jpg",
-        "Sarees sorted/S40/42a.jpg",
-        "Sarees sorted/S40/42b.jpg"
-      ],
-      "raga_note": "Red and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S40"
-    },
-    {
-      "photo_no": "43",
-      "raga": "Huseni",
-      "name": "Magenta Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Pink",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#c2217a",
-      "photos": [
-        "Sarees sorted/S41/43.jpg",
-        "Sarees sorted/S41/43a.jpg",
-        "Sarees sorted/S41/43b.jpg"
-      ],
-      "raga_note": "Magenta checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S41"
-    },
-    {
-      "photo_no": "44",
-      "raga": "Navaroj",
-      "name": "Mustard Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Mustard",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#d4b23a",
-      "photos": [
-        "Sarees sorted/S42/44.jpg",
-        "Sarees sorted/S42/44a.jpg"
-      ],
-      "raga_note": "Mustard and coral checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S42"
-    },
-    {
-      "photo_no": "45",
-      "raga": "Asaveri",
-      "name": "Orange & Pink Checked Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Orange",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#ec8a2e",
-      "photos": [
-        "Sarees sorted/S43/45.jpg",
-        "Sarees sorted/S43/45a.jpg",
-        "Sarees sorted/S43/45b.jpg"
-      ],
-      "raga_note": "Orange and pink checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S43"
-    },
-    {
-      "photo_no": "46",
-      "raga": "Gowla",
-      "name": "Green & Red Striped Saree",
-      "category": "sarees",
-      "mood": "festive",
-      "price": 2250,
-      "stock": 1,
-      "color": "Green",
-      "material": "Silk cotton",
-      "work": "Zari",
-      "pattern": "Checks",
-      "swatch": "#7fa053",
-      "photos": [
-        "Sarees sorted/S44/46.jpg",
-        "Sarees sorted/S44/46a.jpg",
-        "Sarees sorted/S44/46b.jpg"
-      ],
-      "raga_note": "Green and red checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
-      "details": [
-        "Bold checks with zari stripes",
-        "Woven zari border",
-        "Contrast blouse piece included"
-      ],
-      "care": "Dry clean first; gentle hand wash after.",
-      "occasions": [
-        "Festive",
-        "Pooja",
-        "Casual"
-      ],
-      "ref": "S44"
-    },
-    {
       "photo_no": "47",
       "raga": "Rasikapriya",
       "name": "Red Soft Silk Saree",
@@ -1485,70 +1097,6 @@
         "Sarees sorted/S47/49a.jpg",
         "Sarees sorted/S47/49c.jpg"
       ]
-    },
-    {
-      "photo_no": "50",
-      "raga": "Janaranjani",
-      "name": "Ivory Floral Kota Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 1850,
-      "stock": 1,
-      "color": "Ivory",
-      "material": "Kota",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#f1d9c8",
-      "photos": [
-        "Sarees sorted/S48/50.jpg",
-        "Sarees sorted/S48/50a.jpg",
-        "Sarees sorted/S48/50b.jpg"
-      ],
-      "raga_note": "Large painterly florals on ivory kota. Airy for warm days, pretty enough for evenings.",
-      "details": [
-        "Kota check weave with a large floral print",
-        "Contrast border",
-        "Blouse piece included"
-      ],
-      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S48"
-    },
-    {
-      "photo_no": "51",
-      "raga": "Amritavarshini",
-      "name": "Cream & Blue Floral Kota Saree",
-      "category": "sarees",
-      "mood": "monsoon",
-      "price": 1850,
-      "stock": 1,
-      "color": "Blue",
-      "material": "Kota",
-      "work": "Printed",
-      "pattern": "Floral",
-      "swatch": "#9bb3c9",
-      "photos": [
-        "Sarees sorted/S49/51.jpg",
-        "Sarees sorted/S49/51a.jpg",
-        "Sarees sorted/S49/51b.jpg"
-      ],
-      "raga_note": "Large painterly florals on cream and blue kota. Airy for warm days, pretty enough for evenings.",
-      "details": [
-        "Kota check weave with a large floral print",
-        "Contrast border",
-        "Blouse piece included"
-      ],
-      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
-      "occasions": [
-        "Office",
-        "Casual",
-        "Party"
-      ],
-      "ref": "S49"
     },
     {
       "photo_no": "52",
@@ -1872,39 +1420,6 @@
         "Festive"
       ],
       "ref": "S59"
-    },
-    {
-      "photo_no": "62",
-      "raga": "Shuddha Saveri",
-      "name": "Yellow & Green Pichwai Tussar Saree",
-      "category": "sarees",
-      "mood": "dawn",
-      "price": 3450,
-      "stock": 1,
-      "color": "Yellow",
-      "material": "Tussar silk",
-      "work": "Block print",
-      "pattern": "Floral",
-      "swatch": "#e8c23e",
-      "photos": [
-        "Sarees sorted/S60/62.jpg",
-        "Sarees sorted/S60/62a.jpg",
-        "Sarees sorted/S60/62b.jpg",
-        "Sarees sorted/S60/62c.jpg"
-      ],
-      "raga_note": "Sunny yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
-      "details": [
-        "Tussar silk with a natural slub texture",
-        "Printed body and pallu",
-        "Blouse piece included"
-      ],
-      "care": "Dry clean only.",
-      "occasions": [
-        "Office",
-        "Festive",
-        "Casual"
-      ],
-      "ref": "S60"
     },
     {
       "photo_no": "63",
@@ -2382,6 +1897,491 @@
         "Casual"
       ],
       "ref": "78"
+    },
+    {
+      "photo_no": "07",
+      "raga": "Sahana",
+      "name": "Peach Brush-Stroke Print Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 2450,
+      "stock": 1,
+      "color": "Peach",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e9c2b0",
+      "photos": [
+        "Sarees sorted/S7/07.jpg",
+        "Sarees sorted/S7/08a.jpg",
+        "Sarees sorted/S7/08b.jpg",
+        "Sarees sorted/S7/08c.jpg",
+        "Sarees sorted/S7/08d.jpg"
+      ],
+      "raga_note": "Painterly brush strokes in peach and grey, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "details": [
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S7"
+    },
+    {
+      "photo_no": "09",
+      "raga": "Hamsanandi",
+      "name": "Sand & Grey Brush-Stroke Print Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 2450,
+      "stock": 1,
+      "color": "Beige",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e6cfa6",
+      "photos": [
+        "Sarees sorted/S8/09.jpg",
+        "Sarees sorted/S8/09a.jpg",
+        "Sarees sorted/S8/09b.jpg",
+        "Sarees sorted/S8/09c.jpg",
+        "Sarees sorted/S8/09d.jpg",
+        "Sarees sorted/S8/09e.jpg"
+      ],
+      "raga_note": "Painterly brush strokes in sand and slate, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "details": [
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S8"
+    },
+    {
+      "photo_no": "10",
+      "raga": "Kanakangi",
+      "name": "Peach & Brown Brush-Stroke Print Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 2450,
+      "stock": 1,
+      "color": "Peach",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e6b29a",
+      "raga_note": "Painterly brush strokes in peach and brown, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "details": [
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S9",
+      "photos": [
+        "Sarees sorted/S9/10.jpg",
+        "Sarees sorted/S9/10a.jpg",
+        "Sarees sorted/S9/10b.jpg"
+      ]
+    },
+    {
+      "photo_no": "11",
+      "raga": "Kapi",
+      "name": "Peach & Olive Brush-Stroke Print Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 2450,
+      "stock": 1,
+      "color": "Peach",
+      "material": "Semi tussar",
+      "work": "Printed",
+      "pattern": "Abstract",
+      "swatch": "#e8c39a",
+      "photos": [
+        "Sarees sorted/S10/11.jpg",
+        "Sarees sorted/S10/11a.jpg",
+        "Sarees sorted/S10/11b.jpg"
+      ],
+      "raga_note": "Painterly brush strokes in peach and olive, framed by a contrast border and a tasselled pallu. Easy elegance for workdays and evenings out.",
+      "details": [
+        "Semi tussar with a brush-stroke print",
+        "Contrast border with tasselled pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S10"
+    },
+    {
+      "photo_no": "39",
+      "raga": "Kiravani",
+      "name": "Violet Checked Saree",
+      "category": "sarees",
+      "mood": "dusk",
+      "price": 2250,
+      "stock": 1,
+      "color": "Purple",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#5a3fc0",
+      "photos": [
+        "Sarees sorted/S37/39.jpg",
+        "Sarees sorted/S37/39a.jpg",
+        "Sarees sorted/S37/39b.jpg"
+      ],
+      "raga_note": "Violet checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S37"
+    },
+    {
+      "photo_no": "40",
+      "raga": "Kedaram",
+      "name": "Pink & Yellow Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Pink",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#e0336f",
+      "raga_note": "Pink and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S38",
+      "photos": [
+        "Sarees sorted/S38/40.jpg",
+        "Sarees sorted/S38/40a.jpg",
+        "Sarees sorted/S38/40b.jpg"
+      ]
+    },
+    {
+      "photo_no": "41",
+      "raga": "Sunadavinodini",
+      "name": "Blue & Yellow Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Blue",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#2f5fa8",
+      "raga_note": "Blue and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S39",
+      "photos": [
+        "Sarees sorted/S39/41.jpg",
+        "Sarees sorted/S39/41a.jpg",
+        "Sarees sorted/S39/41b.jpg"
+      ]
+    },
+    {
+      "photo_no": "42",
+      "raga": "Atana",
+      "name": "Red & Yellow Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Red",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#e23b2a",
+      "photos": [
+        "Sarees sorted/S40/42.jpg",
+        "Sarees sorted/S40/42a.jpg",
+        "Sarees sorted/S40/42b.jpg"
+      ],
+      "raga_note": "Red and yellow checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S40"
+    },
+    {
+      "photo_no": "43",
+      "raga": "Huseni",
+      "name": "Magenta Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Pink",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#c2217a",
+      "photos": [
+        "Sarees sorted/S41/43.jpg",
+        "Sarees sorted/S41/43a.jpg",
+        "Sarees sorted/S41/43b.jpg"
+      ],
+      "raga_note": "Magenta checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S41"
+    },
+    {
+      "photo_no": "44",
+      "raga": "Navaroj",
+      "name": "Mustard Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Mustard",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#d4b23a",
+      "photos": [
+        "Sarees sorted/S42/44.jpg",
+        "Sarees sorted/S42/44a.jpg"
+      ],
+      "raga_note": "Mustard and coral checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S42"
+    },
+    {
+      "photo_no": "45",
+      "raga": "Asaveri",
+      "name": "Orange & Pink Checked Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Orange",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#ec8a2e",
+      "photos": [
+        "Sarees sorted/S43/45.jpg",
+        "Sarees sorted/S43/45a.jpg",
+        "Sarees sorted/S43/45b.jpg"
+      ],
+      "raga_note": "Orange and pink checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S43"
+    },
+    {
+      "photo_no": "46",
+      "raga": "Gowla",
+      "name": "Green & Red Striped Saree",
+      "category": "sarees",
+      "mood": "festive",
+      "price": 2250,
+      "stock": 1,
+      "color": "Green",
+      "material": "Silk cotton",
+      "work": "Zari",
+      "pattern": "Checks",
+      "swatch": "#7fa053",
+      "photos": [
+        "Sarees sorted/S44/46.jpg",
+        "Sarees sorted/S44/46a.jpg",
+        "Sarees sorted/S44/46b.jpg"
+      ],
+      "raga_note": "Green and red checks with zari stripes and a woven border. Bright, cheerful and right for every festival.",
+      "details": [
+        "Bold checks with zari stripes",
+        "Woven zari border",
+        "Contrast blouse piece included"
+      ],
+      "care": "Dry clean first; gentle hand wash after.",
+      "occasions": [
+        "Festive",
+        "Pooja",
+        "Casual"
+      ],
+      "ref": "S44"
+    },
+    {
+      "photo_no": "50",
+      "raga": "Janaranjani",
+      "name": "Ivory Floral Kota Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 1850,
+      "stock": 1,
+      "color": "Ivory",
+      "material": "Kota",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#f1d9c8",
+      "photos": [
+        "Sarees sorted/S48/50.jpg",
+        "Sarees sorted/S48/50a.jpg",
+        "Sarees sorted/S48/50b.jpg"
+      ],
+      "raga_note": "Large painterly florals on ivory kota. Airy for warm days, pretty enough for evenings.",
+      "details": [
+        "Kota check weave with a large floral print",
+        "Contrast border",
+        "Blouse piece included"
+      ],
+      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S48"
+    },
+    {
+      "photo_no": "51",
+      "raga": "Amritavarshini",
+      "name": "Cream & Blue Floral Kota Saree",
+      "category": "sarees",
+      "mood": "monsoon",
+      "price": 1850,
+      "stock": 1,
+      "color": "Blue",
+      "material": "Kota",
+      "work": "Printed",
+      "pattern": "Floral",
+      "swatch": "#9bb3c9",
+      "photos": [
+        "Sarees sorted/S49/51.jpg",
+        "Sarees sorted/S49/51a.jpg",
+        "Sarees sorted/S49/51b.jpg"
+      ],
+      "raga_note": "Large painterly florals on cream and blue kota. Airy for warm days, pretty enough for evenings.",
+      "details": [
+        "Kota check weave with a large floral print",
+        "Contrast border",
+        "Blouse piece included"
+      ],
+      "care": "Gentle hand wash or dry clean. Starch lightly for crisp pleats.",
+      "occasions": [
+        "Office",
+        "Casual",
+        "Party"
+      ],
+      "ref": "S49"
+    },
+    {
+      "photo_no": "62",
+      "raga": "Shuddha Saveri",
+      "name": "Yellow & Green Pichwai Tussar Saree",
+      "category": "sarees",
+      "mood": "dawn",
+      "price": 3450,
+      "stock": 1,
+      "color": "Yellow",
+      "material": "Tussar silk",
+      "work": "Block print",
+      "pattern": "Floral",
+      "swatch": "#e8c23e",
+      "photos": [
+        "Sarees sorted/S60/62.jpg",
+        "Sarees sorted/S60/62a.jpg",
+        "Sarees sorted/S60/62b.jpg",
+        "Sarees sorted/S60/62c.jpg"
+      ],
+      "raga_note": "Sunny yellow tussar with its natural slub and a hand-finished print. Earthy, light and made to last.",
+      "details": [
+        "Tussar silk with a natural slub texture",
+        "Printed body and pallu",
+        "Blouse piece included"
+      ],
+      "care": "Dry clean only.",
+      "occasions": [
+        "Office",
+        "Festive",
+        "Casual"
+      ],
+      "ref": "S60"
     },
     {
       "photo_no": "38",
