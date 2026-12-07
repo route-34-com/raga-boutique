@@ -37,7 +37,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!assets/|brand/).*)",
+      "source": "/((?!assets/|brand/|favicon\\.ico$).*)",
       "destination": "/api/index"
     }
   ],
