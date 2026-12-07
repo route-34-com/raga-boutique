@@ -7,10 +7,25 @@ export type Option = { value: string; label: string; swatch?: string }
 export type Group = { key: string; label: string; single?: boolean; options: (products: Product[]) => Option[]; match: (p: Product, value: string) => boolean }
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"]
-const PRICES: [string, string, number, number][] = [
-  ["0-5000", "Under ₹5,000", 0, 5000], ["5000-10000", "₹5,000 – ₹10,000", 5000, 10000],
-  ["10000-20000", "₹10,000 – ₹20,000", 10000, 20000], ["20000-", "Above ₹20,000", 20000, Infinity],
+// Price filters are one range, "lo-hi" in rupees ("5000-" has no top), set by the slider or a quick pick.
+export const PREMIUM_FROM = 5000
+export const PRICE_PICKS: { value: string; label: string; premium?: boolean }[] = [
+  { value: "0-1499", label: "Under ₹1,500" },
+  { value: "1500-2999", label: "₹1,500 – ₹3,000" },
+  { value: "3000-4999", label: "₹3,000 – ₹5,000" },
+  { value: `${PREMIUM_FROM}-`, label: `Premium · ₹${PREMIUM_FROM.toLocaleString("en-IN")}+`, premium: true },
 ]
+export function parseRange(v: string): [number, number] {
+  const [lo, hi] = v.split("-")
+  return [Number(lo) || 0, hi ? Number(hi) : Infinity]
+}
+const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`
+export function priceLabel(v: string) {
+  const pick = PRICE_PICKS.find((p) => p.value === v)
+  if (pick) return pick.label
+  const [lo, hi] = parseRange(v)
+  return hi === Infinity ? `${rupee(lo)}+` : `${rupee(lo)} – ${rupee(hi)}`
+}
 const DAY = 86_400_000
 
 const discount = (p: Product) => (p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0)
@@ -28,9 +43,9 @@ export const GROUPS: Group[] = [
     match: (p, s) => p.variants.some((v) => v.size === s && v.stock > 0),
   },
   {
-    key: "price", label: "Price",
-    options: () => PRICES.map(([value, label]) => ({ value, label })),
-    match: (p, v) => { const [, , lo, hi] = PRICES.find(([k]) => k === v)!; return p.price >= lo && p.price < hi },
+    key: "price", label: "Price", single: true,
+    options: () => PRICE_PICKS.map(({ value, label }) => ({ value, label })),
+    match: (p, v) => { const [lo, hi] = parseRange(v); return p.price >= lo && p.price <= hi },
   },
   {
     key: "discount", label: "Discount", single: true,
@@ -92,6 +107,7 @@ export function countFor(products: Product[], sel: Selection, group: Group, valu
 export const activeCount = (sel: Selection) => Object.values(sel).reduce((n, v) => n + v.length, 0)
 
 export function labelFor(key: string, value: string) {
+  if (key === "price") return priceLabel(value)
   const g = GROUPS.find((x) => x.key === key)
   return g?.options([]).find((o) => o.value === value)?.label ?? (key === "mood" ? MOODS[value]?.label : value) ?? value
 }

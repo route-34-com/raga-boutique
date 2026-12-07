@@ -1,9 +1,11 @@
-import { RotateCcw } from "lucide-react"
+import { Crown, RotateCcw } from "lucide-react"
+import { useState } from "react"
 import { Link } from "react-router"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Checkbox } from "@/components/ui/checkbox"
-import { GROUPS, activeCount, countFor, type Selection } from "@/lib/filters"
+import { Slider } from "@/components/ui/slider"
+import { GROUPS, PRICE_PICKS, activeCount, countFor, parseRange, type Selection } from "@/lib/filters"
 import type { Category, Product } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -52,7 +54,7 @@ export function FilterPanel({ products, selection, onChange, categories, categor
               <span>{g.label}{selection[g.key]?.length ? <span className="ml-2 rounded-full bg-cocoa px-1.5 py-0.5 text-[11px] text-background">{selection[g.key].length}</span> : null}</span>
             </AccordionTrigger>
             <AccordionContent className="!h-auto pb-3">
-              {g.key === "size" ? (
+              {g.key === "price" ? <PriceRange products={products} selection={selection} onChange={onChange} /> : g.key === "size" ? (
                 <div className="flex flex-wrap gap-2 px-1 pt-1">
                   {options.map((o) => {
                     const on = selection.size?.includes(o.value), n = countFor(products, selection, g, o.value)
@@ -81,6 +83,52 @@ export function FilterPanel({ products, selection, onChange, categories, categor
           </AccordionItem>
         ))}
       </Accordion>
+    </div>
+  )
+}
+
+const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`
+const PRICE = GROUPS.find((g) => g.key === "price")!
+
+/** Two-handle price slider sized to the pieces on show, plus quick picks with a Premium tier. */
+function PriceRange({ products, selection, onChange }: Pick<Props, "products" | "selection" | "onChange">) {
+  const [draft, setDraft] = useState<number[] | null>(null)
+  if (!products.length) return null
+  const prices = products.map((p) => p.price)
+  const min = Math.floor(Math.min(...prices) / 100) * 100
+  const max = Math.ceil(Math.max(...prices) / 100) * 100
+  const chosen = selection.price?.[0]
+  const [lo, hi] = chosen ? parseRange(chosen) : [min, max]
+  const shown = draft ?? [Math.min(Math.max(lo, min), max), Math.max(Math.min(hi, max), min)]
+  const set = (value?: string) => onChange({ ...selection, price: value ? [value] : [] })
+  const commit = ([a, b]: number[]) => { setDraft(null); set(a <= min && b >= max ? undefined : `${a}-${b}`) }
+
+  return (
+    <div className="px-1 pt-1">
+      <div className="flex items-center gap-2 text-sm font-semibold tabular-nums">
+        <span className="flex-1 rounded-lg border bg-paper px-3 py-2 text-center text-cocoa">{rupee(shown[0])}</span>
+        <span className="text-muted-foreground">–</span>
+        <span className="flex-1 rounded-lg border bg-paper px-3 py-2 text-center text-cocoa">{rupee(shown[1])}{shown[1] >= max ? "+" : ""}</span>
+      </div>
+      {max > min && (
+        <Slider className="mt-3" min={min} max={max} step={100} minStepsBetweenThumbs={1} value={shown}
+          onValueChange={setDraft} onValueCommit={commit} thumbLabels={["Lowest price", "Highest price"]} />
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {PRICE_PICKS.map((o) => {
+          const on = chosen === o.value, n = countFor(products, selection, PRICE, o.value)
+          if (!n && !on) return null
+          return (
+            <button key={o.value} type="button" onClick={() => set(on ? undefined : o.value)}
+              className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] ring-1 transition",
+                o.premium
+                  ? on ? "bg-rust text-paper ring-rust" : "bg-marigold/15 text-rust ring-marigold/60 hover:ring-rust"
+                  : on ? "bg-rust text-paper ring-rust" : "ring-border hover:text-rust hover:ring-rust")}>
+              {o.premium && <Crown className="size-3.5" />}{o.label}<span className="opacity-60">{n}</span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
